@@ -23,5 +23,5 @@ Nessa Sprint, desenvolvemos a apresentação de três métricas, que mostram a q
 
 
 # 📉Burndown 
-
+![image](https://github.com/user-attachments/assets/6a2b4e71-d153-4db6-8d9e-8323cab45769)
 
