@@ -16,11 +16,9 @@ Para permitir uma primeira camada de visualização, implementamos funcionalidad
 Nessa Sprint, desenvolvemos a apresentação de três métricas, que mostram a quantidade de cards por Status, Tags e Projetos. 
 
 
+[![sprint-1](https://github.com/user-attachments/assets/f074326d-4615-455d-a739-570421148885)](https://github.com/user-attachments/assets/f074326d-4615-455d-a739-570421148885)
 
 # 📝Conclusão da Sprint
-
-
-
 
 # 📉Burndown 
 ![image](https://github.com/user-attachments/assets/6a2b4e71-d153-4db6-8d9e-8323cab45769)
