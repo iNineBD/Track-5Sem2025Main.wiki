@@ -15,10 +15,15 @@ Para permitir uma primeira camada de visualização, implementamos funcionalidad
 # 📌 Painéis com Métricas 
 Nessa Sprint, desenvolvemos a apresentação de três métricas, que mostram a quantidade de cards por Status, Tags e Projetos. 
 
+https://github.com/user-attachments/assets/e50179a1-2833-4d28-a591-717038dda2ae
 
-[![sprint-1](https://github.com/user-attachments/assets/f074326d-4615-455d-a739-570421148885)](https://github.com/user-attachments/assets/f074326d-4615-455d-a739-570421148885)
+
+
 
 # 📝Conclusão da Sprint
+Nesta sprint, alcançamos um marco significativo ao integrar com sucesso o Taiga à nossa aplicação. A conexão estabelecida permitiu a visualização de todos os projetos existentes no Taiga, além da extração de métricas importantes, como cards por tag e status de um projeto específico.
+Também concluímos com sucesso a implementação de uma visualização simples e robusta dos dados extraídos do Taiga para o perfil do Administrador 
+
 
 # 📉Burndown 
 ![image](https://github.com/user-attachments/assets/6a2b4e71-d153-4db6-8d9e-8323cab45769)
