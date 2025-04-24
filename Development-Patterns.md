@@ -7,8 +7,8 @@
     <a href="#tags">Tags</a> |
     <a href="#variable-naming">Variable Naming</a> |
     <a href="#comments">Comments</a> |
-    <a href="#environment-variables">Environment Variables</a>
-    <a href="#definition-of-done">Definition of Done (DoD)</a>
+    <a href="#environment-variables">Environment Variables</a> |
+    <a href="#definition-of-done">Definition of Done (DoD)</a> |
     <a href="#definition-of-ready">Definition of Ready (DoR)</a>
 </p>
 
