@@ -1,23 +1,5 @@
-<p align="center">
-    <a href="#context">Context</a> |
-    <a href="#branch-naming">Branch Naming</a> |
-    <a href="#commit-messages">Commit Messages</a> |
-    <a href="#pull-request">Pull Request</a> |
-    <a href="#naming-database">Naming Database</a> |
-    <a href="#tags">Tags</a> |
-    <a href="#variable-naming">Variable Naming</a> |
-    <a href="#comments">Comments</a> |
-    <a href="#environment-variables">Environment Variables</a> |
-    <a href="#definition-of-done">Definition of Done (DoD)</a> |
-    <a href="#definition-of-ready">Definition of Ready (DoR)</a>
-</p>
-
-<span id="context">
-
 ## Context
 This document aims to standardize development practices across all project repositories, promoting consistency, readability, and efficient collaboration among team members. The guidelines described here apply to all development stakeholders, including frontend, backend, and data.
-
-<span id="branch-naming">
 
 ## Branch Naming
 ### Format:
@@ -35,8 +17,6 @@ This document aims to standardize development practices across all project repos
 
 ![](https://github.com/user-attachments/assets/ce5856ba-1732-4072-8ca4-9fc76b0f63ff)
 
-<span id="commit-messages">
-
 ## Commit Messages
 ### Format:
 - `{type}: {short description}`
@@ -52,8 +32,6 @@ This document aims to standardize development practices across all project repos
 
 ### Example:
 - `feat: Implementation of OAuth login`
-
-<span id="pull-request">
 
 ## Pull Request Titles
 ### Format:
@@ -75,8 +53,6 @@ This document aims to standardize development practices across all project repos
 - Add the Jira task link in the PR description.
 - Mark the responsible team as reviewer.
 
-<span id="naming-database">
-
 ## Naming Database Tables
 - Use the `snake_case` pattern, in the singular.
 - Avoid abbreviations.
@@ -91,16 +67,12 @@ This document aims to standardize development practices across all project repos
 ### Example:
 - `user_id`, `full_name`, `creation_date`
 
-<span id="tags">
-
 ## Titles for Release Tags
 ### Format:
 - `sprint - {release}`
 
 ### Example:
 - `sprint - 1`
-
-<span id="variable-naming">
 
 ## Variable Naming
 - Use `camelCase` for variable names.
@@ -111,8 +83,6 @@ This document aims to standardize development practices across all project repos
 
 ### Example:
 - `nomeCompleto`, `dataCriacao`, `usuarioLogado`
-
-<span id="comments">
 
 ## Comments in the Code
 - At least one comment per function.
@@ -127,14 +97,10 @@ func getUserByID(id int) (*User, error) {
 }
 ```
 
-<span id="environment-variables">
-
 ## Default for Environment Variables
 - Use `UPPER_SNAKE_CASE`
 - Prefix with project name if necessary
 - Never version real `.env` files, only a `.env.example`
-
-<span id="definition-of-done">
 
 ## Definition of Done (DoD)
 
@@ -149,8 +115,6 @@ Define the criteria that must be met to consider a task as complete.
 ✅ Documentation has been updated (e.g. API, user manual). <br>
 ✅ The code has been integrated into the main branch without conflicts. <br>
 ✅ The functionality has been approved by the team or Product Owner.
-
-<span id="definition-of-ready">
 
 ## Definition of Ready (DoR)
 
