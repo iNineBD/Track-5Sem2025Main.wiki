@@ -3,9 +3,9 @@ This document aims to standardize development practices across all project repos
 
 ## Branch Naming
 ### Format:
-- `{type}/{Jira issue code}-{brief-description}`
+- `{Jira issue code}-{type}/{brief-description}`
 
-### llowed types:
+### Allowed types:
 - `feature/` - For new features to projects, components, etc.
 - `fix/` - For feature fixes.
 - `bugfix/` - For bug fixes.
@@ -13,13 +13,13 @@ This document aims to standardize development practices across all project repos
 - `improvement/` - For improvements to an existing feature, whether it be performance, writing, layout, etc.
 
 ### Example:
-- `feature/TRK-16-standards-documentation-and-main-repository`
+- `TRK-16-feature/standards-documentation-and-main-repository`
 
 ![](https://github.com/user-attachments/assets/ce5856ba-1732-4072-8ca4-9fc76b0f63ff)
 
 ## Commit Messages
 ### Format:
-- `{type}: {short description}`
+- `{Jira issue code}-{type}:{short description}`
 
 ### Allowed types:
 - `feat:` - Implementation of new functionality.
@@ -31,11 +31,11 @@ This document aims to standardize development practices across all project repos
 - `chore:` - Task with no direct impact on source code, tools, configurations or libraries.
 
 ### Example:
-- `feat: Implementation of OAuth login`
+- `TRK-16 - feat: Implementation of OAuth login`
 
 ## Pull Request Titles
 ### Format:
-- `[Type] Short description of the change`
+- `{Jira issue code} - [Type] Short description of the change`
 
 ### Allowed types:
 - `[Feature]` - New functionality.
@@ -45,7 +45,7 @@ This document aims to standardize development practices across all project repos
 - `[Chore]` - Internal maintenance.
 
 ### Example:
-- `[Feature] Implementation of OAuth login`
+- `TRK-16 - [Feature] Implementation of OAuth login`
 
 ## Reviews and Pull Requests
 - All new features must be submitted via Pull Request (PR).
