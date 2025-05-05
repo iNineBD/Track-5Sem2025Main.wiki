@@ -3,14 +3,7 @@ This document aims to standardize development practices across all project repos
 
 ## Branch Naming
 ### Format:
-- `{Jira issue code}-{type}/{brief-description}`
-
-### Allowed types:
-- `feature/` - For new features to projects, components, etc.
-- `fix/` - For feature fixes.
-- `bugfix/` - For bug fixes.
-- `hotfix/` - For URGENT fixes in production.
-- `improvement/` - For improvements to an existing feature, whether it be performance, writing, layout, etc.
+- `{Jira issue code}-{brief-description}`
 
 ### Example:
 - `TRK-16-feature/standards-documentation-and-main-repository`
