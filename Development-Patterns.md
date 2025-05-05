@@ -6,7 +6,7 @@ This document aims to standardize development practices across all project repos
 - `{Jira issue code}-{brief-description}`
 
 ### Example:
-- `TRK-16-feature/standards-documentation-and-main-repository`
+- `TRK-16-standards-documentation-and-main-repository`
 
 ![](https://github.com/user-attachments/assets/ce5856ba-1732-4072-8ca4-9fc76b0f63ff)
 
