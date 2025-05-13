@@ -1,18 +1,58 @@
-## Context
-This document aims to standardize development practices across all project repositories, promoting consistency, readability, and efficient collaboration among team members. The guidelines described here apply to all development stakeholders, including frontend, backend, and data.
+<span id="objective">
 
-## Branch Naming
-### Format:
-- `{Jira issue code}-{brief-description}`
+## 🎯 Objective
+This document aims to standardize development practices across all project repositories, promoting consistency, readability, and efficient collaboration among team members. The guidelines apply to all stakeholders, including Frontend, Backend, and ETL teams.
 
-### Example:
-- `TRK-16-standards-documentation-and-main-repository`
+<br>
 
-![](https://github.com/user-attachments/assets/ce5856ba-1732-4072-8ca4-9fc76b0f63ff)
+## 🧩 Summary
+- 🎯 <a href="#objective">Objective</a>
+- 🚀 <a href="#branch-pattern">Branch Pattern</a>
+- 📦 <a href="#commit-pattern">Commit Pattern</a>
+- 🚧 <a href="#pull-request-pattern">Pull Request Pattern</a>
+- 📌 <a href="#guidelines">Guidelines</a>
+- 👀 <a href="#code-review">Code Review</a>
+- 🔖 <a href="#version-tag-pattern">Version Tag Pattern</a>
+- ✅ <a href="#definition-of-done">Definition of Done (DoD)</a>
+- 🟢 <a href="#definition-of-ready">Definition of Ready (DoR)</a>
 
-## Commit Messages
-### Format:
-- `{Jira issue code}-{type}:{short description}`
+<br>
+
+<span id="branch-pattern">
+
+## 🚀 Branch Pattern
+
+### 🌿 Main Branches
+- `main`: Contains the stable, production-ready version of the project.<br>
+- `sprint-{number}`: Branch used as a base for the ongoing sprint tasks.
+
+> Example: `sprint-2`, `sprint-3`
+
+### 🔤 Format for task branches:
+
+~~~shell
+{Jira issue code}-{brief-description}
+~~~
+
+### ✅ Example:
+
+~~~shell
+TRK-01-creation-of-project-repositories
+~~~
+
+> Use lowercase letters and hyphens instead of spaces. The issue code must come from the management tool, in our case, Jira.
+
+<br>
+
+<span id="commit-pattern">
+
+## 📦 Commit Pattern
+
+### 🔤 Format:
+
+~~~shell
+{Jira issue code}-{type}:{short description}
+~~~
 
 ### Allowed types:
 - `feat:` - Implementation of new functionality.
@@ -23,12 +63,23 @@ This document aims to standardize development practices across all project repos
 - `test:` - Addition/update of tests.
 - `chore:` - Task with no direct impact on source code, tools, configurations or libraries.
 
-### Example:
-- `TRK-16 - feat: Implementation of OAuth login`
+### ✅ Example:
 
-## Pull Request Titles
-### Format:
-- `{Jira issue code} - [Type] Short description of the change`
+~~~shell
+TRK-01 - feat: Creation of project repositories
+~~~
+
+<br>
+
+<span id="pull-request-pattern">
+
+## 🚧 Pull Request Pattern
+
+### 🔤 Format:
+
+~~~shell
+{Jira issue code} - [Type] Short description of the change
+~~~
 
 ### Allowed types:
 - `[Feature]` - New functionality.
@@ -37,86 +88,84 @@ This document aims to standardize development practices across all project repos
 - `[Refactor]` - Code refactoring.
 - `[Chore]` - Internal maintenance.
 
-### Example:
-- `TRK-16 - [Feature] Implementation of OAuth login`
+### ✅ Example:
 
-## Reviews and Pull Requests
-- All new features must be submitted via Pull Request (PR).
-- The PR must be reviewed by at least one team member before merging.
-- Add the Jira task link in the PR description.
-- Mark the responsible team as reviewer.
+~~~shell
+TRK-01 - [Feature] Creating project repositories
+~~~
 
-## Naming Database Tables
-- Use the `snake_case` pattern, in the singular.
-- Avoid abbreviations.
+<br>
 
-### Example:
-- `users`, `orders`, `products`
+<span id="guidelines">
 
-## Naming Database Columns
-- Use `snake_case`, in the singular.
-- Use standardized prefixes for foreign keys (`id_` followed by the name of the referenced table).
+## 📌 Guidelines:
+- Every new feature or fix must go through PR.
+- When opening the PR:
+  - Tag at least 1 reviewer from the team.
+  - Add the link to the Jira/Taiga issue.
+  - Make a clear description of what was changed.
+  - Make sure the branch is up to date with the sprint branch.
 
-### Example:
-- `user_id`, `full_name`, `creation_date`
+<br>
 
-## Titles for Release Tags
-### Format:
-- `sprint - {release}`
+<span id="code-review">
 
-### Example:
-- `sprint - 1`
+## 👀 Code Review
+- Every PR must be reviewed by at least **one team member**.
+- The reviewer must check:
+  - Clarity and readability of the code.
+  - Test coverage (if applicable).
+  - Impact on other parts of the system.
+  - Good practices and standards defined here.
 
-## Variable Naming
-- Use `camelCase` for variable names.
-- Avoid abbreviations.
-- Use descriptive names.
-- Use names in English.
-- Use names that represent the variable content.
+> No PR should be merged without approval and without `success` in the CI workflow.
 
-### Example:
-- `nomeCompleto`, `dataCriacao`, `usuarioLogado`
+<br>
 
-## Comments in the Code
-- At least one comment per function.
-- They must be objective and explanatory.
-- They must be written in English.
+<span id="version-tag-pattern">
 
-### Example:
-```golang
-// getUserByID searches for a user in the database by ID.
-func getUserByID(id int) (*User, error) {
-// ...
-}
-```
+## 🔖 Version Tag Pattern
 
-## Default for Environment Variables
-- Use `UPPER_SNAKE_CASE`
-- Prefix with project name if necessary
-- Never version real `.env` files, only a `.env.example`
+### 🔤 Format:
 
-## Definition of Done (DoD)
+~~~shell
+sprint - {number}
+~~~
 
-### Objective
-Define the criteria that must be met to consider a task as complete.
+### ✅ Example:
 
-### Criteria
-✅ The code has been implemented and reviewed by at least one other developer. <br>
-✅ The functionality meets all defined acceptance criteria. <br>
-✅ Automated tests (if applicable) have been created and passed successfully. <br>
-✅ The interface has been validated against design requirements. <br>
-✅ Documentation has been updated (e.g. API, user manual). <br>
-✅ The code has been integrated into the main branch without conflicts. <br>
-✅ The functionality has been approved by the team or Product Owner.
+~~~shell
+sprint - 1
+~~~
 
-## Definition of Ready (DoR)
+> Use tags to mark relevant deliveries or sprint closures.
 
-### Objective
-Define the criteria that must be met to consider a task ready to start development.
+<br>
 
-### Criteria
-✅ Clear and objective description of the task. <br>
-✅ Acceptance criteria defined. <br>
-✅ Dependencies identified. <br>
-✅ Task prioritized in the backlog. <br>
-✅ Technical requirements (if any) are documented.
+<span id="definition-of-done">
+
+## ✅ Definition of Done (DoD)
+
+Minimum criteria to consider a task as **complete**:
+
+- ✅ Code implemented and reviewed.
+- ✅ Functionality meets acceptance criteria.
+- ✅ Automated tests created (if applicable).
+- ✅ Interface validated according to design requirements.
+- ✅ Updated documentation (API, user manual, etc.).
+- ✅ Code merged into the main branch without conflicts.
+- ✅ Functionality validated with the PO or team.
+
+<br>
+
+<span id="definition-of-ready">
+
+## 🟢 Definition of Ready (DoR)
+
+Minimum criteria to consider a task **ready for development**:
+
+- ✅ Clear and objective description.
+- ✅ Acceptance criteria defined.
+- ✅ Dependencies identified.
+- ✅ Priority established in the backlog.
+- ✅ Documented technical requirements (if any).
