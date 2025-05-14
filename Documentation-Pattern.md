@@ -79,9 +79,8 @@ def example():
 
 Before finalizing any documentation, check:
 
-* [ ] The title follows the correct format.
-* [ ] The summary is present and functional.
-
-* [ ] **Bold** formatting is used correctly.
-* [ ] The content is divided into clear and standardized sections.
-* [ ] Attachments/references are included at the end, if necessary.
+- [ ] The title follows the correct format.
+- [ ] The summary is present and functional.
+- [ ] **Bold** formatting is used correctly.
+- [ ] The content is divided into clear and standardized sections.
+- [ ] Attachments/references are included at the end, if necessary.
