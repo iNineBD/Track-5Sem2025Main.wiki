@@ -20,13 +20,15 @@ Este documento descreve os testes unitários implementados para o pacote `servic
 - **Quais unidades sertão testadas (front-end)**: Serão testados os componentes principais da aplicação, assegurando que suas interações e renderizações ocorram corretamente. Além disso, todas as requisições feitas ao back-end serão testadas com foco em simular respostas esperadas, verificar o tratamento de erros e validar a integração entre o front e o back-end.
 
 - **Quais unidades sertão testadas(back-end)**: Serão testadas as unidades fundamentais do back-end responsáveis pela lógica de negócio, garantindo que o comportamento implementado esteja de acordo com as regras definidas. Isso inclui, por exemplo, métodos que retornam métricas específicas de acordo com a role do usuário, validam permissões ou executam cálculos essenciais para a aplicação.
+
+- **Quem irá verificar os testes no PR**: Será verificado se os testes estão seguindo as boas práticas o responsável pela parte de testes unitários.
 ---
 
 ⚠️ **Importante**: Certifique-se de que o banco esteja ativo e populado com os dados exigidos pelos testes (usuários, projetos, papéis, etc.).
 
 ---
 
-# 🧪 Testes Unitários com Vitest e Vue
+# 🧪 Testes Unitários com Nuxt
 
 ## 📚 Bibliotecas Utilizadas
 
