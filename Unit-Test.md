@@ -21,8 +21,6 @@ Este documento descreve os testes unitários implementados para o pacote `servic
 
 - **Quais unidades sertão testadas(back-end)**: Serão testadas as unidades fundamentais do back-end responsáveis pela lógica de negócio, garantindo que o comportamento implementado esteja de acordo com as regras definidas. Isso inclui, por exemplo, métodos que retornam métricas específicas de acordo com a role do usuário, validam permissões ou executam cálculos essenciais para a aplicação.
 ---
-- 
----
 
 ⚠️ **Importante**: Certifique-se de que o banco esteja ativo e populado com os dados exigidos pelos testes (usuários, projetos, papéis, etc.).
 
