@@ -42,7 +42,7 @@ project-root/
 
 # 🧪 Testes Unitários com Vitest e Vue
 
-## 📚 Bibliotecas Utilizadas
+## 📚 Bibliotecas Utilizadas (Front-end)
 
 | Biblioteca              | Uso                                                                 |
 |-------------------------|----------------------------------------------------------------------|
