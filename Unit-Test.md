@@ -22,6 +22,7 @@ Este documento descreve os testes unitários implementados para o pacote `servic
 - **Quem irá verificar os testes no PR**: Será verificado se os testes estão seguindo as boas práticas o responsável pela parte de testes unitários.
 
 🔁 *Essa responsabilidade compartilhada fortalece a cultura de testes e promove mais confiabilidade no ciclo de desenvolvimento contínuo.*
+
 ---
 
 ⚠️ **Importante**: Certifique-se de que o banco esteja ativo e populado com os dados exigidos pelos testes (usuários, projetos, papéis, etc.).
