@@ -40,6 +40,8 @@ Este documento descreve os testes unitários implementados para o pacote `servic
 | `@vue/test-utils`       | Utilizada para montar componentes Vue em ambiente de teste          |
 | `vitest`                | Framework de testes para JavaScript/TypeScript, inspirado no Jest   |
 
+---
+
 ## 🗂 Estrutura do Projeto onde serão guardados os testes
 
 Os testes serão colocados dentro da package do service que quer ser testado
@@ -149,6 +151,7 @@ Para instalar o `testify`:
 ```bash
 go get github.com/stretchr/testify
 ```
+---
 
 ## 🗂 Estrutura do Projeto onde serão guardados os testes
 
