@@ -9,7 +9,7 @@ Este documento descreve as diretrizes para a implementação de testes de integr
 ### ✅ Quem deve implementar
 Desenvolvedores responsáveis pelas funcionalidades que envolvem regras de negócio devem também implementar os testes de integração relacionados, sempre que houver pontos de integração relevantes (ex: APIs, banco de dados, serviços externos).
 
-⚠️ **Observação:**O próprio desenvolvedor deve garantir que as integrações estejam cobertas por testes.
+⚠️ **Observação:** O próprio desenvolvedor deve garantir que as integrações estejam cobertas por testes.
 
 ### ⏱️ Quando implementar
 
