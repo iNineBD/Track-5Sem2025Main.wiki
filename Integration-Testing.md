@@ -15,8 +15,7 @@ Desenvolvedores responsáveis pelas funcionalidades que envolvem regras de negó
 
 #### 🖼️ Front-End
 Recomenda-se escrever testes de integração nos seguintes cenários:
-- Comunicação com APIs (`$fetch`, `useFetch`, `useAsyncData`, etc).
-- Fluxos críticos de navegação ou uso (ex: login, checkout, envio de formulário).
+- Fluxos críticos de navegação ou uso (ex: login, checkout, envio de formulário). com comunicação com APIs (`$fetch`, `useFetch`, `useAsyncData`, etc).
 
 #### 🔧 Back-End (Server Side Nuxt)
 Recomenda-se escrever testes de integração nos seguintes cenários:
