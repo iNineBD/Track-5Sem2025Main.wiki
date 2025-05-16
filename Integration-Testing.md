@@ -40,39 +40,6 @@ Recomenda-se escrever testes de integração nos seguintes cenários:
 - Prefira `msw` para mockar chamadas HTTP.
 - Valide efeitos visíveis e mudanças no estado global (`useState`, `useAuth`, etc).
 
-**Exemplo:**
-
-```ts
-import { render, screen } from '@testing-library/vue'
-import { setupServer } from 'msw/node'
-import { rest } from 'msw'
-import UserList from '~/components/UserList.vue'
-
-// Mock da API usando MSW
-const server = setupServer(
-  rest.get('/api/users', (req, res, ctx) => {
-    return res(
-      ctx.json([
-        { id: 1, name: 'Ali Mohamed' },
-        { id: 2, name: 'João Silva' }
-      ])
-    )
-  })
-)
-
-beforeAll(() => server.listen())
-afterEach(() => server.resetHandlers())
-afterAll(() => server.close())
-
-test('renders users fetched from API', async () => {
-  render(UserList)
-
-  // Aguarda os dados aparecerem na tela
-  expect(await screen.findByText('Ali Mohamed')).toBeInTheDocument()
-  expect(await screen.findByText('João Silva')).toBeInTheDocument()
-})
-```
-
 ### 💻 Back-End (Golang)
 
 **Ferramentas recomendadas:**
@@ -86,25 +53,6 @@ test('renders users fetched from API', async () => {
 - Teste suas rotas utilizando httptest.NewRequest e httptest.NewRecorder.
 - Prefira usar dockertest ou sqlmock para isolar o banco.
 - Crie arquivos _test.go separados por camada (ex: service_test.go, handler_test.go).
-
-**Exemplo de teste de handler com mock:**
-
-```go
-func TestGetUser(t *testing.T) {
-  req := httptest.NewRequest(http.MethodGet, "/api/user", nil)
-  w := httptest.NewRecorder()
-
-  handler := NewUserHandler(mockService)
-  handler.ServeHTTP(w, req)
-
-  res := w.Result()
-  defer res.Body.Close()
-
-  body, _ := io.ReadAll(res.Body)
-  assert.Equal(t, http.StatusOK, res.StatusCode)
-  assert.Contains(t, string(body), "email")
-}
-```
 
 #### 🧪 Rodando os Testes
 Para executar todos os testes (unitários, integração e API):
