@@ -7,25 +7,33 @@ This documentation describes the structure of the Continuous Integration (CI) pr
 <br>
 
 ## 🧩 Summary
-- 🎯 <a href="#">Objective</a>
-- 🖥️ <a href="#">FRONTEND</a> 
-  - ⚙️ <a href="#">CI Structure - Frontend</a> 
-  - 🔍 <a href="#">Workflows - Frontend</a> 
-    - 🟢 <a href="#">main.yml</a> 
-    - 🧹 <a href="#">vueci.yml</a> 
-  - 📋 <a href="#">Workflow Summary - Frontend</a> 
-  - ✅ <a href="#">Considerations - Frontend</a>
-- 🧰 <a href="#">BACKEND</a> 
-  - ⚙️ <a href="#">CI Structure - Backend</a> 
-  - 🔍 <a href="#">Workflows - Backend</a>
-    - 🟢 <a href="#">main.yml</a>
-    - 🧹 <a href="#">goci.yml</a>
-  - 📋 <a href="#">Workflows Summary - Backend</a>
-  - ✅ <a href="#">Considerations - Backend</a>
+- 🎯 <a href="#objective">Objective</a>
+- 🖥️ <a href="#frontend">FRONTEND</a> 
+  - ⚙️ <a href="#ci-structure-frontend">CI Structure - Frontend</a> 
+  - 🔍 <a href="#workflows-frontend">Workflows - Frontend</a> 
+    - 🟢 <a href="#main-yml-front">main.yml</a> 
+    - 🧹 <a href="#vueci-yml-front">vueci.yml</a> 
+    - 📋 <a href="#workflow-summary-frontend">Workflow Summary - Frontend</a> 
+  - ✅ <a href="#considerations-frontend">Considerations - Frontend</a>
+- 🧰 <a href="#backend">BACKEND</a> 
+  - ⚙️ <a href="#ci-structure-backend">CI Structure - Backend</a> 
+  - 🔍 <a href="#workflows-backend">Workflows - Backend</a>
+    - 🟢 <a href="#main-yml-back">main.yml</a>
+    - 🧹 <a href="#goci-yml-back">goci.yml</a>
+    - 📋 <a href="#workflow-summary-backend">Workflows Summary - Backend</a>
+  - ✅ <a href="#considerations-backend">Considerations - Backend</a>
+- 📊 <a href="#">ETL</a>
+  - ⚙️ <a href="#">CI Structure - ETL</a> 
+  - 🔍 <a href="#">Workflows - ETL</a> 
+    - 🟢 <a href="#">*.yml</a> 
+    - 🧹 <a href="#">*.yml</a> 
+    - 📋 <a href="#">Workflow Summary - ETL</a> 
+  - ✅ <a href="#">Considerations - ETL</a>
+
 
 <br>
 
-<span id="">
+<span id="frontend">
 
 ---
 # <div align="center">FRONTEND</div>
@@ -33,7 +41,7 @@ This documentation describes the structure of the Continuous Integration (CI) pr
 
 <br>
 
-<span id="">
+<span id="ci-structure-frontend">
 
 ## ⚙️ CI Structure - Frontend
 
@@ -51,13 +59,13 @@ Both workflows use:
 
 <br>
 
-<span id="">
+<span id="workflows-frontend">
 
 ## 🔍 Workflows - Frontend
 
 Below are the two Continuous Integration (CI) workflows used in the frontend, explaining how they work and with a summary of the main differences between them:
 
-<span id="">
+<span id="main-yml-front">
 
 ### 🟢 `main.yml` — Build, Test and SonarCloud
 
@@ -112,7 +120,7 @@ Runs on **pull requests** for main branches. Steps:
 
 <br>
 
-<span id="">
+<span id="vueci-yml-front">
 
 ### 🧹 `vueci.yml` — Lint + Prettier + Test
 
@@ -167,7 +175,7 @@ Runs every **push** on development branches. Steps:
 
 <br>
 
-<span id="">
+<span id="workflow-summary-frontend">
 
 ### 📋 **Workflow Summary - Frontend**
 
@@ -178,7 +186,7 @@ Runs every **push** on development branches. Steps:
 
 <br>
 
-<span id="">
+<span id="considerations-frontend">
 
 ## ✅ Considerations - Frontend
 - The two workflows complement each other:
@@ -187,7 +195,7 @@ Runs every **push** on development branches. Steps:
 
 <br>
 
-<span id="">
+<span id="backend">
 
 ---
 # <div align="center">BACKEND</div>
@@ -195,7 +203,7 @@ Runs every **push** on development branches. Steps:
 
 <br>
 
-<span id="">
+<span id="ci-structure-backend">
 
 ## ⚙️ CI Structure - Backend
 
@@ -212,13 +220,13 @@ Both workflows use:
 
 <br>
 
-<span id="">
+<span id="workflows-backend">
 
 ## 🔍 Workflows - Backend
 
 Below are the two Continuous Integration (CI) workflows used in the backend, explaining how they work and with a summary of the main differences between them:
 
-<span id="">
+<span id="main-yml-back">
 
 ### 🟢 `main.yml` — Build, Test and SonarCloud Analysis
 
@@ -331,7 +339,7 @@ Executed on **pull requests** for main branches. Steps:
 
 <br>
 
-<span id="">
+<span id="goci-yml-back">
 
 ### 🧹 `goci.yml` — GolangCI-Lint and Quick Tests
 
@@ -463,7 +471,7 @@ Executed every **push** on development branches. Steps:
 
 <br>
 
-<span id="">
+<span id="workflow-summary-backend">
 
 ### 📋 **Workflow Summary - Backend**
 
@@ -474,7 +482,7 @@ Executed every **push** on development branches. Steps:
 
 <br>
 
-<span id="">
+<span id="considerations-backend">
 
 ## ✅ Considerations - Backend
 
