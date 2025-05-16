@@ -21,6 +21,8 @@ Este documento descreve os testes unitários implementados para o pacote `servic
 
 - **Onde serão guardados os resultados dos testes**: Os resultados dos testes serão guardados no sonar cloud para guardar o histórico.
 
+- **Quem garantirá que está seguindo as boas práticas**: A equipe.
+
 🔁 *Essa responsabilidade compartilhada fortalece a cultura de testes e promove mais confiabilidade no ciclo de desenvolvimento contínuo.*
 
 ---
@@ -37,6 +39,23 @@ Este documento descreve os testes unitários implementados para o pacote `servic
 |-------------------------|----------------------------------------------------------------------|
 | `@vue/test-utils`       | Utilizada para montar componentes Vue em ambiente de teste          |
 | `vitest`                | Framework de testes para JavaScript/TypeScript, inspirado no Jest   |
+
+## 🗂 Estrutura do Projeto onde serão guardados os testes
+
+Os testes serão colocados dentro da package do service que quer ser testado
+
+Exemplo: 
+
+```
+project-root/
+│
+├── tests/
+|   └── components
+│          └── doughnut-chart.nuxt.spec.ts  # Arquivo de testes unitários
+|          └── u-text.nuxt.spec.ts # Arquivo de testes unitários
+│
+
+```
 
 ### Instalação das dependências
 
