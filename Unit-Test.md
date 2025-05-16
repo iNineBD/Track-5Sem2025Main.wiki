@@ -19,6 +19,8 @@ Este documento descreve os testes unitários implementados para o pacote `servic
 
 - **Quais unidades serão testadas (back-end)**: Serão testadas as unidades fundamentais do back-end responsáveis pela lógica do negócio, garantindo que o comportamento implementado esteja de acordo com as regras definidas. Não serão testados todo e qualquer método e que retornam algo do banco, serão testados aqueles que retornam os dados das métricas, por exemplo, métodos que retornam métricas específicas de acordo com a role do usuário, validam permissões ou executam cálculos essenciais para a aplicação.
 
+- **Como serão enviados se um teste falho no PR**: Quando rodar a pipeline que irá rodar os testes e algum falhar a pessoa que abriu o PR será notificada.
+
 - **Onde serão guardados os resultados dos testes**: Os resultados dos testes serão guardados no sonar cloud para guardar o histórico.
 
 - **Quem garantirá que está seguindo as boas práticas**: A equipe.
@@ -36,7 +38,7 @@ Este documento descreve os testes unitários implementados para o pacote `servic
 ## 📚 Bibliotecas Utilizadas
 
 | Biblioteca              | Uso                                                                 |
-|-------------------------|----------------------------------------------------------------------|
+|-------------------------|---------------------------------------------------------------------|
 | `@vue/test-utils`       | Utilizada para montar componentes Vue em ambiente de teste          |
 | `vitest`                | Framework de testes para JavaScript/TypeScript, inspirado no Jest   |
 
@@ -58,6 +60,7 @@ project-root/
 │
 
 ```
+---
 
 ### Instalação das dependências
 
@@ -145,7 +148,7 @@ npx vitest run caminho/para/componente.test.ts
 | Biblioteca                         | Uso                                                                 |
 |------------------------------------|---------------------------------------------------------------------|
 | `testing` (Go padrão)              | Estrutura base para definição de testes (`t *testing.T`)            |
-| `github.com/stretchr/testify/assert` | Biblioteca externa para asserções mais legíveis e robustas         |
+| `github.com/stretchr/testify/assert` | Biblioteca externa para asserções mais legíveis e robustas        |
 
 Para instalar o `testify`:
 ```bash
