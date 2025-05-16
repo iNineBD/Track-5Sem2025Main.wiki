@@ -46,7 +46,7 @@ Este documento descreve os testes unitários implementados para o pacote `servic
 
 ## 🗂 Estrutura do Projeto onde serão guardados os testes
 
-Os testes serão colocados dentro da package do service que quer ser testado
+Os testes serão colocados dentro da package de tests que terá um pasta componentes e lá irão ficar os testes das unidades que precisam ser testadas.
 
 Exemplo: 
 
