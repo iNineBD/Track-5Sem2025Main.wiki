@@ -41,7 +41,7 @@ Recomenda-se escrever testes de integração nos seguintes cenários:
 - Valide efeitos visíveis e mudanças no estado global (`useState`, `useAuth`, etc).
 
 **Como fazer:**
-- Estrutura
+- Estrutura:
 ```ts
 import { setup, createPage } from '@nuxt/test-utils/e2e'
 import { describe, it, expect } from 'vitest'
