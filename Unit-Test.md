@@ -131,6 +131,22 @@ Para instalar o `testify`:
 go get github.com/stretchr/testify
 ```
 
+## 🗂 Estrutura do Projeto onde serão guardados os testes
+
+Os testes serão colocados dentro da package do service que quer ser testado
+
+Exemplo: 
+
+```
+project-root/
+│
+├── service/
+│   └── statisticsservice_test.go  # Arquivo de testes unitários
+|   └── statisticsservice.go  # Arquivo do método
+│
+
+```
+
 ---
 
 ## ✅ Testes Implementados
