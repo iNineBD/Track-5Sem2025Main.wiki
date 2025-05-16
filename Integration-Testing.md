@@ -73,66 +73,57 @@ test('renders users fetched from API', async () => {
 })
 ```
 
-### 💻 Back-End (Nuxt Server/API) - Testes
+### 💻 Back-End (Golang)
 
-Este documento apresenta ferramentas recomendadas, boas práticas e exemplos para testes no backend de aplicações Nuxt 3, com foco em APIs e lógica de negócio.
+**Ferramentas recomendadas:**
+- [testing](https://pkg.go.dev/testing/) – pacote nativo de testes do Go.
+- [httptest](https://pkg.go.dev/net/http/httptest/) – criação de servidores HTTP mockados.
+- [testify](https://github.com/stretchr/testify) – assertions e mocks.
+- [sqlmock](https://github.com/DATA-DOG/go-sqlmock) – simular interações com bancos de dados SQL.
+- [dockertest](https://github.com/ory/dockertest) – testes reais com containers de banco.
 
----
+**Boas práticas:**
+- Teste suas rotas utilizando httptest.NewRequest e httptest.NewRecorder.
+- Prefira usar dockertest ou sqlmock para isolar o banco.
+- Crie arquivos _test.go separados por camada (ex: service_test.go, handler_test.go).
 
-#### 🛠️ Ferramentas Recomendadas
+**Exemplo de teste de handler com mock:**
 
-- **Vitest** – framework principal de testes.
-- **Supertest** – para testar endpoints via chamadas HTTP.
-- **@nuxt/test-utils** – suporte nativo para testes de APIs Nuxt.
-- **Testcontainers** – para testes com bancos reais (containers).
+```go
+func TestGetUser(t *testing.T) {
+  req := httptest.NewRequest(http.MethodGet, "/api/user", nil)
+  w := httptest.NewRecorder()
 
-##### Mocks
+  handler := NewUserHandler(mockService)
+  handler.ServeHTTP(w, req)
 
-- **msw** (Mock Service Worker)
-- **nock**
-- **sinon**
+  res := w.Result()
+  defer res.Body.Close()
 
----
-
-#### ✅ Boas Práticas para Testes Back-End
-
-- Prefira testar APIs reais com chamadas HTTP usando Supertest quando possível.
-- Use `setupTest({ server: true })` para habilitar testes das rotas da API (`/server/api/*`).
-- Teste regras de negócio integradas com autenticação, banco e serviços externos.
-- Garanta isolamento dos testes, utilizando bancos em memória ou truncamento dos dados entre execuções.
-
----
-
-#### 🔍 Exemplo de Teste de API
-
-```ts
-// tests/server/api/user.test.ts
-import { setupTest, $fetch } from '@nuxt/test-utils'
-
-await setupTest({ server: true })
-
-test('GET /api/user returns data', async () => {
-  const user = await $fetch('/api/user')
-  expect(user).toHaveProperty('email')
-})
+  body, _ := io.ReadAll(res.Body)
+  assert.Equal(t, http.StatusOK, res.StatusCode)
+  assert.Contains(t, string(body), "email")
+}
+```
 
 #### 🧪 Rodando os Testes
 Para executar todos os testes (unitários, integração e API):
 
+##### Nuxt (front-end)
 ```bash
 npm run test
 ```
 
-**O comando acima cobre:**
-- Testes de componentes Vue
-- Testes de páginas
-- Testes de endpoints da API (/server/api)
-- Testes de integração entre composables, stores e backend
+##### Golang (back-end)
+```bash
+go test ./... -v
+```
 
 #### 📚 Referências
 - [Testing Nuxt 3](https://nuxt.com/docs/getting-started/testing)
-- [Vitest Docs](https://vitest.dev/)
-- [Vue Test Utils](https://test-utils.vuejs.org/)
-- [Cypress](https://www.cypress.io/)
-- [Testcontainers](https://www.testcontainers.org/)
-- [GoMock](https://github.com/golang/mock) – geração de mocks.
+- [Vitest](https://vitest.dev/)
+- [MSW](https://mswjs.io/)
+- [Golang Testing](https://golang.org/pkg/testing/)
+- [Testify](https://github.com/stretchr/testify)
+- [SQLMock](https://github.com/DATA-DOG/go-sqlmock)
+- [DockerTest](https://github.com/ory/dockertest)
