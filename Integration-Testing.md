@@ -40,19 +40,60 @@ Recomenda-se escrever testes de integração nos seguintes cenários:
 - Prefira `msw` para mockar chamadas HTTP.
 - Valide efeitos visíveis e mudanças no estado global (`useState`, `useAuth`, etc).
 
+**Como fazer:**
+- Estrutura
+```ts
+import { setup, createPage } from '@nuxt/test-utils/e2e'
+import { describe, it, expect } from 'vitest'
+
+describe('login page', async () => {
+  await setup({
+    host: 'http://localhost:8787',
+  })
+
+  it('displays the email and password fields', async () => {
+    const page = await createPage('/login')
+    expect(await page.getByTestId('email').isVisible()).toBe(true)
+    expect(await page.getByTestId('password').isVisible()).toBe(true)
+  })
+})
+```
+
 ### 💻 Back-End (Golang)
 
 **Ferramentas:**
 - [testing](https://pkg.go.dev/testing/) – pacote nativo de testes do Go.
-- [httptest](https://pkg.go.dev/net/http/httptest/) – criação de servidores HTTP mockados.
 - [testify](https://github.com/stretchr/testify) – assertions e mocks.
-- [sqlmock](https://github.com/DATA-DOG/go-sqlmock) – simular interações com bancos de dados SQL.
-- [dockertest](https://github.com/ory/dockertest) – testes reais com containers de banco.
 
 **Boas práticas:**
-- Teste suas rotas utilizando httptest.NewRequest e httptest.NewRecorder.
-- Prefira usar dockertest ou sqlmock para isolar o banco.
+- Teste suas rotas utilizando testing e testify.
 - Crie arquivos _test.go separados por camada (ex: service_test.go, handler_test.go).
+
+**Como fazer:**
+- Conexão com o banco:
+```go
+func init() {
+	database.ConnectDB()
+}
+```
+- Estrutura:
+```go
+func TestNomeDoTeste(t *testing.T) {
+    IDProject := int64(123)
+    data1 := "2024-01-01"
+    data2 := "2024-12-31"
+    idUser := int64(456)
+    idRole := int64(789)
+
+    status, response := NomeDaFuncao(IDProject, data1, data2, idUser, idRole)
+
+    assert.Equal(t, http.StatusOK, status)
+    assert.NotNil(t, response["success"])
+}
+```
+
+Certifique-se que a função ConnectDB esteja definida em pkg/database/db.go e conecte corretamente ao banco PostgreSQL que possui os dados reais.
+
 
 #### 🧪 Rodando os Testes
 Para executar todos os testes (unitários, integração e API):
