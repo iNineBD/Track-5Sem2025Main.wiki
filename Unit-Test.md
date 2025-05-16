@@ -19,6 +19,7 @@ Este documento descreve os testes unitários implementados para o pacote `servic
 
 - **Quais unidades serão testadas (back-end)**: Serão testadas as unidades fundamentais do back-end responsáveis pela lógica do negócio, garantindo que o comportamento implementado esteja de acordo com as regras definidas. Não serão testados todo e qualquer método e que retornam algo do banco, serão testados aqueles que retornam os dados das métricas, por exemplo, métodos que retornam métricas específicas de acordo com a role do usuário, validam permissões ou executam cálculos essenciais para a aplicação.
 
+- **Onde serão guardados os resultados dos testes**: Os resultados dos testes serão guardados no sonar cloud para guardar o histórico.
 
 🔁 *Essa responsabilidade compartilhada fortalece a cultura de testes e promove mais confiabilidade no ciclo de desenvolvimento contínuo.*
 
