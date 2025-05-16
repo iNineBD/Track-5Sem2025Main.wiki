@@ -29,7 +29,7 @@ Recomenda-se escrever testes de integração nos seguintes cenários:
 
 ### 🖥️ Front-End (Nuxt 3)
 
-**Ferramentas recomendadas:**
+**Ferramentas:**
 - [Vue Test Utils](https://test-utils.vuejs.org/) + [Vitest](https://vitest.dev/) (integração oficial via Nuxt)
 - [@nuxt/test-utils](https://nuxt.com/docs/getting-started/testing#unit-tests) – utilitário oficial para testar páginas, componentes e APIs locais.
 - [Cypress](https://www.cypress.io/) – testes E2E (end-to-end)
@@ -42,7 +42,7 @@ Recomenda-se escrever testes de integração nos seguintes cenários:
 
 ### 💻 Back-End (Golang)
 
-**Ferramentas recomendadas:**
+**Ferramentas:**
 - [testing](https://pkg.go.dev/testing/) – pacote nativo de testes do Go.
 - [httptest](https://pkg.go.dev/net/http/httptest/) – criação de servidores HTTP mockados.
 - [testify](https://github.com/stretchr/testify) – assertions e mocks.
