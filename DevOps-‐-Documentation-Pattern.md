@@ -5,7 +5,6 @@ This document defines the **standard structure**, **formatting rules**, and **wr
 <br>
 
 ## 🧩 Summary
-
 - 🧱 <a href="#document-structure">1. Document Structure</a>  
 - ✍️ <a href="#formatting-standards">2. Formatting Standards</a>  
 - 🗒️ <a href="#naming-and-file-conventions">3. Naming and File Conventions</a>  
