@@ -6,7 +6,6 @@ This document aims to standardize development practices across all project repos
 <br>
 
 ## 🧩 Summary
-- 🎯 <a href="#objective">Objective</a>
 - 🚀 <a href="#branch-pattern">Branch Pattern</a>
 - 📦 <a href="#commit-pattern">Commit Pattern</a>
 - 🚧 <a href="#pull-request-pattern">Pull Request Pattern</a>
