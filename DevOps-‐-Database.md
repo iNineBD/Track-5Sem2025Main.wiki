@@ -1,5 +1,36 @@
 # Documentação: Banco de Dados em DevOps e Atlas Schema Migration
 
+## 🧩 Summary
+- 🎯 <a href="#A Importância do Banco de Dados no Cenário DevOps">1 A Importância do Banco de Dados no Cenário DevOps</a>
+  - ⚙️ <a href="#Contexto Atual">1.1 Contexto Atual</a> 
+  - ⚙️ <a href="#Database DevOps: Integrando o Banco ao Pipeline">1.2 Database DevOps: Integrando o Banco ao Pipeline</a> 
+  - ⚙️ <a href="#Benefícios Estratégicos">1.3 Benefícios Estratégicos</a> 
+- 🎯 <a href="#Atlas: Ferramenta de Versionamento de Schema">2 Atlas: Ferramenta de Versionamento de Schema</a>
+  - ⚙️ <a href="#Visão Geral do Atlas ">2.1 Visão Geral do Atlas </a> 
+  - ⚙️ <a href="#Principais Características">2.2 Principais Características</a> 
+- 🎯 <a href="#Configuração do Ambiente Atlas">3 Configuração do Ambiente Atlas</a>
+  - ⚙️ <a href="#Arquivo de Configuração (atlas.hcl)">3.1 Arquivo de Configuração (atlas.hcl)</a> 
+  - ⚙️ <a href="#Comando de Inspeção">3.2 Comando de Inspeção</a> 
+- 🎯 <a href="#Arquitetura do Data Warehouse">4 Arquitetura do Data Warehouse</a>
+  - ⚙️ <a href="#Modelo Dimensional">4.1 Modelo Dimensional</a> 
+  - ⚙️ <a href="#Tabelas de Dimensão">4.2 Tabelas de Dimensão</a> 
+  - ⚙️ <a href="#Tabelas de Fato">4.3 Tabelas de Fato</a> 
+  - ⚙️ <a href="#Relacionamentos e Integridade">4.4 Relacionamentos e Integridade</a> 
+- 🎯 <a href="#Operações de Migração">5 Operações de Migração</a>
+  - ⚙️ <a href="#Relacionamentos e Integridade">5.1 Geração de Migrações</a> 
+  - ⚙️ <a href="#Aplicação de Migrações">5.2 Aplicação de Migrações</a> 
+  - ⚙️ <a href="#Relacionamentos e Integridade">5.3 Relacionamentos e Integridade</a> 
+- 🎯 <a href="#Benefícios da Implementação">6 Benefícios da Implementação</a>
+  - ⚙️ <a href="#Rastreabilidade Completa">6.1 Rastreabilidade Completa</a> 
+  - ⚙️ <a href="#Sincronização entre Ambientes">6.2 Sincronização entre Ambientes</a> 
+  - ⚙️ <a href="#Colaboração Eficiente">6.3 Colaboração Eficiente</a> 
+  - ⚙️ <a href="#Rollback Seguro">6.4 Rollback Seguro</a> 
+  - ⚙️ <a href="#Integração CI/CD">6.5 Integração CI/CD</a> 
+- 🎯 <a href="#Arquitetura do Data Warehouse">4 Arquitetura do Data Warehouse</a>
+
+
+
+
 ## 1. A Importância do Banco de Dados no Cenário DevOps
 
 ### 1.1 Contexto Atual
@@ -107,7 +138,7 @@ O projeto implementa um Data Warehouse seguindo o modelo dimensional com estrutu
 
 ### 4.3 Tabelas de Fato
 
-**fato_cards**: Tabela central que registra eventos relacionados aos cartões, conectando todas as dimensões e incluindo métricas quantitativas como 'qtd_cards'.
+**fato_cards**: Tabela central que registra eventos relacionados aos cartões, conectando todas as dimensões e incluindo métricas quantitativas como `qtd_cards`.
 
 ### 4.4 Relacionamentos e Integridade
 
