@@ -304,3 +304,5 @@ Adição de `email` e `password` (dados de autenticação).
 A integração do Atlas no pipeline DevOps representa um avanço significativo na gestão de banco de dados, proporcionando o mesmo nível de controle e automação que já aplicamos ao código-fonte. Esta abordagem não apenas melhora a confiabilidade e eficiência dos deployments, mas também democratiza o acesso às informações de schema, permitindo que toda a equipe contribua de forma mais efetiva para a evolução da arquitetura de dados.
 
 O modelo dimensional implementado no projeto demonstra como estruturas de dados bem planejadas, combinadas com ferramentas modernas de versionamento, criam uma base sólida para análises avançadas e crescimento sustentável da aplicação.
+
+Repositório com documentação da ferramenta : https://github.com/ariga/atlas
