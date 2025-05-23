@@ -30,9 +30,9 @@ A adoção de práticas DevOps para banco de dados resulta em:
 
 ## 2. Atlas: Ferramenta de Versionamento de Schema
 
-### 2.1 Visão Geral do Atlas
+### 2.1 Visão Geral do Atlas 
 
-Atlas é uma ferramenta moderna e poderosa para gerenciamento de schema de banco de dados, desenvolvida especificamente para atender às demandas do DevOps moderno. Diferentemente de ferramentas tradicionais, o Atlas adota uma abordagem declarativa e oferece integração nativa com linguagens de programação.
+[Atlas](https://github.com/ariga/atlas) é uma ferramenta moderna e poderosa para gerenciamento de schema de banco de dados, desenvolvida especificamente para atender às demandas do DevOps moderno. Diferentemente de ferramentas tradicionais, o Atlas adota uma abordagem declarativa e oferece integração nativa com linguagens de programação.
 
 ### 2.2 Principais Características
 
