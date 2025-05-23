@@ -1,36 +1,76 @@
 # Documentação: Banco de Dados em DevOps e Atlas Schema Migration
 
-## 🧩 Summary
-# Documentação: Banco de Dados em DevOps e Atlas Schema Migration
-- [🎯 1. A Importância do Banco de Dados no Cenário DevOps](#1-a-importância-do-banco-de-dados-no-cenário-devops)
-  - [⚙️ 1.1 Contexto Atual](#11-contexto-atual)
-  - [⚙️ 1.2 Database DevOps: Integrando o Banco ao Pipeline](#12-database-devops-integrando-o-banco-ao-pipeline)
-  - [⚙️ 1.3 Benefícios Estratégicos](#13-benefícios-estratégicos)
-- [🎯 2. Atlas: Ferramenta de Versionamento de Schema](#2-atlas-ferramenta-de-versionamento-de-schema)
-  - [⚙️ 2.1 Visão Geral do Atlas](#21-visão-geral-do-atlas)
-  - [⚙️ 2.2 Principais Características](#22-principais-características)
-- [🎯 3. Configuração do Ambiente Atlas](#3-configuração-do-ambiente-atlas)
-  - [⚙️ 3.1 Arquivo de Configuração (atlas.hcl)](#31-arquivo-de-configuração-atlashcl)
-  - [⚙️ 3.2 Comando de Inspeção](#32-comando-de-inspeção)
-- [🎯 4. Arquitetura do Data Warehouse](#4-arquitetura-do-data-warehouse)
-  - [⚙️ 4.1 Modelo Dimensional](#41-modelo-dimensional)
-  - [⚙️ 4.2 Tabelas de Dimensão](#42-tabelas-de-dimensão)
-  - [⚙️ 4.3 Tabelas de Fato](#43-tabelas-de-fato)
-  - [⚙️ 4.4 Relacionamentos e Integridade](#44-relacionamentos-e-integridade)
-- [🎯 5. Operações de Migração](#5-operações-de-migração)
-  - [⚙️ 5.1 Geração de Migrações](#51-geração-de-migrações)
-  - [⚙️ 5.2 Aplicação de Migrações](#52-aplicação-de-migrações)
-  - [⚙️ 5.3 Relacionamentos e Integridade](#53-relacionamentos-e-integridade)
-- [🎯 6. Benefícios da Implementação](#6-benefícios-da-implantação)
-  - [⚙️ 6.1 Rastreabilidade Completa](#61-rastreabilidade-completa)
-  - [⚙️ 6.2 Sincronização entre Ambientes](#62-sincronização-entre-ambientes)
-  - [⚙️ 6.3 Colaboração Eficiente](#63-colaboração-eficiente)
-  - [⚙️ 6.4 Rollback Seguro](#64-rollback-seguro)
-  - [⚙️ 6.5 Integração CI/CD](#65-integração-cicd)
-- [🎯 7. Melhores Práticas](#7-melhores-práticas)
-- [🎯 8. Evolução do Esquema (V1 → V2 → V3)](#8-evolução-do-esquema-v1--v2--v3)
-- [🎯 9. Conclusão](#9-conclusão)
+## 🧩 Sumário
 
+<details>
+<summary><strong>🎯 1. A Importância do Banco de Dados no Cenário DevOps</strong></summary>
+
+- [⚙️ 1.1 Contexto Atual](#11-contexto-atual)
+- [⚙️ 1.2 Database DevOps: Integrando o Banco ao Pipeline](#12-database-devops-integrando-o-banco-ao-pipeline)
+- [⚙️ 1.3 Benefícios Estratégicos](#13-benefícios-estratégicos)
+</details>
+
+<details>
+<summary><strong>🎯 2. Atlas: Ferramenta de Versionamento de Schema</strong></summary>
+
+- [⚙️ 2.1 Visão Geral do Atlas](#21-visão-geral-do-atlas)
+- [⚙️ 2.2 Principais Características](#22-principais-características)
+</details>
+
+<details>
+<summary><strong>🎯 3. Configuração do Ambiente Atlas</strong></summary>
+
+- [⚙️ 3.1 Arquivo de Configuração (atlas.hcl)](#31-arquivo-de-configuração-atlashcl)
+- [⚙️ 3.2 Comando de Inspeção](#32-comando-de-inspeção)
+</details>
+
+<details>
+<summary><strong>🎯 4. Arquitetura do Data Warehouse</strong></summary>
+
+- [⚙️ 4.1 Modelo Dimensional](#41-modelo-dimensional)
+- [⚙️ 4.2 Tabelas de Dimensão](#42-tabelas-de-dimensão)
+- [⚙️ 4.3 Tabelas de Fato](#43-tabelas-de-fato)
+- [⚙️ 4.4 Relacionamentos e Integridade](#44-relacionamentos-e-integridade)
+</details>
+
+<details>
+<summary><strong>🎯 5. Operações de Migração</strong></summary>
+
+- [⚙️ 5.1 Geração de Migrações](#51-geração-de-migrações)
+- [⚙️ 5.2 Aplicação de Migrações](#52-aplicação-de-migrações)
+- [⚙️ 5.3 Relacionamentos e Integridade](#53-relacionamentos-e-integridade)
+</details>
+
+<details>
+<summary><strong>🎯 6. Benefícios da Implementação</strong></summary>
+
+- [⚙️ 6.1 Rastreabilidade Completa](#61-rastreabilidade-completa)
+- [⚙️ 6.2 Sincronização entre Ambientes](#62-sincronização-entre-ambientes)
+- [⚙️ 6.3 Colaboração Eficiente](#63-colaboração-eficiente)
+- [⚙️ 6.4 Rollback Seguro](#64-rollback-seguro)
+- [⚙️ 6.5 Integração CI/CD](#65-integração-cicd)
+</details>
+
+<details>
+<summary><strong>🎯 7. Melhores Práticas</strong></summary>
+
+- [⚙️ 7.1 Nomenclatura Consistente](#71-nomenclatura-consistente)
+- [⚙️ 7.2 Migrações Incrementais](#72-migrações-incrementais)
+- [⚙️ 7.3 Testes de Migração](#73-testes-de-migração)
+- [⚙️ 7.4 Backup Preventivo](#74-backup-preventivo)
+- [⚙️ 7.5 Documentação](#75-documentação)
+</details>
+
+<details>
+<summary><strong>🎯 8. Evolução do Esquema (V1 → V2 → V3)</strong></summary>
+
+- [⚙️ 8.1 Mudanças de V1 para V2](#81-mudanças-de-v1-para-v2)
+- [⚙️ 8.2 Mudanças de V2 para V3](#82-mudanças-de-v2-para-v3)
+</details>
+
+<details>
+<summary><strong>🎯 9. Conclusão</strong></summary>
+</details>
 
 ## 1. A Importância do Banco de Dados no Cenário DevOps
 
