@@ -267,6 +267,13 @@ Manter documentação atualizada sobre mudanças de schema e seus impactos.
 
 ## 8. Evolução do Esquema (V1 → V2 → V3)
 
+### 8.1 Compatibilidade do sistema com o Banco 
+ | **Sistema** | **BD** |
+  | :---: | :--- |
+  | [Sprint 1](https://github.com/iNineBD/Track-5Sem2025Main/tree/sprint-1) | V1 | 
+  | [Sprint 2](https://github.com/iNineBD/Track-5Sem2025Main/tree/sprint-2) | V2 |
+  | [Sprint 3](https://github.com/iNineBD/Track-5Sem2025Main/tree/sprint-3) | V3 |
+
 ### 8.1 Mudanças de V1 para V2
 Adição de novas tabelas de dimensão temporal:
 
