@@ -1,7 +1,23 @@
+<span id="objective">
+
 ## 🎯 Objective
 This document aims to standardize development practices across all project repositories, promoting consistency, readability, and efficient collaboration among team members. The guidelines apply to all stakeholders, including Frontend, Backend, and ETL teams.
 
 <br>
+
+## 🧩 Summary
+- 🚀 <a href="#branch-pattern">Branch Pattern</a>
+- 📦 <a href="#commit-pattern">Commit Pattern</a>
+- 🚧 <a href="#pull-request-pattern">Pull Request Pattern</a>
+- 📌 <a href="#guidelines">Guidelines</a>
+- 👀 <a href="#code-review">Code Review</a>
+- 🔖 <a href="#version-tag-pattern">Version Tag Pattern</a>
+- ✅ <a href="#definition-of-done">Definition of Done (DoD)</a>
+- 🟢 <a href="#definition-of-ready">Definition of Ready (DoR)</a>
+
+<br>
+
+<span id="branch-pattern">
 
 ## 🚀 Branch Pattern
 
@@ -26,6 +42,8 @@ TRK-01-creation-of-project-repositories
 > Use lowercase letters and hyphens instead of spaces. The issue code must come from the management tool, in our case, Jira.
 
 <br>
+
+<span id="commit-pattern">
 
 ## 📦 Commit Pattern
 
@@ -52,6 +70,8 @@ TRK-01 - feat: Creation of project repositories
 
 <br>
 
+<span id="pull-request-pattern">
+
 ## 🚧 Pull Request Pattern
 
 ### 🔤 Format:
@@ -75,6 +95,8 @@ TRK-01 - [Feature] Creating project repositories
 
 <br>
 
+<span id="guidelines">
+
 ## 📌 Guidelines:
 - Every new feature or fix must go through PR.
 - When opening the PR:
@@ -84,6 +106,8 @@ TRK-01 - [Feature] Creating project repositories
   - Make sure the branch is up to date with the sprint branch.
 
 <br>
+
+<span id="code-review">
 
 ## 👀 Code Review
 - Every PR must be reviewed by at least **one team member**.
@@ -96,6 +120,8 @@ TRK-01 - [Feature] Creating project repositories
 > No PR should be merged without approval and without `success` in the CI workflow.
 
 <br>
+
+<span id="version-tag-pattern">
 
 ## 🔖 Version Tag Pattern
 
@@ -115,6 +141,8 @@ sprint - 1
 
 <br>
 
+<span id="definition-of-done">
+
 ## ✅ Definition of Done (DoD)
 
 Minimum criteria to consider a task as **complete**:
@@ -128,6 +156,8 @@ Minimum criteria to consider a task as **complete**:
 - ✅ Functionality validated with the PO or team.
 
 <br>
+
+<span id="definition-of-ready">
 
 ## 🟢 Definition of Ready (DoR)
 
