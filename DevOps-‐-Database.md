@@ -64,8 +64,9 @@
 <details>
 <summary><strong>🎯 8. Evolução do Esquema (V1 → V2 → V3)</strong></summary>
 
-- [⚙️ 8.1 Mudanças de V1 para V2](#81-mudanças-de-v1-para-v2)
-- [⚙️ 8.2 Mudanças de V2 para V3](#82-mudanças-de-v2-para-v3)
+- [⚙️ 8.1 Compatibilidade do sistema com o banco](#81-compatibilidade-do-sistema-com-o-banco))
+- [⚙️ 8.2 Mudanças de V1 para V2](#82-mudanças-de-v1-para-v2)
+- [⚙️ 8.3 Mudanças de V2 para V3](#83-mudanças-de-v2-para-v3)
 </details>
 
 <details>
@@ -274,7 +275,7 @@ Manter documentação atualizada sobre mudanças de schema e seus impactos.
   | [Sprint 2](https://github.com/iNineBD/Track-5Sem2025Main/tree/sprint-2) | V2 |
   | [Sprint 3](https://github.com/iNineBD/Track-5Sem2025Main/tree/sprint-3) | V3 |
 
-### 8.1 Mudanças de V1 para V2
+### 8.2 Mudanças de V1 para V2
 Adição de novas tabelas de dimensão temporal:
 
 dim_time, dim_day, dim_month, dim_year, dim_hour, dim_minute.
@@ -293,7 +294,7 @@ Adição de `id_time` (relacionamento com dim_time).
 
 Remoção de `created_date` e `modified_date`.
 
-### 8.2 Mudanças de V2 para V3
+### 8.3 Mudanças de V2 para V3
 Nova tabela dim_platform:
 
 Armazena plataformas onde os projetos são desenvolvidos.
