@@ -64,7 +64,7 @@
 <details>
 <summary><strong>🎯 8. Evolução do Esquema (V1 → V2 → V3)</strong></summary>
 
-- [⚙️ 8.1 Compatibilidade do sistema com o banco](#81-compatibilidade-do-sistema-com-o-banco))
+- [⚙️ 8.1 Compatibilidade do sistema com o banco](#81-compatibilidade-do-sistema-com-o-banco)
 - [⚙️ 8.2 Mudanças de V1 para V2](#82-mudanças-de-v1-para-v2)
 - [⚙️ 8.3 Mudanças de V2 para V3](#83-mudanças-de-v2-para-v3)
 </details>
