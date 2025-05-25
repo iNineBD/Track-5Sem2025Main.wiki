@@ -24,4 +24,4 @@ A funcionalidade de filtros avançados facilita a análise direcionada dos dados
 
 
 # 📉Burndown 
-- Colocar aqui
+![image](https://github.com/user-attachments/assets/99d5e2c5-9a8b-46c3-a58b-702fda205f2f)
