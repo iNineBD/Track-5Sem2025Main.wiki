@@ -464,129 +464,195 @@ graph TD
 ##### Core Framework
 ```json
 {
-  "nuxt": "^3.8.0",
-  "vue": "^3.3.0",
-  "@nuxt/typescript-build": "^3.0.0"
+  "nuxt": "^3.15.4",
+  "vue": "latest",
+  "vue-router": "latest"
 }
 ```
 
 ##### UI e Styling
 ```json
 {
-  "@nuxtjs/tailwindcss": "^6.8.0",
-  "@headlessui/vue": "^1.7.0",
-  "@heroicons/vue": "^2.0.0",
-  "vue-chartjs": "^5.2.0",
-  "chart.js": "^4.4.0"
+  "@nuxt/ui": "^2.21.0",
+  "@nuxt/image": "^1.9.0",
+  "v-calendar": "^3.1.2",
+  "vue-chartjs": "^5.3.2",
+  "chart.js": "^4.4.8"
 }
 ```
 
-##### Utilities
+##### State Management
 ```json
 {
-  "axios": "^1.6.0",
-  "@vueuse/core": "^10.5.0",
-  "date-fns": "^2.30.0",
-  "lodash-es": "^4.17.0"
+  "@pinia/nuxt": "^0.11.0",
+  "pinia": "^3.0.2",
+  "pinia-plugin-persistedstate": "^4.2.0"
+}
+```
+
+##### Authentication & HTTP
+```json
+{
+  "nuxt-auth-utils": "^0.5.19",
+  "axios": "^1.8.4"
+}
+```
+
+##### Validation & Utilities
+```json
+{
+  "yup": "^1.6.1",
+  "zod": "^3.24.2",
+  "date-fns": "^2.30.0"
+}
+```
+
+##### Development Dependencies
+```json
+{
+  "@nuxt/eslint": "^1.3.0",
+  "@nuxt/eslint-config": "^1.3.0",
+  "@nuxt/test-utils": "^3.17.2",
+  "@types/node": "^22.14.0",
+  "@vitejs/plugin-vue": "^5.2.3",
+  "@vitest/coverage-v8": "^3.1.1",
+  "@vue/test-utils": "^2.4.6",
+  "@vue/typescript-plugin": "^2.2.8",
+  "eslint": "^9.23.0",
+  "eslint-config-prettier": "^10.1.1",
+  "eslint-plugin-prettier": "^5.2.6",
+  "happy-dom": "^17.4.4",
+  "jsdom": "^26.0.0",
+  "playwright-core": "^1.51.1",
+  "prettier": "^3.5.3",
+  "sonarqube-scanner": "^4.3.0",
+  "typescript": "^5.8.2",
+  "vitest": "^3.0.9"
 }
 ```
 
 #### 6.2.2 Backend Dependencies
 
-##### Core
+##### Core Framework
 ```go
-module track-backend
+module inine-track
+go 1.23.4
 
 require (
-    github.com/gin-gonic/gin v1.9.1
-    github.com/lib/pq v1.10.9
-    github.com/golang-jwt/jwt/v5 v5.0.0
+    github.com/gin-gonic/gin v1.10.0
+    github.com/gin-contrib/cors v1.7.4
     github.com/swaggo/gin-swagger v1.6.0
+    github.com/swaggo/files v1.0.1
+    github.com/swaggo/swag v1.16.4
 )
 ```
 
 ##### Database e ORM
 ```go
 require (
-    gorm.io/gorm v1.25.5
-    gorm.io/driver/postgres v1.5.4
-    github.com/golang-migrate/migrate/v4 v4.16.2
+    gorm.io/gorm v1.25.12
+    gorm.io/driver/postgres v1.5.11
 )
 ```
 
-##### Validation e Utils
+##### Authentication & Security
 ```go
 require (
-    github.com/go-playground/validator/v10 v10.15.5
-    github.com/joho/godotenv v1.4.0
-    go.uber.org/zap v1.26.0
+    github.com/golang-jwt/jwt v3.2.2+incompatible
+    golang.org/x/crypto v0.37.0
+)
+```
+
+##### Configuration & Email
+```go
+require (
+    github.com/joho/godotenv v1.5.1
+    gopkg.in/gomail.v2 v2.0.0-20160411212932-81ebce5c23df
+)
+```
+
+##### Testing Dependencies
+```go
+require (
+    bou.ke/monkey v1.0.2 // indirect
+    github.com/DATA-DOG/go-sqlmock v1.5.2 // indirect
+    github.com/stretchr/testify v1.10.0 // indirect
 )
 ```
 
 #### 6.2.3 ETL Dependencies
 
-##### Core Python
+##### Core Python & Data Processing
 ```
-pandas==2.1.3
-sqlalchemy==2.0.23
-psycopg2-binary==2.9.9
-requests==2.31.0
+pandas==2.2.3
+numpy==1.26.4
+SQLAlchemy==2.0.41
 ```
 
-##### Data Processing
+##### Database Connectivity
 ```
-numpy==1.25.2
-python-dateutil==2.8.2
+psycopg==3.2.9
+psycopg-binary==3.2.9
+psycopg2-binary==2.9.10
+asyncpg==0.30.0
+aiopg==1.5.0a1
+aiosqlite==0.21.0
+```
+
+##### Web Framework & API
+```
+fastapi==0.115.12
+uvicorn==0.34.2
+starlette==0.32.0.post1
+```
+
+##### Workflow Management
+```
+prefect==2.14.6
+alembic==1.15.2
+```
+
+##### Authentication & Validation
+```
+pydantic==2.11.4
+pydantic-core==2.33.2
+pydantic-extra-types==2.10.4
+pydantic-settings==2.9.1
+```
+
+##### Utilities & Tools
+```
+requests==2.32.3
+python-dateutil==2.9.0.post0
+python-dotenv==1.1.0
 pytz==2023.3
 ```
 
-##### Development
+##### Development & Testing
 ```
-pytest==7.4.3
+pytest==8.3.5
 pytest-cov==4.1.0
-flake8==6.1.0
-python-dotenv==1.0.0
+black==25.1.0
+flake8==7.0.0
+autopep8==2.0.4
+coverage==7.4.4
 ```
 
-### 6.3 Serviços Externos
+##### Integration & External Services
+```
+python-taiga==1.3.2
+apprise==1.9.3
+docker==6.1.3
+kubernetes==28.1.0
+```
 
-#### 6.3.1 Hospedagem e Infraestrutura
-
-##### DigitalOcean
-- **Serviços Utilizados**:
-  - Droplets (VPS)
-  - Managed Databases (PostgreSQL)
-  - Spaces (Object Storage)
-  - Load Balancers
-- **Configuração**:
-  - 2GB RAM, 1vCPU para aplicação
-  - 4GB RAM, 2vCPU para banco de dados
-  - CDN para assets estáticos
-- **Monitoramento**: DigitalOcean Monitoring + Alertas
-
-##### GitHub Actions
-- **Workflows**:
-  - CI/CD para frontend
-  - CI/CD para backend
-  - CI/CD para ETL
-  - Testes automatizados
-  - Deploy automatizado
-- **Triggers**: Push para main, Pull Requests
-- **Secrets**: Credenciais de deploy e APIs
-
-### 6.4 Dependências de Desenvolvimento
-
-#### 6.4.1 Ferramentas de Qualidade
-
-##### Linting e Formatting
-- **Frontend**: ESLint, Prettier
-- **Backend**: golangci-lint, gofmt
-- **ETL**: flake8, black
-
-##### Testing
-- **Frontend**: Jest, Vue Test Utils
-- **Backend**: Go testing package, testify
-- **ETL**: pytest, unittest
+##### Data Formats & Processing
+```
+beautifulsoup4==4.13.4
+PyYAML==6.0.2
+Jinja2==3.1.6
+croniter==2.0.7
+```
 
 <br>
 
@@ -699,28 +765,6 @@ cd Track-5Sem2025ETL
    cd Track-5Sem2025ETL
    ```
 
-2. **Configure as variáveis de ambiente:**
-   ```bash
-   # Crie o arquivo .env (não existe .env.example no projeto)
-   touch .env
-   ```
-   
-   No arquivo `.env`, configure conforme necessário para suas integrações:
-   ```env
-   # Database (se necessário)
-   DATABASE_URL=postgresql://usuario:senha@localhost:5432/track_database
-   
-   # Taiga API (se necessário)
-   TAIGA_URL=https://api.taiga.io/api/v1
-   TAIGA_USERNAME=seu_usuario
-   TAIGA_PASSWORD=sua_senha
-   
-   # Jira API (se necessário)
-   JIRA_URL=https://sua-empresa.atlassian.net
-   JIRA_USERNAME=seu_email@empresa.com
-   JIRA_API_TOKEN=seu_token_api
-   ```
-
 3. **Instale as dependências:**
    ```bash
    pip install -r requirements.txt
@@ -811,5 +855,5 @@ pytest --disable-warnings --cov=etl_taiga --cov-report=html:coverage_report --co
 ---
 
 *Documento mantido pela equipe de desenvolvimento do Track Project*  
-*Última atualização: 20 de maio de 2025 - 21h55*  
-*Versão: 1.0.0*
+*Última atualização: 26 de maio de 2025 - 19h12*  
+*Versão: 1.1*
