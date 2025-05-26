@@ -17,8 +17,11 @@ Durante esta sprint, foram desenvolvidas quatro novas métricas para análise de
 
 Além disso, foi implementada a tela de login da aplicação, permitindo a autenticação de diferentes tipos de usuários para acesso às métricas personalizadas.
 
-```Add vídeo aqui```
+https://github.com/user-attachments/assets/4bb407cb-d21c-451a-a7cf-86028c98c0e4
 
+---
+
+https://github.com/user-attachments/assets/ff5541c3-491b-4837-ae91-4bc8169d5d21
 
 # 📝Conclusão da Sprint
 Concluímos a segunda sprint com sucesso, cumprindo todos os objetivos planejados. A modelagem do Data Warehouse foi refinada para suportar novas métricas e a aplicação ganhou robustez com a implementação do login e a segmentação de dados por perfil de usuário. Essas melhorias garantem mais segurança, escalabilidade e direcionamento nas análises, preparando a base para a próxima etapa de desenvolvimento de indicadores avançados e otimizações.
