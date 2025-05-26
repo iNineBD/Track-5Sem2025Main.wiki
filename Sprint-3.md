@@ -17,6 +17,10 @@ Durante esta sprint, foi desenvolvido um sistema de filtros avançados e integra
 
 https://github.com/user-attachments/assets/e24fe773-e329-4f0d-97e6-8e7181bd6839
 
+---
+
+https://github.com/user-attachments/assets/4079aa37-ad77-4b16-9e65-9312248a8ba6
+
 # 📝Conclusão da Sprint
 A Sprint 3 representou um marco significativo no desenvolvimento da plataforma, introduzindo funcionalidades essenciais que transformam a ferramenta em uma solução mais robusta e versátil. A implementação dos filtros avançados permite análises mais precisas e direcionadas, enquanto a integração com Jira centraliza informações de múltiplas fontes, proporcionando uma visão holística dos projetos.
 A funcionalidade de filtros avançados facilita a análise direcionada dos dados, atendendo às necessidades de diferentes perfis de usuários. A integração com Jira permite que equipes que já utilizam essa plataforma possam aproveitar ao máximo os dados existentes, criando dashboards mais completos e informativos.
