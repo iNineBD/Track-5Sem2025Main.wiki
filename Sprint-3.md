@@ -15,8 +15,7 @@ Durante esta sprint, foi desenvolvido um sistema de filtros avançados e integra
 - Consolidação de Dados: Centralização de informações de múltiplas fontes em uma única interface
 - Análise Comparativa: Possibilidade de comparar métricas entre diferentes projetos e plataformas
 
-```Add vídeo aqui```
-
+https://github.com/user-attachments/assets/e24fe773-e329-4f0d-97e6-8e7181bd6839
 
 # 📝Conclusão da Sprint
 A Sprint 3 representou um marco significativo no desenvolvimento da plataforma, introduzindo funcionalidades essenciais que transformam a ferramenta em uma solução mais robusta e versátil. A implementação dos filtros avançados permite análises mais precisas e direcionadas, enquanto a integração com Jira centraliza informações de múltiplas fontes, proporcionando uma visão holística dos projetos.
