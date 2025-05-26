@@ -5,7 +5,8 @@ O principal objetivo desta sprint foi expandir significativamente as funcionalid
 
 # Diagrama de Entidade de Relacionamento (DER)
 ## Modelagem do DW
-- Colocar aqui
+![track - dw_track_develop_test](https://github.com/user-attachments/assets/ed33b79d-6648-41be-a0d7-7a6e745846a6)
+
 
 
 # 📌 Painéis com Métricas 
