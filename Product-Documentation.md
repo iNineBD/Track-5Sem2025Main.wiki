@@ -222,7 +222,7 @@ graph TB
 
 #### RF09 - Integration with other systems
 - **Descrição**: The system must create an API for integration with other systems, such as Jira, allowing the import and export of data between platforms to centralize metrics from different task management tools.
-- **Status**: 🟡 Em Progresso
+- **Status**: ✅ Implementado
 - **Critérios de Aceitação**:
   - A API deve permitir importação e exportação de dados com plataformas externas (como Jira).
   - A integração deve seguir um formato padronizado (ex: JSON) e conter autenticação.
@@ -241,7 +241,7 @@ graph TB
 
 #### RNF02 - Responsiveness
 - **Descrição**: The system must be responsive and accessible on different devices (Desktop and Mobile), automatically adapting to the screen size of the device used, ensuring a consistent user experience across all platforms.
-- **Status**: 🟡 Em Progresso
+- **Status**: ✅ Implementado
 - **Critérios de Aceitação**:
   - O sistema deve se adaptar automaticamente a resoluções mobile e desktop.
   - Não deve haver sobreposição de elementos em diferentes tamanhos de tela.
@@ -285,10 +285,8 @@ graph TD
     I -->|Sim| J[Dashboard Principal]
     J --> K[Visualizar Métricas]
     J --> L[Aplicar Filtros]
-    J --> M[Exportar Dados]
     K --> N[Análise Detalhada]
     L --> K
-    M --> O[Download CSV]
 ```
 
 ### 5.2 Casos de Uso Detalhados
@@ -375,25 +373,7 @@ graph TD
   - **FA001**: Filtro resulta em dados vazios - Exibir mensagem informativa
   - **FA002**: Múltiplos filtros - Permitir combinações
 
-#### UC05 - Exportar Relatório
-- **Ator Principal**: Usuário autenticado
-- **Objetivo**: Baixar dados em formato CSV
-- **Pré-condições**: 
-  - Dados carregados no dashboard
-  - Permissão para exportação
-- **Fluxo Principal**:
-  1. Usuário clica em "Exportar"
-  2. Sistema prepara dados conforme filtros ativos
-  3. Gera arquivo CSV
-  4. Inicia download do arquivo
-- **Pós-condições**: 
-  - Arquivo CSV baixado
-  - Log de exportação registrado
-- **Fluxos Alternativos**:
-  - **FA001**: Dados muito grandes - Processar em lotes
-  - **FA002**: Erro na geração - Tentar novamente
-
-#### UC06 - Sincronização de Dados Externos
+#### UC05 - Sincronização de Dados Externos
 - **Ator Principal**: Sistema ETL (automatizado)
 - **Objetivo**: Atualizar dados das APIs externas
 - **Pré-condições**: 
@@ -422,7 +402,7 @@ graph TD
 4. **Tomada de decisão** → Exportação de relatórios
 5. **Gestão de usuários** → Configuração de acessos
 
-#### Gerente
+#### Gestor
 1. **Login** → Dashboard da equipe
 2. **Monitoramento da equipe** → Métricas específicas do time
 3. **Análise individual** → Performance por colaborador
