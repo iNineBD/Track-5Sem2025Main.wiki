@@ -1,40 +1,114 @@
-# ⚙️ Automação do Workflow ETL com Prefect
-Este documento explica como o processo ETL (Extract, Transform, Load) é automatizado usando o <a href="https://www.prefect.io/">Prefect</a>, incluindo as etapas e comandos necessários para inicializar e fazer o deploy do workflow.
+# 🛠️ Devops Deploy
 
-## O que é o Prefect?
-Prefect é um sistema moderno de orquestração de workflows, projetado para agendar, monitorar e gerenciar pipelines de dados de forma eficiente. Neste projeto, o Prefect é utilizado para automatizar o processo ETL, lidando com a execução das tarefas de maneira estruturada e controlada.
-### O ecossistema do Prefect inclui:
+Esta documentação descreve o funcionamento do processo automatizado de deploy da aplicação, incluindo o pipeline ETL, backend em Go e frontend em Node.js. Todos os processos são executados no ambiente Windows Server, com automação baseada em scripts `.bat`.
 
-- Prefect Server: servidor local que inclui uma interface para orquestração.
-- Workers: agentes leves que escutam por execuções agendadas e as executam.
-- Deployments (Implantações): definem o código do fluxo, configurações e agendamentos.
+## Especificações Técnicas do Servidor
 
-## Etapas para Inicializar o Workflow ETL
-### Siga os passos abaixo para executar e agendar o processo ETL:
+### Informações Gerais
 
-1. Iniciar o Servidor do Prefect
-- Este comando inicia o ambiente de orquestração do Prefect localmente, incluindo a API e interface web.
-- Este terminal deve permanecer aberto durante o uso do Prefect localmente
-<pre><code class="language-bash">prefect server start</code></pre>
+| Item                   | Descrição                             |
+|------------------------|----------------------------------------|
+| **Sistema Operacional**| Windows Server 2022 - 64 bits          |
+| **Arquitetura**        | x64                                    |
+| **CPU**                | 1 núcleo (Core)                        |
+| **Memória RAM**        | 6 GB                                   |
+
+### Rede
+
+| Item                      | Valor                        |
+|---------------------------|------------------------------|
+| **Interface de rede**     | Modo Bridge                  |
+| **IP Estático (Interno)** | `192.168.15.2`               |
+| **Sub-rede**              | 255.255.255.0 (`/24`)        |
+| **Gateway**               | `fe80::6ad4:cff:fe1c:3440%8` |
+
+- O modo bridge permite que o servidor seja acessado diretamente pela rede da empresa, com o IP interno fixo acima.
+
 ---
-2. Iniciar o Worker
-- O worker é responsável por executar os fluxos atribuídos ao seu pool. Este comando cria e inicia um worker conectado ao pool especificado.
-- O worker ficará escutando o pool etl-taiga, mas não executará nada até que um deployment seja registrado.
-<pre><code class="language-bash">prefect worker start --pool etl-taiga</code></pre>
+
+## Acesso em Rede e Segurança
+
+Será disponibilizado uma ISO com servidor Prefect, backend e frontend, acessível somente a usuários conectados à rede local da empresa, com controle de acesso via firewall e portas liberadas com segurança.
+
+1. Portas que liberadas no servidor
+
+Aplicação | Porta | Descrição
+-- | -- | --
+Prefect Server | 4200 | Interface de administração ETL
+Backend (Go) | 8081 | API REST do ETL
+Frontend (Vite) | 3000 | Interface web do ETL
+
+2. Configuração na Rede Interna da Empresa
+
+Cenário: Só usuários da empresa (na mesma LAN) podem acessar
+
+- Não usar redirecionamento de portas no roteador.
+- Não usar IP público ou abrir portas na internet.
+- Garantir que a rede seja segura (sem Wi-Fi público).
+
+3. Rotas de acesso:
+
+O servidor tem IP local 192.168.15.2, os usuários poderão acessar via:
+
+- Prefect: http://192.168.15.2:4200
+- API: http://192.168.15.2:8081
+- Frontend: http://192.168.15.2:3000
+
 ---
-3. Criar o Deploy do Fluxo ETL
-- Este comando registra todos os fluxos e agendamentos definidos no arquivo <code>prefect.yaml</code>:</p>
-<pre><code class="language-bash">prefect deploy --all</code></pre>
 
-Isso irá:
-- Ler a configuração definida no prefect.yaml
-- Registrar o deployment
-- Associá-lo ao pool etl-taiga
-- Seguir o agendamento configurado
+## Automatização de Aplicações
 
-### Uma vez implantado, se houver agendamento definido, o worker executará automaticamente o workflow.
-Etapa | Descrição
--- | --
-prefect server start | Inicia o servidor de orquestração do Prefect
-prefect worker start --pool etl-taiga | Cria e inicia um worker para o workflow ETL
-prefect deploy --all | Registra e implanta os fluxos no pool de trabalho configurado
+A automação do servidor realiza os seguintes passos principais:
+
+1. Inicia o servidor Prefect e a aplicação(worker) do ETL em python.
+2. Inicia o backend (Go).
+3. Inicia o frontend (Node.js com Nuxt).
+
+---
+
+## Estrutura dos Componentes
+
+### 1. ETL com Prefect
+
+- **Servidor Prefect**:
+  - Iniciado com `start_etl_server.bat`.
+  - Roda localmente na porta `4200`.
+  - Responsável por servir a interface web e agendar os fluxos.
+
+- **Limpeza de execuções antigas**:
+  - Executada via `delete_flow.bat`, que remove runs antigos para evitar sobrecarga e conflitos.
+
+- **Worker Prefect**:
+  - Iniciado com `start_etl.bat`.
+  - Conecta-se ao servidor Prefect e escuta agendamentos ativos.
+  - Executa o processo ETL programado a cada **10 minutos**, definido no `prefect.yaml`.
+
+**Fluxo:**
+```text
+start_etl_server.bat -> delete_flow.bat -> start_etl.bat
+```
+
+---
+
+### 2. Backend (Go)
+
+- Executado via:
+  ```bash
+  go run main.go
+  ```
+- Servidor HTTP simples que escuta na porta `8081`.
+- Pode ser configurado com `.env` ou `config.json`, se necessário.
+- Importante: o processo deve ser executado com a versão adequada do Go instalada.
+
+---
+
+### 3. Frontend (Node.js + Nuxt)
+
+- Iniciado com:
+  ```bash
+  npm run dev
+  ```
+- Roda localmente na porta `3000`.
+- A interface é acessível por navegadores na rede, desde que as portas estejam liberadas no firewall.
+
+## 
