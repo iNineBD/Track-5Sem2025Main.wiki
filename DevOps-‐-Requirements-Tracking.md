@@ -51,7 +51,9 @@ A **integração entre Jira e GitHub** facilita o processo de rastreamento de re
 
 ### 1. **Definição dos Requisitos no Jira**
 
-Os requisitos são inicialmente definidos, desses requisitos surge o nosso Backlog, no **Jira** o Backlog é dividido em Épicos e então em **issues** (tarefas, bugs, funcionalidades, etc.), mantendo uma divisão e organização clara. Cada issue recebe um **código único** no formato **TRK-{código}**, onde `{código}` é o identificador da tarefa ou requisito.
+Os requisitos são inicialmente definidos pela Product Owner (P.O.) em colaboração com o cliente, e desses requisitos surge o nosso Backlog. No Jira, o Backlog é dividido em Épicos e, dentro de cada Épico, em issues (tarefas, bugs, funcionalidades, etc.), mantendo uma estrutura clara e organizada. Cada issue recebe um código único no formato TRK-{código}, onde {código} é o identificador da tarefa ou requisito.
+
+A partir desses requisitos, seguimos uma padronização rigorosa para a nomeação de branches, commits e até mesmo Pull Requests (PRs), com o objetivo de garantir a rastreabilidade contínua entre as alterações no código e os requisitos definidos no Jira. Para mais informações sobre a padronização de nomes e boas práticas, consulte o [Design Patterns](https://github.com/iNineBD/Track-5Sem2025Main/wiki/Design-Patterns).
 
 ### 2. **Criação de Branches e Commits no GitHub**
 
