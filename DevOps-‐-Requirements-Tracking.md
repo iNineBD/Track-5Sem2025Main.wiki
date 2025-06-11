@@ -17,8 +17,8 @@ Este documento tem como objetivo explicar o processo de **rastreamento de requis
 
 Os requisitos definidos pela **Product Owner (P.O.)** em colaboração com o cliente estão detalhados nos seguintes links:
 
-* [[Requisitos no Repositório](https://github.com/iNineBD/Track-5Sem2025Main?tab=readme-ov-file#-functional-requirements)](https://github.com/iNineBD/Track-5Sem2025Main?tab=readme-ov-file#-functional-requirements)
-* [[Wiki com Requisitos Funcionais e Não Funcionais Detalhados](https://github.com/iNineBD/Track-5Sem2025Main/wiki/Product-Documentation#4-requisitos-funcionais-e-n%C3%A3o-funcionais)](https://github.com/iNineBD/Track-5Sem2025Main/wiki/Product-Documentation#4-requisitos-funcionais-e-n%C3%A3o-funcionais)
+* [Requisitos](https://github.com/iNineBD/Track-5Sem2025Main?tab=readme-ov-file#-functional-requirements)
+* [Wiki com Requisitos Funcionais e Não Funcionais Detalhados](https://github.com/iNineBD/Track-5Sem2025Main/wiki/Product-Documentation#4-requisitos-funcionais-e-n%C3%A3o-funcionais)
 
 Esses requisitos são a base para o desenvolvimento e precisam ser rastreados e relacionados diretamente com o código implementado, garantindo que cada mudança no sistema esteja alinhada com as expectativas do cliente.
 
@@ -115,7 +115,7 @@ Ao planejar releases, agrupe os requisitos por funcionalidades ou módulos espec
 
 ## 📚 Referências
 
-* [[Requisitos no Repositório](https://github.com/iNineBD/Track-5Sem2025Main?tab=readme-ov-file#-functional-requirements)](https://github.com/iNineBD/Track-5Sem2025Main?tab=readme-ov-file#-functional-requirements)
-* [[Wiki de Documentação do Produto](https://github.com/iNineBD/Track-5Sem2025Main/wiki/Product-Documentation#4-requisitos-funcionais-e-n%C3%A3o-funcionais)](https://github.com/iNineBD/Track-5Sem2025Main/wiki/Product-Documentation#4-requisitos-funcionais-e-n%C3%A3o-funcionais)
-* [[Documentação do Jira](https://www.atlassian.com/software/jira)](https://www.atlassian.com/software/jira)
-* [[Documentação do GitHub](https://docs.github.com/en/github)](https://docs.github.com/en/github)
+* [Requisitos no Repositório](https://github.com/iNineBD/Track-5Sem2025Main?tab=readme-ov-file#-functional-requirements)
+* [Wiki de Documentação do Produto](https://github.com/iNineBD/Track-5Sem2025Main/wiki/Product-Documentation#4-requisitos-funcionais-e-n%C3%A3o-funcionais)
+* [Documentação do Jira](https://www.atlassian.com/software/jira)
+* [Documentação do GitHub](https://docs.github.com/en/github)
