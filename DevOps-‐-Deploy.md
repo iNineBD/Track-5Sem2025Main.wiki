@@ -1,10 +1,16 @@
-# 🛠️ Devops Deploy
+# 🛠️ Devops Documentação de Deploy On-Premise – Aplicação ETL + Backend + Frontend
 
-Esta documentação descreve o funcionamento do processo automatizado de deploy da aplicação, incluindo o pipeline ETL, backend em Go e frontend em Node.js. Todos os processos são executados no ambiente Windows Server, com automação baseada em scripts `.bat`.
+## Introdução
+
+Esta documentação tem como objetivo descrever o processo completo de deploy da aplicação em um ambiente **on-premise**, utilizando o sistema operacional Windows Server 2022 (64-bit). Toda a estrutura do sistema será instalada e configurada diretamente no servidor local da empresa, permitindo total controle, segurança e disponibilidade da aplicação sem depender de recursos externos.
+
+O processo de deploy foi projetado para ser prático e replicável por meio de uma imagem .iso personalizada.
+
+![image](https://github.com/user-attachments/assets/0a1e07f0-c7b4-4912-ad2b-561d252809cc)
 
 ## Especificações Técnicas do Servidor
 
-### Informações Gerais
+- Informações Gerais
 
 | Item                   | Descrição                             |
 |------------------------|----------------------------------------|
@@ -13,7 +19,7 @@ Esta documentação descreve o funcionamento do processo automatizado de deploy 
 | **CPU**                | 1 núcleo (Core)                        |
 | **Memória RAM**        | 6 GB                                   |
 
-### Rede
+- Rede
 
 | Item                      | Valor                        |
 |---------------------------|------------------------------|
@@ -22,7 +28,7 @@ Esta documentação descreve o funcionamento do processo automatizado de deploy 
 | **Sub-rede**              | 255.255.255.0 (`/24`)        |
 | **Gateway**               | `fe80::6ad4:cff:fe1c:3440%8` |
 
-- O modo bridge permite que o servidor seja acessado diretamente pela rede da empresa, com o IP interno fixo acima.
+- _O modo bridge permite que o servidor seja acessado diretamente pela rede da empresa, com o IP interno fixo acima._
 
 ---
 
@@ -30,7 +36,7 @@ Esta documentação descreve o funcionamento do processo automatizado de deploy 
 
 Será disponibilizado uma ISO com servidor Prefect, backend e frontend, acessível somente a usuários conectados à rede local da empresa, com controle de acesso via firewall e portas liberadas com segurança.
 
-1. Portas que liberadas no servidor
+1. Portas a serem liberadas no servidor
 
 Aplicação | Porta | Descrição
 -- | -- | --
@@ -56,7 +62,7 @@ O servidor tem IP local 192.168.15.2, os usuários poderão acessar via:
 
 ---
 
-## Automatização de Aplicações
+## Funcionamento da Automatização das Aplicações
 
 A automação do servidor realiza os seguintes passos principais:
 
@@ -64,11 +70,9 @@ A automação do servidor realiza os seguintes passos principais:
 2. Inicia o backend (Go).
 3. Inicia o frontend (Node.js com Nuxt).
 
----
+### Estrutura dos Componentes
 
-## Estrutura dos Componentes
-
-### 1. ETL com Prefect
+1. ETL com Prefect
 
 - **Servidor Prefect**:
   - Iniciado com `start_etl_server.bat`.
@@ -90,7 +94,7 @@ start_etl_server.bat -> delete_flow.bat -> start_etl.bat
 
 ---
 
-### 2. Backend (Go)
+2. Backend (Go)
 
 - Executado via:
   ```bash
@@ -102,7 +106,7 @@ start_etl_server.bat -> delete_flow.bat -> start_etl.bat
 
 ---
 
-### 3. Frontend (Node.js + Nuxt)
+3. Frontend (Node.js + Nuxt)
 
 - Iniciado com:
   ```bash
@@ -111,4 +115,4 @@ start_etl_server.bat -> delete_flow.bat -> start_etl.bat
 - Roda localmente na porta `3000`.
 - A interface é acessível por navegadores na rede, desde que as portas estejam liberadas no firewall.
 
-## 
+---
