@@ -122,21 +122,58 @@ start_etl_server.bat -> delete_flow.bat -> start_etl.bat
 - Estágio 1 - Carga Atual
   - 10 usuários simultâneos
   - Média de 30 a 40 usuarios mensais
+- Tempo médio de resposta dos Endpoints
+![Pasted image 20250611005912](https://github.com/user-attachments/assets/d228d4d0-c6ae-4f7f-9f4d-86f7fcbbc079
 
 
 - Estágio 2 - Escala de 3 meses
   - Dobro da carga anterior
   - 20 usuários simultâneos
   - 80 usuarios mensais 
-
+- Tempo médio de resposta dos Endpoints
+![Pasted image 20250611010104](https://github.com/user-attachments/assets/18083b83-7d39-4dbf-8cc9-8d7130ebe243)
 
 - Estágio 3 - Escala de 6 meses
   - Dobro da carga anterior
   - 40 usuários simultâneos
   - 160 usuarios mensais
-
+- Tempo médio de resposta dos Endpoints
+![Pasted image 20250611010318](https://github.com/user-attachments/assets/3dff3fc3-f306-454a-9c35-4e2e09ad9ae4)
 
 - Estágio 4 - Escala de 1 ano
   - Dobro da carga anterior
   - 80 usuários simultâneos
   - 320 usuarios mensais
+- Tempo médio de resposta dos Endpoints
+![Pasted image 20250611011058](https://github.com/user-attachments/assets/47ce4714-fb45-4100-85e6-c9c64816c509)
+
+## Gastos continuos
+
+A manutenção de um servidor local (on-premise) exige planejamento financeiro para garantir sua operação contínua, segura e estável. Para isso, é necessário ter gastos continuos para se manter o servidor operante mantendo as 3 aplicações rodando corretamente.
+
+### Mão de Obra Técnica
+Suporte técnico para administração do servidor, atualizações de software, monitoramento, backup e resolução de problemas.
+ - Cargo: Técnico de Suporte / Administrador de Sistemas
+ - Carga horária estimada: 20 horas mensais (meio período)
+ - Custo estimado: R$ 1.200,00 a R$ 2.000,00 por mês
+
+### Licenciamento de Software
+Licenças necessárias para o sistema operacional e softwares utilizados.
+
+Software | Tipo de Licença | Custo estimado mensal
+-- | -- | --
+Windows Server 2022 | Licença OEM ou CAL | R$ 100,00 a R$ 300,00
+Antivírus Corporativo | Por servidor | R$ 20,00 a R$ 50,00
+
+### Rede e Internet
+Internet estável para o servidor e comunicação interna.
+ - Plano recomendado: Internet empresarial
+ - Custo estimado: R$ 150,00 a R$ 500,00 por mês
+
+
+Categoria | Faixa de Custo Estimada
+-- | --
+Mão de Obra Técnica | R$ 1.200 – R$ 2.000
+Licenciamento | R$ 100 – R$ 350
+Internet e Rede | R$ 150 – R$ 500
+Total Aproximado | R$ 1.450 – R$ 2.850 / mês
