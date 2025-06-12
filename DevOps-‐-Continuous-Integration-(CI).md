@@ -1,4 +1,4 @@
-<span id="objective">
+<span id="-objective">
 
 ## 🎯 Objective
 
@@ -7,7 +7,7 @@ This documentation describes the structure of the Continuous Integration (CI) pr
 <br>
 
 ## 🧩 Summary
-- 🎯 <a href="#objective">Objective</a>
+- 🎯 <a href="#-objective">Objective</a>
 - 🖥️ <a href="#frontend">FRONTEND</a> 
   - ⚙️ <a href="#ci-structure-frontend">CI Structure - Frontend</a> 
   - 🔍 <a href="#workflows-frontend">Workflows - Frontend</a> 
