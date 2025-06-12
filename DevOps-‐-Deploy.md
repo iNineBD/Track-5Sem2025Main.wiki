@@ -116,3 +116,27 @@ start_etl_server.bat -> delete_flow.bat -> start_etl.bat
 - A interface é acessível por navegadores na rede, desde que as portas estejam liberadas no firewall.
 
 ---
+
+## Escalabilidade e Testes de Carga
+
+- Estágio 1 - Carga Atual
+  - 10 usuários simultâneos
+  - Média de 30 a 40 usuarios mensais
+
+
+- Estágio 2 - Escala de 3 meses
+  - Dobro da carga anterior
+  - 20 usuários simultâneos
+  - 80 usuarios mensais 
+
+
+- Estágio 3 - Escala de 6 meses
+  - Dobro da carga anterior
+  - 40 usuários simultâneos
+  - 160 usuarios mensais
+
+
+- Estágio 4 - Escala de 1 ano
+  - Dobro da carga anterior
+  - 80 usuários simultâneos
+  - 320 usuarios mensais
