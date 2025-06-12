@@ -13,7 +13,7 @@ This documentation describes the structure of the Continuous Integration (CI) pr
   - 🔍 <a href="#workflows-frontend">Workflows - Frontend</a> 
     - 🟢 <a href="#main-yml-front">main.yml</a> 
     - 🧹 <a href="#vueci-yml-front">vueci.yml</a>
-	- 🟢 <a href="#merge-yml-front">merge.yml</a> 
+    - 🟢 <a href="#merge-yml-front">merge.yml</a> 
     - 📋 <a href="#workflow-summary-frontend">Workflow Summary - Frontend</a> 
   - ✅ <a href="#considerations-frontend">Considerations - Frontend</a>
 - 🧰 <a href="#backend">BACKEND</a> 
@@ -21,17 +21,17 @@ This documentation describes the structure of the Continuous Integration (CI) pr
   - 🔍 <a href="#workflows-backend">Workflows - Backend</a>
     - 🟢 <a href="#main-yml-back">main.yml</a>
     - 🧹 <a href="#goci-yml-back">goci.yml</a>
-	- 🟢 <a href="#merge-yml-back">merge.yml</a>
+    - 🟢 <a href="#merge-yml-back">merge.yml</a>
     - 📋 <a href="#workflow-summary-backend">Workflows Summary - Backend</a>
   - ✅ <a href="#considerations-backend">Considerations - Backend</a>
-- 📊 <a href="#">ETL</a>
-  - ⚙️ <a href="#">CI Structure - ETL</a> 
-  - 🔍 <a href="#">Workflows - ETL</a> 
-    - 🟢 <a href="#">*.yml</a> 
-    - 🧹 <a href="#">*.yml</a> 
-    - 📋 <a href="#">Workflow Summary - ETL</a> 
-  - ✅ <a href="#">Considerations - ETL</a>
-
+- 📊 <a href="#etl">ETL</a>
+  - ⚙️ <a href="#ci-structure-etl">CI Structure - ETL</a> 
+  - 🔍 <a href="#workdlows-etl">Workflows - ETL</a> 
+    - 🟢 <a href="#main-yml-etl">main.yml</a> 
+    - 🧹 <a href="#pyci-yml-etl">pyci.yml</a>
+    - 🟢 <a href="#merge-yml-etl">merge.yml</a> 
+    - 📋 <a href="#workflows-summary-etl">Workflow Summary - ETL</a> 
+  - ✅ <a href="#considerations-etl">Considerations - ETL</a>
 
 <br>
 
@@ -420,8 +420,8 @@ Runs each **merge acceptance** of an open PR from the `sprint-*` development bra
 | Archive | Event (`on`) | Monitored Branches | Executed Steps |
 |---------|--------------|--------------------|----------------|
 | `main.yml` | `pull_request` | `main`, `sprint-1`, `sprint-2`, `sprint-3` | Checkout, Setup Node, Install, Tests with coverage, Build, SonarCloud and SonarQube |
-| `vueci.yml` | `push` | `feature/**`, `fix/**`, `hotfix/**`, `release/**` | Checkout, Setup Node, Install, ESLint, Build, Tests, Coverage, SonarQube |
-| `merge.yml` | `merge accepted` | `main` | Checkout, Setup Node, Install, Test, Coverage and SonarCloud |
+| `vueci.yml` | `push` | `feature/**`, `fix/**`, `hotfix/**`, `release/**` | Checkout, Setup Node, Install, ESLint, Build, Tests with coverage, SonarQube |
+| `merge.yml` | `merge accepted` | `main` | Checkout, Setup Node, Install, Test with coverage, SonarCloud |
 
 <br>
 
@@ -1002,9 +1002,9 @@ Executed when Merge is finished, to send data from the `sprint-*` branch to `mai
 
 | File | Event (`on`) | Monitored Branches | Executed Steps |
 |------|--------------|--------------------|----------------|
-| `main.yml` | `pull_request` | `main`, `sprint-1`, `sprint-2`, `sprint-3` | Checkout, Setup Go, Cache, .env, Tests with coverage, Build |
-| `goci.yml` | `push` | `**` | Checkout, Setup Go, Cache, golangci-lint, gofmt |
-| `merge.yml`| `merge closed` | `sprint-*` | Checkout, Setup Go, Cache, .env, Tests with coverage, Build |
+| `main.yml` | `pull_request` | `main`, `sprint-1`, `sprint-2`, `sprint-3` | Checkout, Setup Go, Cache, .env, Tests with coverage, Build, SonarCloud and SonarQube |
+| `goci.yml` | `push` | `**` | Checkout, Setup Go, Cache, golangci-lint, gofmt, SonarQube |
+| `merge.yml`| `merge closed` | `sprint-*` | Checkout, Setup Go, Cache, .env, Tests with coverage, Build, SonarCloud |
 
 <br>
 
@@ -1015,3 +1015,377 @@ Executed when Merge is finished, to send data from the `sprint-*` branch to `mai
 - `main.yml` ensures tests with coverage and build for validation before merging.
 - `vueci.yml` performs lint and automated code formatting in development branches.
 - `merge.yml` only sending data to the main SonarQube branch, project closed in development branch.
+
+<br>
+
+<span id="etl">
+
+---
+# <div align="center">ETL</div>
+---
+
+<br>
+
+<span id="ci-structure-etl">
+
+## ⚙️ CI Structure - ETL
+
+The CI framework on the ETL is divided into three actions, but each one corresponds to a function.
+
+- `main.yml` — Executed on pull requests to the main branches (`main`, `sprint-*`).
+- `pyci.yml` — Executed on every push to the development branches (`**`).
+- `merge.yml` — Executed when there is a merge between the development branch and the main branch.
+
+Both workflows use:
+
+- **PIP for Python dependencies**
+- **Dependences List**
+- **Automated tests**
+- **Lint Flake8**
+- **SonarCloud (for `main` and `merge`)**
+- **SonarQube Community (for `pyci`)**
+
+<br>
+
+<span id="workflows-etl">
+
+## 🔍 Workflows - ETL
+
+Below are the three Continuous Integration (CI) workflows used in the ETL, explaining how they work and with a summary of the main differences between them:
+
+<span id="main-yml-etl">
+
+### 🟢 `main.yml` — Python ETL CI with SonarCloud
+
+```yml
+# Nome do workflow que será exibido no GitHub Actions
+name: Python ETL CI with SonarCloud
+
+# Define os gatilhos que iniciam o workflow:
+on:
+  push:
+    branches: [main, sprint-1, sprint-2, sprint-3]  # Quando houver push nessas branches
+  pull_request:
+    branches: [main, sprint-1, sprint-2, sprint-3]  # Ou abertura/atualização de PR com destino a essas branches
+
+jobs:
+  build-and-test:
+    name: Build, Test & Sonar  # Nome do job no painel do GitHub Actions
+    runs-on: ubuntu-latest     # Runner hospedado no Ubuntu mais recente
+
+    steps:
+      # Etapa 1: Clonar o repositório completo (com histórico completo para que o SonarCloud funcione corretamente)
+      - name: Checkout repository
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0  # Clona todo o histórico do Git, necessário para o Sonar analisar corretamente o histórico de código
+
+      # Etapa 2: Configurar o Python (a versão 3.10 é usada aqui)
+      - name: Setup Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.10"  # Define a versão do Python a ser usada
+          cache: "pip"            # Habilita o cache para pacotes instalados com pip, acelerando execuções futuras
+
+      # Etapa 3: Instalar as dependências do projeto com pip
+      - name: Install dependencies
+        run: |
+          python -m pip install --upgrade pip setuptools wheel cython  # Atualiza pip e ferramentas de build
+          pip install -r requirements.txt  
+
+      # Etapa 4: Exibir os pacotes instalados para verificação
+      - name: Verify dependencies installation
+        run: pip list
+
+      # Etapa 5: Configurar a variável de ambiente PYTHONPATH com o diretório atual do projeto
+      - name: Set PYTHONPATH
+        run: echo "PYTHONPATH=." >> $GITHUB_ENV
+
+      - name: Debug workspace structure
+        run: |
+          echo "PWD: $(pwd)"
+          find . -type f
+
+      # Etapa 6: Executar os testes com Pytest e gerar o relatório de cobertura em XML
+      - name: Run tests with coverage
+        run: pytest etl_taiga/tests --cov=etl_taiga --cov-report=xml:coverage.xml --cov-report=term 
+        #  pytest .\                     # Executa os testes localizados no diretório 'etl_taiga/tests'
+        #         --cov=etl_taiga \                     # Coleta cobertura do pacote 'etl_taiga'
+        #         --cov-report=xml:coverage.xml \       # Gera o relatório de cobertura em formato XML (para o SonarCloud)
+        #         --cov-report=term                     # Também exibe um resumo no terminal
+        #  working-directory: ${{ github.workspace }}/Track-5Sem2025ETL
+                 
+      # Etapa 7: Verificar se o arquivo de cobertura foi realmente gerado
+      - name: Check coverage.xml existence
+        run: |
+          if [ ! -f coverage.xml ]; then               # Se o arquivo não existir, falha a execução
+            echo "coverage.xml not found!"
+            exit 1
+          fi
+
+      # Etapa 8: Executar a análise estática do código no SonarCloud
+      - name: SonarCloud Scan
+        uses: SonarSource/sonarqube-scan-action@v2
+        env:
+          SONAR_TOKEN: ${{ secrets.SONAR_TOKEN }}      # Token de autenticação armazenado em GitHub Secrets
+        with:
+          args: >
+            -Dsonar.projectKey=iNineBD_Track-5Sem2025ETL
+            -Dsonar.organization=ininetrack
+            -Dsonar.projectName=Track-5Sem2025ETL
+            -Dsonar.projectVersion=1.0
+            -Dsonar.sources=etl_taiga
+            -Dsonar.sourceEncoding=UTF-8
+            -Dsonar.exclusions=etl_taiga/tests/**
+            -Dsonar.python.coverage.reportPaths=coverage.xml
+            -Dsonar.host.url=https://sonarcloud.io
+            -Dsonar.pullrequest.key=${{ github.event.pull_request.number }}
+            -Dsonar.pullrequest.branch=${{ github.head_ref }}
+            -Dsonar.pullrequest.base=${{ github.base_ref }}
+            -Dsonar.verbose=true
+
+```
+
+Executed on **pull requests** for main branches. Steps:
+
+1. **Checkout of the repository**
+2. **Setup of Python with version `3.10`
+3. **Cache and download of dependencies using `pip`**
+4. **Installation of dependencies using .txt list** (`pip install requirement.txt`)
+5. **Execution of tests with coverage and generation of `coverage.xml`**
+6. **Upload of the coverage report**
+
+> 📌 **Trigger:** `pull_request` on the branches `main`, `sprint-1`, `sprint-2`, `sprint-3`.
+
+<br>
+
+<span id="pyci-yml-etl">
+
+### 🧹 `pyci.yml` — Python Linting
+
+```yml
+# Nome do workflow como será exibido no GitHub Actions
+name: Python Linting
+
+# Gatilhos que iniciam o workflow
+on:
+  push:
+    branches:
+      - '**'        # Aciona o workflow em qualquer push para qualquer branch (main, dev, sprint-1, etc.)
+
+jobs:
+  lint:             # Nome do job
+    runs-on: ubuntu-latest  # Usa a imagem mais recente do Ubuntu como ambiente
+
+    steps:
+      # Etapa 1: Clona o repositório na máquina runner
+      - name: Check out repository
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      # Etapa 2: Configura o ambiente Python
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.10"  # Usa o Python 3.10
+          cache: "pip"            # Ativa cache do pip para acelerar execuções futuras
+
+      # Etapa 3: Instala dependências listadas no requirements.txt
+      - name: Install dependencies
+        run: |
+          python -m pip install --upgrade pip setuptools wheel cython  # Atualiza pip e ferramentas de build
+          pip install -r requirements.txt                              # Instala dependências do projeto
+
+      # Etapa 4: Define o PYTHONPATH corretamente para permitir importações do projeto
+      - name: Set PYTHONPATH
+        run: echo "PYTHONPATH=." >> $GITHUB_ENV
+
+      # Etapa 5: Executa o Flake8 para análise de estilo e linting
+      - name: Run Flake8 linting
+        run: flake8 etl_taiga           # Aponta para a pasta principal do projeto para validar estilo e erros
+
+      - name: Debug workspace structure
+        run: |
+          echo "PWD: $(pwd)"
+          find . -type f
+
+      # Etapa 6: Executar testes e gerar relatório de cobertura em XML
+      - name: Run tests with coverage
+        run: pytest etl_taiga/tests --cov=etl_taiga --cov-report=xml:coverage.xml --cov-report=term 
+         # pytest Track-5Sem2025ETL/etl_taiga/tests --cov=Track-5Sem2025ETL/etl_taiga --cov-report=xml:coverage.xml --cov-report=term
+         # pytest etl_taiga/tests --cov=etl_taiga --cov-report=xml:coverage.xml --cov-report=term
+         # Executa os testes localizados no diretório 'etl_taiga/tests'
+         # Coleta cobertura do pacote 'etl_taiga'
+         # Gera o relatório de cobertura em formato XML (para o SonarCloud)
+         # Também exibe um resumo no terminal
+
+      # Etapa 7: Garantir que o arquivo de cobertura foi gerado
+      - name: Check coverage.xml existence
+        run: |
+          if [ ! -f coverage.xml ]; then
+            echo "coverage.xml not found!"
+            exit 1
+          fi
+
+      # Etapa 7: Análise com SonarQube (comunidade, instância self-hosted)
+      - name: SonarQube Scan (Self-Hosted)
+        uses: SonarSource/sonarqube-scan-action@v2
+        with:
+          args: >
+            -Dsonar.projectKey=Track-5Sem2025ETL
+            -Dsonar.projectName=Track-5Sem2025ETL
+            -Dsonar.sources=etl_taiga
+            -Dsonar.sourceEncoding=UTF-8
+            -Dsonar.exclusions=etl_taiga/tests/**
+            -Dsonar.python.coverage.reportPaths=coverage.xml
+            -Dsonar.host.url=http://144.22.212.19:9001
+            -Dsonar.verbose=true
+        env:
+          SONAR_TOKEN: ${{ secrets.SONAR2_TOKEN }}  # Token do SonarQube armazenado nos GitHub Secrets
+          working-directory: ${{ github.workspace }}
+
+```
+
+Executed every **push** on development branches. Steps:
+
+1. **Repository checkout** with full history (`fetch-depth: 0`)
+2. **Setup Python for compatibility with `3.10`**
+3. **Install `PIP` to manager dependences**
+4. **Install dependences using `requirements.txt`**
+5. **Check code with `flake* etl_taiga`**
+6. **Execution `pytest` for coverage test and save in `coverage.xml`**
+7. **Send `coverage.xml` to SonarQube**
+
+> 📌 **Trigger:** `push` on branches `**`.
+
+<br>
+
+<span id="merge-yml-etl">
+
+### 🟢 `merge.yml` — SonarCloud Analysis
+
+```yml
+# Nome do workflow exibido na aba "Actions" do GitHub
+name: SonarCloud Analysis
+
+# Define os eventos que disparam esse workflow
+on:
+  push:
+    branches:
+      - main                        # Só dispara quando houver push para a branch 'main'
+    paths-ignore:
+      - '**.md'                     
+      # Ignora mudanças em arquivos Markdown (ex: README.md)
+      # Observação: o comentário abaixo diz que este workflow será executado somente
+      # quando for feito merge de sprint-1, sprint-2 ou sprint-3 para main
+      # Essa lógica é tratada abaixo com o filtro `if:` baseado na mensagem do commit
+jobs:
+  sonarcloud:
+    # Condição extra: só roda se o push for um merge commit vindo de uma das branches sprint-1, 2 ou 3
+    if: startsWith(github.event.head_commit.message, 'Merge pull request') && (
+          contains(github.event.head_commit.message, 'sprint-1') ||
+          contains(github.event.head_commit.message, 'sprint-2') ||
+          contains(github.event.head_commit.message, 'sprint-3')
+        )
+    runs-on: ubuntu-latest   # Ambiente de execução: Ubuntu fornecido pelo GitHub
+
+    steps:
+      # Etapa 1: Clonar o repositório na máquina runner
+      - name: Checkout source code
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      # Etapa 2: Configura o ambiente Python
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.10"  # Usa o Python 3.10
+          cache: "pip"            # Ativa cache do pip para acelerar execuções futuras
+
+      # Etapa 3: Instalar dependências do projeto + pytest e cobertura
+      - name: Install dependencies
+        run: |
+          python -m pip install --upgrade pip setuptools wheel cython  # Atualiza pip e ferramentas de build
+          pip install -r requirements.txt   
+
+      # Etapa 4: Define o PYTHONPATH corretamente para permitir importações do projeto
+      - name: Set PYTHONPATH
+        run: echo "PYTHONPATH=." >> $GITHUB_ENV
+
+      - name: Debug workspace structure
+        run: |
+          echo "PWD: $(pwd)"
+          find . -type f
+
+      # Etapa 5: Executar testes e gerar o relatório de cobertura em XML (requerido pelo SonarCloud)
+      - name: Run tests with coverage
+        run: pytest etl_taiga/tests --cov=etl_taiga --cov-report=xml:coverage.xml --cov-report=term 
+          
+        # pytest .\                     # Executa os testes localizados no diretório 'etl_taiga/tests'
+        #         --cov=etl_taiga \                     # Coleta cobertura do pacote 'etl_taiga'
+        #         --cov-report=xml:coverage.xml \       # Gera o relatório de cobertura em formato XML (para o SonarCloud)
+        #         --cov-report=term                     # Também exibe um resumo no terminal
+        #  working-directory: ${{ github.workspace }}/Track-5Sem2025ETL
+
+      # Etapa 6: Garantir que o arquivo de cobertura foi gerado
+      - name: Check coverage.xml existence
+        run: |
+          if [ ! -f coverage.xml ]; then
+            echo "coverage.xml not found!"
+            exit 1
+          fi
+      
+      # Etapa 6: Executar a análise estática do código no SonarCloud
+      - name: SonarCloud Scan
+        uses: SonarSource/sonarqube-scan-action@v2
+        env:
+          SONAR_TOKEN: ${{ secrets.SONAR_TOKEN }}   # Token secreto de autenticação do SonarCloud
+        with:
+          args: >
+            -Dsonar.projectKey=iNineBD_Track-5Sem2025ETL
+            -Dsonar.organization=ininetrack
+            -Dsonar.projectName=Track-5Sem2025ETL
+            -Dsonar.projectVersion=1.0
+            -Dsonar.sources=etl_taiga
+            -Dsonar.sourceEncoding=UTF-8 
+            -Dsonar.exclusions=etl_taiga/tests/**
+            -Dsonar.python.coverage.reportPaths=coverage.xml
+            -Dsonar.host.url=https://sonarcloud.io
+            -Dsonar.branch.name=main
+            -Dsonar.verbose=true
+```
+
+Executed every **closed merge** from `sprint-*` to `main`. Steps:
+
+1. **Repository checkout** with full history (`fetch-depth: 0`)
+2. **Setup Python for compatibility with `3.10`**
+3. **Install `PIP` to manager dependences**
+4. **Install dependences using `requirements.txt`**
+5. **Execution `pytest` for coverage test and save in `coverage.xml`**
+6. **Send `coverage.xml` to SonarQube**
+
+> 📌 **Trigger:** only when the merge were closed from branch `sprint-*` to `main`**.
+
+<br>
+
+<span id="workflow-summary-etl">
+
+### 📋 **Workflow Summary - ETL**
+
+| File | Event (`on`) | Monitored Branches | Executed Steps |
+|------|--------------|--------------------|----------------|
+| `main.yml` | `pull_request` | `main`, `sprint-1`, `sprint-2`, `sprint-3` | Checkout, PIP, Dependences, .env, Tests with coverage, Build, SonacaCloud and SonarQube |
+| `pyci.yml` | `push` | `**` | Checkout, PIP, Dependences, flake8, SonarQube |
+| `merge.yml` | `closed merge` | merge to `main` | Checkout, PIP, Dependeces, Tests with coverage and send to SonarCloud. |
+
+<br>
+
+<span id="considerations-etl">
+
+## ✅ Considerations - ETL
+
+- `main.yml` ensures tests with coverage and build for validation before merging.
+- `vueci.yml` performs lint and automated code formatting in development branches.
+- `merge.yml` just run the code coverage test and send the results to main and sonarcloud.
