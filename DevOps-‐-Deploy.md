@@ -123,7 +123,7 @@ start_etl_server.bat -> delete_flow.bat -> start_etl.bat
   - 10 usuários simultâneos
   - Média de 30 a 40 usuarios mensais
 - Tempo médio de resposta dos Endpoints
-![Pasted image 20250611005912](https://github.com/user-attachments/assets/d228d4d0-c6ae-4f7f-9f4d-86f7fcbbc079
+![Pasted image 20250611005912](https://github.com/user-attachments/assets/d228d4d0-c6ae-4f7f-9f4d-86f7fcbbc079)'
 
 
 - Estágio 2 - Escala de 3 meses
