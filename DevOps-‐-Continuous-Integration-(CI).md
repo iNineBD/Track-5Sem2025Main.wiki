@@ -26,7 +26,7 @@ This documentation describes the structure of the Continuous Integration (CI) pr
   - ✅ <a href="#considerations-backend">Considerations - Backend</a>
 - 📊 <a href="#etl">ETL</a>
   - ⚙️ <a href="#ci-structure-etl">CI Structure - ETL</a> 
-  - 🔍 <a href="#workdlows-etl">Workflows - ETL</a> 
+  - 🔍 <a href="#-workflows---etl">Workflows - ETL</a> 
     - 🟢 <a href="#main-yml-etl">main.yml</a> 
     - 🧹 <a href="#pyci-yml-etl">pyci.yml</a>
     - 🟢 <a href="#merge-yml-etl">merge.yml</a> 
@@ -1047,7 +1047,7 @@ Both workflows use:
 
 <br>
 
-<span id="workflows-etl">
+<span id="-workflows---etl">
 
 ## 🔍 Workflows - ETL
 
