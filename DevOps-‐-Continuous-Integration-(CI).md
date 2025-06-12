@@ -9,29 +9,29 @@ This documentation describes the structure of the Continuous Integration (CI) pr
 ## 🧩 Summary
 - 🎯 <a href="#-objective">Objective</a>
 - 🖥️ <a href="#frontend">FRONTEND</a> 
-  - ⚙️ <a href="#ci-structure-frontend">CI Structure - Frontend</a> 
-  - 🔍 <a href="#workflows-frontend">Workflows - Frontend</a> 
+  - ⚙️ <a href="#-ci-structure---frontend">CI Structure - Frontend</a> 
+  - 🔍 <a href="#-workflows---frontend">Workflows - Frontend</a> 
     - 🟢 <a href="#main-yml-front">main.yml</a> 
     - 🧹 <a href="#vueci-yml-front">vueci.yml</a>
     - 🟢 <a href="#merge-yml-front">merge.yml</a> 
-    - 📋 <a href="#workflow-summary-frontend">Workflow Summary - Frontend</a> 
-  - ✅ <a href="#considerations-frontend">Considerations - Frontend</a>
+    - 📋 <a href="#-workflow-summary---frontend">Workflow Summary - Frontend</a> 
+  - ✅ <a href="#-considerations---frontend">Considerations - Frontend</a>
 - 🧰 <a href="#backend">BACKEND</a> 
-  - ⚙️ <a href="#ci-structure-backend">CI Structure - Backend</a> 
-  - 🔍 <a href="#workflows-backend">Workflows - Backend</a>
+  - ⚙️ <a href="#-ci-structure---backend">CI Structure - Backend</a> 
+  - 🔍 <a href="#-workflows---backend">Workflows - Backend</a>
     - 🟢 <a href="#main-yml-back">main.yml</a>
     - 🧹 <a href="#goci-yml-back">goci.yml</a>
     - 🟢 <a href="#merge-yml-back">merge.yml</a>
-    - 📋 <a href="#workflow-summary-backend">Workflows Summary - Backend</a>
-  - ✅ <a href="#considerations-backend">Considerations - Backend</a>
+    - 📋 <a href="#-workflow-summary---backend">Workflows Summary - Backend</a>
+  - ✅ <a href="#-considerations---backend">Considerations - Backend</a>
 - 📊 <a href="#etl">ETL</a>
-  - ⚙️ <a href="#ci-structure-etl">CI Structure - ETL</a> 
+  - ⚙️ <a href="#-ci-structure---etl">CI Structure - ETL</a> 
   - 🔍 <a href="#-workflows---etl">Workflows - ETL</a> 
     - 🟢 <a href="#main-yml-etl">main.yml</a> 
     - 🧹 <a href="#pyci-yml-etl">pyci.yml</a>
     - 🟢 <a href="#merge-yml-etl">merge.yml</a> 
-    - 📋 <a href="#workflows-summary-etl">Workflow Summary - ETL</a> 
-  - ✅ <a href="#considerations-etl">Considerations - ETL</a>
+    - 📋 <a href="#-workflow-summary---etl">Workflow Summary - ETL</a> 
+  - ✅ <a href="#-considerations---etl">Considerations - ETL</a>
 
 <br>
 
@@ -65,7 +65,7 @@ Both workflows use:
 
 <br>
 
-<span id="workflows-frontend">
+<span id="-workflows---frontend">
 
 ## 🔍 Workflows - Frontend
 
@@ -413,7 +413,7 @@ Runs each **merge acceptance** of an open PR from the `sprint-*` development bra
 
 <br>
 
-<span id="workflow-summary-frontend">
+<span id="-workflow-summary---frontend">
 
 ### 📋 **Workflow Summary - Frontend**
 
@@ -425,7 +425,7 @@ Runs each **merge acceptance** of an open PR from the `sprint-*` development bra
 
 <br>
 
-<span id="considerations-frontend">
+<span id="-considerations---frontend">
 
 ## ✅ Considerations - Frontend
 - The three workflows complement each other:
@@ -443,7 +443,7 @@ Runs each **merge acceptance** of an open PR from the `sprint-*` development bra
 
 <br>
 
-<span id="ci-structure-backend">
+<span id="-ci-structure---backend">
 
 ## ⚙️ CI Structure - Backend
 
@@ -462,7 +462,7 @@ Both workflows use:
 
 <br>
 
-<span id="workflows-backend">
+<span id="-workflows---backend">
 
 ## 🔍 Workflows - Backend
 
@@ -996,7 +996,7 @@ Executed when Merge is finished, to send data from the `sprint-*` branch to `mai
 
 <br>
 
-<span id="workflow-summary-backend">
+<span id="-workflow-summary---backend">
 
 ### 📋 **Workflow Summary - Backend**
 
@@ -1008,7 +1008,7 @@ Executed when Merge is finished, to send data from the `sprint-*` branch to `mai
 
 <br>
 
-<span id="considerations-backend">
+<span id="-considerations---backend">
 
 ## ✅ Considerations - Backend
 
@@ -1026,7 +1026,7 @@ Executed when Merge is finished, to send data from the `sprint-*` branch to `mai
 
 <br>
 
-<span id="ci-structure-etl">
+<span id="-ci-structure---etl">
 
 ## ⚙️ CI Structure - ETL
 
@@ -1370,7 +1370,7 @@ Executed every **closed merge** from `sprint-*` to `main`. Steps:
 
 <br>
 
-<span id="workflow-summary-etl">
+<span id="-workflow-summary---etl">
 
 ### 📋 **Workflow Summary - ETL**
 
@@ -1382,7 +1382,7 @@ Executed every **closed merge** from `sprint-*` to `main`. Steps:
 
 <br>
 
-<span id="considerations-etl">
+<span id="-considerations---etl">
 
 ## ✅ Considerations - ETL
 
