@@ -166,6 +166,11 @@ start_etl_server.bat -> delete_flow.bat -> start_etl.bat
 ![image](https://github.com/user-attachments/assets/4e85fe14-c9bb-4054-b5fc-6a21e4f009e6)
 
 
+### Proposta de Deploy
+
+implementar proposta de custo sobre oque implementar depois da escala de 1 ano
+
+
 ## Gastos continuos
 
 A manutenção de um servidor local (on-premise) exige planejamento financeiro para garantir sua operação contínua, segura e estável. Para isso, é necessário ter gastos continuos para se manter o servidor operante mantendo as 3 aplicações rodando corretamente.
