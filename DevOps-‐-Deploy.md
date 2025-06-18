@@ -122,30 +122,49 @@ start_etl_server.bat -> delete_flow.bat -> start_etl.bat
 - Estágio 1 - Carga Atual
   - 10 usuários simultâneos
   - Média de 30 a 40 usuarios mensais
+
 - Tempo médio de resposta dos Endpoints
-![Pasted image 20250611005912](https://github.com/user-attachments/assets/d228d4d0-c6ae-4f7f-9f4d-86f7fcbbc079)'
+![image](https://github.com/user-attachments/assets/62964cd3-d212-4565-b4b0-aa74da9fb1ab)
+
+- Uso de CPU
+![image](https://github.com/user-attachments/assets/ae0d2579-4c04-4719-95a2-4a53b13a1aa7)
 
 
 - Estágio 2 - Escala de 3 meses
   - Dobro da carga anterior
   - 20 usuários simultâneos
-  - 80 usuarios mensais 
+  - 80 usuarios mensais
+ 
 - Tempo médio de resposta dos Endpoints
-![Pasted image 20250611010104](https://github.com/user-attachments/assets/18083b83-7d39-4dbf-8cc9-8d7130ebe243)
+![image](https://github.com/user-attachments/assets/507a0ab6-8e45-416d-b7a7-ef30d3fd5f20)
+
+- Uso de CPU
+![image](https://github.com/user-attachments/assets/12a69251-d7a6-40e8-9f6e-3854cf67dddf)
+
 
 - Estágio 3 - Escala de 6 meses
   - Dobro da carga anterior
   - 40 usuários simultâneos
   - 160 usuarios mensais
+
 - Tempo médio de resposta dos Endpoints
-![Pasted image 20250611010318](https://github.com/user-attachments/assets/3dff3fc3-f306-454a-9c35-4e2e09ad9ae4)
+![image](https://github.com/user-attachments/assets/79d9050b-9343-4c0c-b66e-421a5c8f5557)
+
+- Uso de CPU
+![image](https://github.com/user-attachments/assets/9840ad6f-130a-476e-8386-d8d345ac7e06)
+
 
 - Estágio 4 - Escala de 1 ano
   - Dobro da carga anterior
   - 80 usuários simultâneos
   - 320 usuarios mensais
+
 - Tempo médio de resposta dos Endpoints
-![Pasted image 20250611011058](https://github.com/user-attachments/assets/47ce4714-fb45-4100-85e6-c9c64816c509)
+![image](https://github.com/user-attachments/assets/1869ecaa-f1f8-461b-b632-61d99634f838)
+
+- Uso de CPU
+![image](https://github.com/user-attachments/assets/4e85fe14-c9bb-4054-b5fc-6a21e4f009e6)
+
 
 ## Gastos continuos
 
