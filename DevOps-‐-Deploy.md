@@ -117,6 +117,16 @@ start_etl_server.bat -> delete_flow.bat -> start_etl.bat
 
 ---
 
+## Licenças e Software
+
+| Item                                | Tipo        | Descrição                                                                 | Custo Estimado                  |
+|-------------------------------------|-------------|---------------------------------------------------------------------------|----------------------------------|
+| **Windows Server 2022**             | Único       | Licença do sistema operacional (Standard)                                 | US$ 1.463,00 (~R$ 7.500)         |
+| **CALs (Client Access Licenses)**   | Recorrente  | Licença para cada usuário/dispositivo que acessa o servidor               | ~R$ 250 a R$ 600 por CAL         |
+| Antivírus corporativo               | Recorrente  | Licença para segurança do servidor                                        | R$ 20 – R$ 50/mês                
+
+---
+
 ## Escalabilidade e Testes de Carga
 
 - Estágio 1 - Carga Atual
@@ -124,9 +134,11 @@ start_etl_server.bat -> delete_flow.bat -> start_etl.bat
   - Média de 30 a 40 usuarios mensais
 
 - Tempo médio de resposta dos Endpoints
+
 ![image](https://github.com/user-attachments/assets/62964cd3-d212-4565-b4b0-aa74da9fb1ab)
 
 - Uso de CPU
+
 ![image](https://github.com/user-attachments/assets/ae0d2579-4c04-4719-95a2-4a53b13a1aa7)
 
 
@@ -136,9 +148,11 @@ start_etl_server.bat -> delete_flow.bat -> start_etl.bat
   - 80 usuarios mensais
  
 - Tempo médio de resposta dos Endpoints
+
 ![image](https://github.com/user-attachments/assets/507a0ab6-8e45-416d-b7a7-ef30d3fd5f20)
 
 - Uso de CPU
+
 ![image](https://github.com/user-attachments/assets/12a69251-d7a6-40e8-9f6e-3854cf67dddf)
 
 
@@ -148,9 +162,11 @@ start_etl_server.bat -> delete_flow.bat -> start_etl.bat
   - 160 usuarios mensais
 
 - Tempo médio de resposta dos Endpoints
+
 ![image](https://github.com/user-attachments/assets/79d9050b-9343-4c0c-b66e-421a5c8f5557)
 
 - Uso de CPU
+
 ![image](https://github.com/user-attachments/assets/9840ad6f-130a-476e-8386-d8d345ac7e06)
 
 
@@ -160,9 +176,11 @@ start_etl_server.bat -> delete_flow.bat -> start_etl.bat
   - 320 usuarios mensais
 
 - Tempo médio de resposta dos Endpoints
+
 ![image](https://github.com/user-attachments/assets/1869ecaa-f1f8-461b-b632-61d99634f838)
 
 - Uso de CPU
+
 ![image](https://github.com/user-attachments/assets/4e85fe14-c9bb-4054-b5fc-6a21e4f009e6)
 
 
@@ -171,33 +189,3 @@ start_etl_server.bat -> delete_flow.bat -> start_etl.bat
 implementar proposta de custo sobre oque implementar depois da escala de 1 ano
 
 
-## Gastos continuos
-
-A manutenção de um servidor local (on-premise) exige planejamento financeiro para garantir sua operação contínua, segura e estável. Para isso, é necessário ter gastos continuos para se manter o servidor operante mantendo as 3 aplicações rodando corretamente.
-
-### Mão de Obra Técnica
-Suporte técnico para administração do servidor, atualizações de software, monitoramento, backup e resolução de problemas.
- - Cargo: Técnico de Suporte / Administrador de Sistemas
- - Carga horária estimada: 20 horas mensais (meio período)
- - Custo estimado: R$ 1.200,00 a R$ 2.000,00 por mês
-
-### Licenciamento de Software
-Licenças necessárias para o sistema operacional e softwares utilizados.
-
-Software | Tipo de Licença | Custo estimado mensal
--- | -- | --
-Windows Server 2022 | Licença OEM ou CAL | R$ 100,00 a R$ 300,00
-Antivírus Corporativo | Por servidor | R$ 20,00 a R$ 50,00
-
-### Rede e Internet
-Internet estável para o servidor e comunicação interna.
- - Plano recomendado: Internet empresarial
- - Custo estimado: R$ 150,00 a R$ 500,00 por mês
-
-
-Categoria | Faixa de Custo Estimada
--- | --
-Mão de Obra Técnica | R$ 1.200 – R$ 2.000
-Licenciamento | R$ 100 – R$ 350
-Internet e Rede | R$ 150 – R$ 500
-Total Aproximado | R$ 1.450 – R$ 2.850 / mês
