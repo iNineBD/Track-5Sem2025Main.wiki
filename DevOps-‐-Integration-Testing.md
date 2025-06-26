@@ -2,7 +2,14 @@
 
 Este documento descreve as diretrizes para a implementação de testes de integração no pacote `service`, incluindo responsabilidades, boas práticas, ferramentas recomendadas e exemplos práticos, com foco em aplicações Nuxt 3 (front-end) e Go (back-end).
 
-## Caso de Teste de Integração - Controller de Login
+## 🧭 Diretrizes Gerais
+
+- O teste de integração deve validar a interação entre **múltiplos componentes, camadas ou serviços** (ex: página + store + plugin + chamada à API).
+- **O caso de teste de integração deve ser definido antes ou no início da sprint**, junto à definição da funcionalidade ou user story.
+- Ele deve ser descrito de forma clara, com: objetivo, componentes envolvidos, entrada esperada, resultado esperado e responsável.
+
+
+## Exemplo de caso de teste - Controller de Login
 
 | Critério                     | Exemplo                                                                                               |
 |------------------------------|--------------------------------------------------------------------------------------------------------|
