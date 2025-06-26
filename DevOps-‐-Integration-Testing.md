@@ -2,7 +2,7 @@
 
 Este documento descreve as diretrizes para a implementação de testes de integração no pacote `service`, incluindo responsabilidades, boas práticas, ferramentas recomendadas e exemplos práticos, com foco em aplicações Nuxt 3 (front-end) e Go (back-end).
 
-## 🧭 Diretrizes Gerais
+## Diretrizes Gerais
 
 - O teste de integração deve validar a interação entre **múltiplos componentes, camadas ou serviços** (ex: página + store + plugin + chamada à API).
 - **O caso de teste de integração deve ser definido antes ou no início da sprint**, junto à definição da funcionalidade ou user story.
