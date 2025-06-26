@@ -1,38 +1,20 @@
-# 📦 Testes de Integração - Pacote Service (Nuxt 3)
+# Testes de Integração - Pacote Service (Nuxt 3)
 
 Este documento descreve as diretrizes para a implementação de testes de integração no pacote `service`, incluindo responsabilidades, boas práticas, ferramentas recomendadas e exemplos práticos, com foco em aplicações Nuxt 3 (front-end) e Go (back-end).
 
----
+## Caso de Teste de Integração - Controller de Login
 
-## 👥 Responsabilidades e Boas Práticas
+| Critério                     | Exemplo                                                                                               |
+|------------------------------|--------------------------------------------------------------------------------------------------------|
+| **Objetivo**              | Verificar se o endpoint `/access/login` autentica corretamente usuários e retorna um token válido     |
+| **Componentes envolvidos** | `MockLoginController`, modelo `DimUser`, modelo `DimRole`, JWT (`generateTestJWT`), Bcrypt, banco SQLite |
+| **Entrada esperada**      | Usuário criado no banco com email e senha válidos; requisição POST com JSON contendo essas credenciais |
+| **Resultado esperado**    | Resposta HTTP 200 com objeto `success` contendo os dados do usuário e o token JWT                     |
+| **Responsável pelo teste** | Dev responsável por implementar ou integrar o endpoint de autenticação `/access/login`                |
 
-### ✅ Quem deve implementar
+## Como implementar
 
-Desenvolvedores responsáveis pelas funcionalidades que envolvem regras de negócio devem também implementar os testes de integração relacionados, sempre que houver pontos de integração relevantes (ex: APIs, banco de dados, serviços externos).
-
-⚠️ **Importante:** O próprio desenvolvedor deve garantir que as integrações estejam cobertas por testes.
-
-### ⏱️ Quando implementar
-
-#### 🖼️ Front-End
-
-Recomenda-se escrever testes de integração nos seguintes cenários:
-
-* Fluxos críticos de navegação ou uso (ex: login, checkout, envio de formulário), com comunicação com APIs (`$fetch`, `useFetch`, `useAsyncData`, etc).
-
-#### 🔧 Back-End (Golang)
-
-Recomenda-se escrever testes de integração quando:
-
-* A funcionalidade envolve múltiplas camadas (ex: controller → service → banco de dados).
-* Há lógica de negócio relevante sendo aplicada.
-* A resposta da API depende de dados reais no banco.
-
----
-
-## 🛠️ Como implementar
-
-### 🖥️ Front-End (Nuxt 3)
+### Front-End (Nuxt 3)
 
 **Ferramentas:**
 
@@ -49,24 +31,64 @@ Recomenda-se escrever testes de integração quando:
 
 **Exemplo:**
 
+`plugins/welcome.ts`
 ```ts
-import { setup, createPage } from '@nuxt/test-utils/e2e'
+export default defineNuxtPlugin(() => {
+  return {
+    provide: {
+      welcome: () => 'Bem-vindo ao sistema!',
+    },
+  }
+})
+```
+
+`components/WelcomeMessage.vue`
+```ts
+<template>
+  <div data-testid="welcome">{{ message }}</div>
+</template>
+
+<script setup lang="ts">
+const { $welcome } = useNuxtApp()
+const message = $welcome()
+</script>
+```
+
+`pages/welcome.vue`
+```ts
+<template>
+  <WelcomeMessage />
+</template>
+
+<script setup>
+import WelcomeMessage from '~/components/WelcomeMessage.vue'
+</script>
+```
+
+`tests/integration/welcome.spec.ts`
+```ts
 import { describe, it, expect } from 'vitest'
+import { setup, $fetch } from '@nuxt/test-utils'
 
-describe('login page', async () => {
-  await setup({
-    host: 'http://localhost:8787',
-  })
+await setup({
+  testDir: __dirname,
+})
 
-  it('displays the email and password fields', async () => {
-    const page = await createPage('/login')
-    expect(await page.getByTestId('email').isVisible()).toBe(true)
-    expect(await page.getByTestId('password').isVisible()).toBe(true)
+describe('Página /welcome', () => {
+  it('renderiza a mensagem do plugin via componente', async () => {
+    const html = await $fetch('/welcome')
+    expect(html).toContain('Bem-vindo ao sistema!')
   })
 })
 ```
 
-### 💻 Back-End (Golang)
+**O que está sendo testado aqui?**
+- A página /welcome foi carregada com sucesso.
+- O componente WelcomeMessage foi renderizado.
+- O plugin $welcome foi chamado corretamente dentro do componente.
+- A mensagem final renderizada está presente no HTML.
+
+### Back-End (Golang)
 
 **Ferramentas:**
 - [testing](https://pkg.go.dev/testing/) – pacote nativo do Go
@@ -106,19 +128,19 @@ func TestExampleService(t *testing.T) {
 - Não usar mocks em testes de integração; prefira validar integração real com o PostgreSQL.
 - Certifique-se de limpar ou resetar o estado do banco, se necessário.
 
-## 🧪 Executando os Testes
+## Executando os Testes
 
-### ✅ Front-End (Nuxt)
+### Front-End (Nuxt)
 ```bash
 npm run test
 ```
 
-### ✅ Back-End (Golang)
+### Back-End (Golang)
 ```bash
 go test ./... -v
 ```
 
-## 📚 Referências
+## Referências
 **Nuxt:**
 - [Testing Nuxt 3](https://nuxt.com/docs/getting-started/testing)
 - [Vitest](https://vitest.dev/)
