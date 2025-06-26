@@ -16,7 +16,7 @@ O processo de deploy foi projetado para ser prático e replicável por meio de u
 |------------------------|----------------------------------------|
 | **Sistema Operacional**| Windows Server 2022 - 64 bits          |
 | **Arquitetura**        | x64                                    |
-| **CPU**                | 1 núcleo (Core)                        |
+| **CPU**                | 2 núcleo (Core)                        |
 | **Memória RAM**        | 6 GB                                   |
 
 - Rede
@@ -24,9 +24,9 @@ O processo de deploy foi projetado para ser prático e replicável por meio de u
 | Item                      | Valor                        |
 |---------------------------|------------------------------|
 | **Interface de rede**     | Modo Bridge                  |
-| **IP Estático (Interno)** | `192.168.15.2`               |
+| **IP Estático (Interno)** | `192.168.15.7`               |
 | **Sub-rede**              | 255.255.255.0 (`/24`)        |
-| **Gateway**               | `fe80::6ad4:cff:fe1c:3440%8` |
+| **Gateway**               | `192.168.15.1` |
 
 - _O modo bridge permite que o servidor seja acessado diretamente pela rede da empresa, com o IP interno fixo acima._
 
@@ -54,11 +54,11 @@ Cenário: Só usuários da empresa (na mesma LAN) podem acessar
 
 3. Rotas de acesso:
 
-O servidor tem IP local 192.168.15.2, os usuários poderão acessar via:
+O servidor tem IP local 192.168.15.7, os usuários poderão acessar via:
 
-- Prefect: http://192.168.15.2:4200
-- API: http://192.168.15.2:8081
-- Frontend: http://192.168.15.2:3000
+- Prefect: http://192.168.15.7:4200
+- API: http://192.168.15.7:8081
+- Frontend: http://192.168.15.7:3000
 
 ---
 
@@ -121,9 +121,9 @@ start_etl_server.bat -> delete_flow.bat -> start_etl.bat
 
 | Item                                | Tipo        | Descrição                                                                 | Custo Estimado                  |
 |-------------------------------------|-------------|---------------------------------------------------------------------------|----------------------------------|
-| **Windows Server 2022**             | Único       | Licença do sistema operacional (Standard)                                 | US$ 1.463,00 (~R$ 7.500)         |
-| **CALs (Client Access Licenses)**   | Recorrente  | Licença para cada usuário/dispositivo que acessa o servidor               | ~R$ 250 a R$ 600 por CAL         |
-| Antivírus corporativo               | Recorrente  | Licença para segurança do servidor                                        | R$ 20 – R$ 50/mês                
+| **Windows Server 2022**             | Único       | Licença do sistema operacional (Standard) - 5 CALs                           | US$ 1.463,00 (~R$ 7.500)         |
+| **CALs (Client Access Licenses)**   | Recorrente  | Licença para cada usuário/dispositivo que acessa o servidor               | +/- $ 200 (~R$1.100)          |
+| Antivírus corporativo               | Recorrente  | Licença para segurança do servidor                                        | $179.99 – $229.99/mês                
 
 ---
 
@@ -184,8 +184,16 @@ start_etl_server.bat -> delete_flow.bat -> start_etl.bat
 ![image](https://github.com/user-attachments/assets/4e85fe14-c9bb-4054-b5fc-6a21e4f009e6)
 
 
-### Proposta de Deploy
+## Proposta de Custo do Upgrade
 
-implementar proposta de custo sobre oque implementar depois da escala de 1 ano
+### Expansão Interna com Recurso Existente
 
+Disponibilidade de núcleo no host físico (máquina hospedeira da VM).
+Reduzir uso de outras VMs, se necessário, para liberar recurso.
 
+### Upgrade físico
+
+Item | Descrição | Valor Estimado (R$)
+-- | -- | --
+Novo processador (4 ou 8 núcleos) | Upgrade compatível com a placa-mãe ou substituição completa | R$ 1.500 – R$ 3.000
+Mão de obra técnica | Instalação física, configuração de BIOS/virtualização | R$ 200 – R$ 300
