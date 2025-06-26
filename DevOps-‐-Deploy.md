@@ -186,12 +186,12 @@ start_etl_server.bat -> delete_flow.bat -> start_etl.bat
 
 ## Proposta de Custo do Upgrade
 
-### Expansão Interna com Recurso Existente
+### 1. Expansão Interna com Recurso Existente
 
 Disponibilidade de núcleo no host físico (máquina hospedeira da VM).
 Reduzir uso de outras VMs, se necessário, para liberar recurso.
 
-### Upgrade físico
+### 2. Upgrade físico
 
 Item | Descrição | Valor Estimado (R$)
 -- | -- | --
