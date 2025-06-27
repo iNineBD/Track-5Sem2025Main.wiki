@@ -1,4 +1,4 @@
-# Testes de Integração - Pacote Service (Nuxt 3)
+# Testes de Integração
 
 Este documento descreve as diretrizes para a implementação de testes de integração no pacote `service`, incluindo responsabilidades, boas práticas, ferramentas recomendadas e exemplos práticos, com foco em aplicações Nuxt 3 (front-end) e Go (back-end).
 
