@@ -7,6 +7,7 @@ Este documento descreve as diretrizes para a implementação de testes de integr
 - O teste de integração deve validar a interação entre **múltiplos componentes, camadas ou serviços** (ex: página + store + plugin + chamada à API).
 - **O caso de teste de integração deve ser definido antes ou no início da sprint**, junto à definição da funcionalidade ou user story.
 - Ele deve ser descrito de forma clara, com: objetivo, componentes envolvidos, entrada esperada, resultado esperado e responsável.
+- Diferente do teste unitário que deve ser implementados imediatamente após a finalização da funcionalidade pelo mesmo desenvolvedor, o teste de integração deve ser implementado por um desenvolvedor específico definido após identificar a necessidade de um teste de integração
 
 
 ## Exemplo de caso de teste - Controller de Login
@@ -17,7 +18,7 @@ Este documento descreve as diretrizes para a implementação de testes de integr
 | **Componentes envolvidos** | `MockLoginController`, modelo `DimUser`, modelo `DimRole`, JWT (`generateTestJWT`), Bcrypt, banco SQLite |
 | **Entrada esperada**      | Usuário criado no banco com email e senha válidos; requisição POST com JSON contendo essas credenciais |
 | **Resultado esperado**    | Resposta HTTP 200 com objeto `success` contendo os dados do usuário e o token JWT                     |
-| **Responsável pelo teste** | Dev responsável por implementar ou integrar o endpoint de autenticação `/access/login`                |
+| **Responsável pelo teste** | O responsável pelo teste de integração será o Ali |
 
 ## Como implementar
 
