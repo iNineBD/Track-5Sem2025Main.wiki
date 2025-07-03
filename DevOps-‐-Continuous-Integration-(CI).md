@@ -37,7 +37,7 @@ This documentation describes the structure of the Continuous Integration (CI) pr
   - ✅ <a href="#-considerations---etl">Considerations - ETL</a>
 </details>
 
-🎯 <a href="#-considerations---ci---workflows">Considerations - CI Workflows</a>
+🎯 <a href="#-considerations---ci-workflows">Considerations - CI Workflows</a>
 
 <br>
 
