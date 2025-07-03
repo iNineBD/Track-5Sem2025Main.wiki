@@ -1,62 +1,173 @@
 # Testes de Integração
 
-### 1. Diferença entre Teste Unitário e Teste de Integração
+## 1. Diferença entre Teste Unitário e Teste de Integração
 
 | Tipo de Teste        | O que testa                                              | Tipo de método       | Exemplo prático                          |
 |----------------------|----------------------------------------------------------|----------------------|------------------------------------------|
 | **Teste Unitário**   | Um método **isolado e simples**                          | Método **puro**      | `formatarData()`, `validarSenha()`, `soma()` |
 | **Teste de Integração** | Um ou mais métodos **complexos** que se conectam a outros componentes | Método **integrado** | `login()`, `buscarDadosAPI()`, `salvarPedido()` |
 
-#### Teste Unitário
+### Teste Unitário
 - Testa **apenas uma unidade isolada** de código.
 - Não acessa banco de dados, API, navegador ou DOM.
 - É rápido, previsível e fácil de manter.
 
-##### Exemplo:
+#### Exemplo:
 ```ts
 function isEven(n: number): boolean {
   return n % 2 === 0;
 }
 ```
 
-#### Teste de Integração
+### Teste de Integração
 - Valida a integração entre múltiplos métodos e componentes.
 - Pode envolver chamadas à API, banco de dados, navegador ou interações entre camadas.
 - Simula cenários mais reais do sistema.
 
-##### Exemplo:
+#### Exemplo:
 ```ts
 // login.go (teste com Selenium)
 // Testa: renderização da tela de login + preenchimento de formulário + envio + redirecionamento
 }
 ```
 
-### 2. O que é um Método?
+## 2. O que é um Método?
 - Um método é uma função que pertence a uma classe ou objeto e representa uma ação ou comportamento (ex: Login(), CreateUser()).
 - Em testes de integração, testar um método significa garantir que essa ação funcione corretamente em todo o fluxo integrado, envolvendo front-end, back-end e banco, por exemplo.
 
-### 3. Teste de Integração Deve Testar Métodos
+## 3. Teste de Integração Deve Testar Métodos
 - O foco do teste de integração é validar métodos reais do sistema, verificando se eles funcionam corretamente em conjunto.
 - Isso inclui métodos que executam ações completas, como autenticar, buscar dados, criar registros, navegar entre páginas.
 
-### 4. Tecnologia Específica para Teste de Integração
+## 4. Tecnologia Específica para Teste de Integração
 - Para garantir eficácia e automação, deve-se usar ferramentas específicas de testes de integração.
 - No seu caso, conforme solicitado, a ferramenta escolhida é o [Selenium](https://www.selenium.dev/), que simula interações reais do usuário no navegador.
 
-### 5. Responsabilidade de Aplicação do Teste
+## 5. Responsabilidade de Aplicação do Teste
 - Os testes de integração devem ser aplicados preferencialmente por um profissional de QA ou um desenvolvedor designado com conhecimento em testes.
 - Isso assegura que os testes sejam completos, claros e mantenham a qualidade do sistema.
 
-### 6. Momento de Criação do Teste
+## 6. Momento de Criação do Teste
 - O teste de integração deve ser criado antes da Sprint ou no início dela, durante o planejamento da user story ou da funcionalidade.
 - Isso permite que os testes guiem o desenvolvimento e validem o que está sendo construído.
 
-### 7. Momento de Execução do Teste
+## 7. Momento de Execução do Teste
 - O teste deve ser executado durante toda a Sprint.
 - Executar o teste apenas no final da Sprint é arriscado, pois erros ou problemas podem ser descobertos tardiamente, atrasando entregas.
 - O teste de integração serve para identificar problemas cedo e garantir qualidade contínua.
 
-### 8. Referências
+## 8. Como Fazer um Teste de Integração com Selenium (Go)
+
+### Pré-requisitos
+1. Google Chrome instalado.
+2. ChromeDriver rodando localmente:
+
+```bash
+chromedriver --port=9515
+```
+
+3. Instale o pacote Selenium para Go:
+
+```bash
+go get github.com/tebeka/selenium
+```
+
+### Exemplo de teste: `login.go`
+
+```go
+package main
+
+import (
+	"fmt"
+	"log"
+	"time"
+
+	"github.com/tebeka/selenium"
+)
+
+const port = 9515
+
+func waitElementReady(wd selenium.WebDriver, selector string, timeout time.Duration) (selenium.WebElement, error) {
+	var elem selenium.WebElement
+	var err error
+	tries := int(timeout.Milliseconds() / 200)
+	for i := 0; i < tries; i++ {
+		elem, err = wd.FindElement(selenium.ByCSSSelector, selector)
+		if err == nil {
+			displayed, _ := elem.IsDisplayed()
+			enabled, _ := elem.IsEnabled()
+			if displayed && enabled {
+				return elem, nil
+			}
+		}
+		time.Sleep(200 * time.Millisecond)
+	}
+	return nil, fmt.Errorf("elemento %s não ficou disponível após %.0f segundos", selector, timeout.Seconds())
+}
+
+func main() {
+	caps := selenium.Capabilities{"browserName": "chrome"}
+
+	wd, err := selenium.NewRemote(caps, fmt.Sprintf("http://localhost:%d", port))
+	if err != nil {
+		log.Fatalf("Erro ao conectar no WebDriver: %v", err)
+	}
+	defer wd.Quit()
+
+	err = wd.Get("http://localhost:3000/login")
+	if err != nil {
+		log.Fatalf("Erro ao acessar a página de login: %v", err)
+	}
+
+	emailInput, err := waitElementReady(wd, "[data-testid='email']", 5*time.Second)
+	if err != nil {
+		log.Fatalf("Erro ao encontrar input de email: %v", err)
+	}
+	emailInput.SendKeys("test@test.com")
+
+	passwordInput, err := waitElementReady(wd, "[data-testid='password']", 5*time.Second)
+	if err != nil {
+		log.Fatalf("Erro ao encontrar input de senha: %v", err)
+	}
+	passwordInput.SendKeys("123456")
+
+	loginBtn, err := waitElementReady(wd, "button[type='submit']", 5*time.Second)
+	if err != nil {
+		log.Fatalf("Erro ao encontrar botão de login: %v", err)
+	}
+	loginBtn.Click()
+
+	time.Sleep(2 * time.Second)
+
+	url, _ := wd.CurrentURL()
+	if url == "http://localhost:3000/" {
+		fmt.Println("✅ Login bem-sucedido.")
+	} else {
+		log.Fatalf("❌ Login falhou. URL atual: %s", url)
+	}
+}
+```
+#### O que esse teste valida?
+Este é um teste de integração porque:
+- Testa a interação entre interface (botões e inputs), método de login (backend) e redirecionamento (navegação).
+- Valida que o formulário está funcional, o usuário pode fazer login e o fluxo completo funciona como esperado.
+- Não é um teste unitário, pois depende da comunicação entre partes do sistema (UI + lógica + navegação).
+
+### Como executar
+- Rode a aplicação seguindo a documentação [Product Documentation](https://github.com/iNineBD/Track-5Sem2025Main/wiki/Product-Documentation)
+- Inicie o ChromeDriver:
+
+```bash
+chromedriver --port=9515
+```
+
+- Rode o teste:
+
+```bash
+go run tests/integration/login.go
+```
+
+## 9. Referências
 - Selenium: https://www.selenium.dev/
 
 <br/>
