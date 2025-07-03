@@ -9,7 +9,6 @@
 
 ### Teste Unitário
 - Testa **apenas uma unidade isolada** de código.
-- Não acessa banco de dados, API, navegador ou DOM.
 - É rápido, previsível e fácil de manter.
 
 #### Exemplo:
