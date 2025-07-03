@@ -15,7 +15,7 @@ This documentation describes the structure of the Continuous Integration (CI) pr
 
   - ⚙️ <a href="#%EF%B8%8F-ci-structure---frontend">CI Structure - Frontend</a> 
   - 🔍 <a href="#-workflows---frontend">Workflows - Frontend</a>
-  - 📋 <a href="#-before-developing-clone-and-configurations---frontend">Before developing, clone and configurations - Frontend</a> 
+  - 📋 <a href="#-before-developing-clone-and-configurations---frontend">Before developing, clone and configurations - Frontend</a>
   - ✅ <a href="#-considerations---frontend">Considerations - Frontend</a>
 </details>
 
@@ -33,9 +33,11 @@ This documentation describes the structure of the Continuous Integration (CI) pr
 
   - ⚙️ <a href="#%EF%B8%8F-ci-structure---etl">CI Structure - ETL</a> 
   - 🔍 <a href="#-workflows---etl">Workflows - ETL</a> 
-  - 📋 <a href="#-before-developing-clone-and-configurations---etl">Before developing, clone and configurations - ETL</a> 
+  - 📋 <a href="#-before-developing-clone-and-configurations---etl">Before developing, clone and configurations - ETL</a>
   - ✅ <a href="#-considerations---etl">Considerations - ETL</a>
 </details>
+
+🎯 <a href="#-considerations---ci---workflows">Considerations - CI Workflows</a>
 
 <br>
 
@@ -313,7 +315,7 @@ jobs:
 | sonarqube-cloud| SonarCloud Analysis | All Branches ** |  integration-tests | Checkout Repository, Download share folder with coverage, Run Sonar Scan and send informations to SonarCloud repository |
 |  deploy | Deploy | Only for PR on Sprint-* and Main | integration-tests | Check if is PR to Main or to Sprint-*, Checkout Repository, SSH Configure, Make git pull on cloud repository and tag the branch |
 
-'>>> FOTO DA ESTRUTURA DO ACTION <<<
+![image](https://github.com/user-attachments/assets/fe5f799c-799f-497f-bb13-93a917b5d215)
 
 <br>
 
@@ -353,7 +355,11 @@ Others commands necessaries you can show on [README Track-5Sem2025Front](https:/
 ## ✅ Considerations - Frontend
 As soon as a push is made, the developer should check the corresponding Action page in the repository, where the action will show the execution sequence in case of success or failures for correction.
 
-In the event of a failure, an e-mail from github will be sent to the developer:
+![image](https://github.com/user-attachments/assets/6ce68c97-b6c1-4392-9638-28234e8727d1)
+
+In case, the event of a failure, an e-mail from github will be sent to the developer
+
+![image](https://github.com/user-attachments/assets/42fc5401-e083-4564-84fa-b95a8d0df21b)
 
 <br>
 
@@ -703,7 +709,7 @@ jobs:
 | sonarqube-selfhosted | SonarQube Self-hosted Analysis | All Branches ** | integration-tests | Checkout Repository, Set up Go, Download coverage report, Run SonarQube Scanner (Self-hosted) |
 | deploy | Deploy | Only for PR on Sprint-* and Main | sonarcloud-analysis, sonarqube-selfhosted | Check if is PR to Main or to Sprint-*, Checkout Repository, SSH Configure, Make git pull on cloud repository and tag the branch |
 
-'>>> FOTO DA ESTRUTURA DO ACTION <<<
+![image](https://github.com/user-attachments/assets/4df83656-7f7d-454e-b248-23207117327b)
 
 <br>
 
@@ -763,9 +769,11 @@ Others commands necessary you can show on [README Track-5Sem2025Server](https://
 
 As soon as a push is made, the developer should check the corresponding Action page in the repository, where the action will show the execution sequence in case of success or failures for correction.
 
-In the event of a failure, an e-mail from GitHub will be sent to the developer:
+![image](https://github.com/user-attachments/assets/a265f008-4f1c-457e-97c1-a5235d14e3f0)
 
-FOTOS
+In case, the event of a failure, an e-mail from github will be sent to the developer
+
+![image](https://github.com/user-attachments/assets/42fc5401-e083-4564-84fa-b95a8d0df21b)
 
 <br>
 
@@ -999,7 +1007,7 @@ jobs:
 | sonarqube | SonarQube (Self-Hosted) | All Branches ** | unit_tests | Checkout code, Download coverage report, SonarQube Scan (Self-hosted) |
 | deploy | Deploy | Only for PR on Sprint-* and Main | sonarqube, sonarcloud | Checkout code, Configure SSH, Add Remote Server to Known Hosts, Git Pull on Remote Server |
 
-> > > FOTO DA ESTRUTURA DO ACTION \<\<\<
+![image](https://github.com/user-attachments/assets/8faec6b2-c533-49d3-af65-530a9dae41f2)
 
 <br>
 
@@ -1071,7 +1079,11 @@ Others commands necessaries you can show on [README Track-5Sem2025ETL](https://g
 
 As soon as a push is made, the developer should check the corresponding Action page in the repository, where the action will show the execution sequence in case of success or failures for correction.
 
-In the event of a failure, an e-mail from GitHub will be sent to the developer.
+![image](https://github.com/user-attachments/assets/50a49b3d-049e-4d98-8307-d94b2cd7a710)
+
+In case, the event of a failure, an e-mail from github will be sent to the developer
+
+![image](https://github.com/user-attachments/assets/42fc5401-e083-4564-84fa-b95a8d0df21b)
 
 <br> 
 
