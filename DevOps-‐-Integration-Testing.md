@@ -72,7 +72,9 @@ chromedriver --port=9515
 go get github.com/tebeka/selenium
 ```
 
-### Exemplo de teste: `login.go`
+### Como implemtar:
+
+- **Base**
 
 ```go
 package main
@@ -85,60 +87,87 @@ import (
 	"github.com/tebeka/selenium"
 )
 
-const port = 9515
+const port = 9515 // Porta padrão do ChromeDriver
+```
 
+- **Função principal: main()**
+
+```go
+func main() {
+	// Define o navegador (Chrome) para o Selenium usar
+	caps := selenium.Capabilities{"browserName": "chrome"}
+
+	// Conecta ao ChromeDriver rodando localmente
+	wd, err := selenium.NewRemote(caps, fmt.Sprintf("http://localhost:%d", port))
+	if err != nil {
+		log.Fatalf("Erro ao conectar no WebDriver: %v", err)
+	}
+	defer wd.Quit() // Fecha o navegador ao final do teste
+```
+
+- **Função utilitária: waitElementReady**
+
+```go
+// Espera até que o elemento esteja visível e clicável
 func waitElementReady(wd selenium.WebDriver, selector string, timeout time.Duration) (selenium.WebElement, error) {
 	var elem selenium.WebElement
 	var err error
-	tries := int(timeout.Milliseconds() / 200)
+	tries := int(timeout.Milliseconds() / 200) // divide o timeout em vários pequenos intervalos
+
 	for i := 0; i < tries; i++ {
+		// Tenta encontrar o elemento na página usando um seletor CSS
 		elem, err = wd.FindElement(selenium.ByCSSSelector, selector)
 		if err == nil {
 			displayed, _ := elem.IsDisplayed()
 			enabled, _ := elem.IsEnabled()
 			if displayed && enabled {
-				return elem, nil
+				return elem, nil // Sucesso: elemento visível e interativo
 			}
 		}
-		time.Sleep(200 * time.Millisecond)
+		time.Sleep(200 * time.Millisecond) // Espera um pouco antes de tentar de novo
 	}
 	return nil, fmt.Errorf("elemento %s não ficou disponível após %.0f segundos", selector, timeout.Seconds())
 }
 
-func main() {
-	caps := selenium.Capabilities{"browserName": "chrome"}
+```
 
-	wd, err := selenium.NewRemote(caps, fmt.Sprintf("http://localhost:%d", port))
-	if err != nil {
-		log.Fatalf("Erro ao conectar no WebDriver: %v", err)
-	}
-	defer wd.Quit()
-
-	err = wd.Get("http://localhost:3000/login")
+- **Acessa uma página**
+```go
+	err = wd.Get("http://localhost:3000/login") // Abre a página de login
 	if err != nil {
 		log.Fatalf("Erro ao acessar a página de login: %v", err)
 	}
+```
 
+- **Preenche o formulário**
+```go
+	// Preenche o campo de e-mail
 	emailInput, err := waitElementReady(wd, "[data-testid='email']", 5*time.Second)
 	if err != nil {
 		log.Fatalf("Erro ao encontrar input de email: %v", err)
 	}
 	emailInput.SendKeys("test@test.com")
 
+	// Preenche o campo de senha
 	passwordInput, err := waitElementReady(wd, "[data-testid='password']", 5*time.Second)
 	if err != nil {
 		log.Fatalf("Erro ao encontrar input de senha: %v", err)
 	}
 	passwordInput.SendKeys("123456")
-
+```
+- **Clica no botão e valida o resultado**
+```go
+	// Clica no botão de login
 	loginBtn, err := waitElementReady(wd, "button[type='submit']", 5*time.Second)
 	if err != nil {
 		log.Fatalf("Erro ao encontrar botão de login: %v", err)
 	}
 	loginBtn.Click()
 
+	// Espera o redirecionamento acontecer
 	time.Sleep(2 * time.Second)
 
+	// Verifica se a URL atual é a página inicial (home)
 	url, _ := wd.CurrentURL()
 	if url == "http://localhost:3000/" {
 		fmt.Println("✅ Login bem-sucedido.")
@@ -147,11 +176,6 @@ func main() {
 	}
 }
 ```
-#### O que esse teste valida?
-Este é um teste de integração porque:
-- Testa a interação entre interface (botões e inputs), método de login (backend) e redirecionamento (navegação).
-- Valida que o formulário está funcional, o usuário pode fazer login e o fluxo completo funciona como esperado.
-- Não é um teste unitário, pois depende da comunicação entre partes do sistema (UI + lógica + navegação).
 
 ### Como executar
 - Rode a aplicação seguindo a documentação [Product Documentation](https://github.com/iNineBD/Track-5Sem2025Main/wiki/Product-Documentation)
@@ -169,8 +193,10 @@ go run tests/integration/login.go
 
 ## 9. Referências
 - Selenium: https://www.selenium.dev/
+- ChromeDriver: https://chromedriver.chromium.org/downloads
 
 <br/>
 
 <img src="https://img.shields.io/badge/-Selenium-black?style=flat-square&logo=selenium"/>
 <img src="https://img.shields.io/badge/-Go-black?style=flat-square&logo=go"/>
+<img src="https://img.shields.io/badge/-ChromeDriver-black?style=flat-square&logo=googlechrome"/>
