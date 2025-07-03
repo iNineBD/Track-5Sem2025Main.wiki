@@ -2,7 +2,7 @@
 
 Este documento descreve as diretrizes para a implementação de testes de integração na aplicação.
 
-## 1 Diretrizes Gerais
+## 1. Diretrizes Gerais
 
 - O teste de integração deve validar a interação entre **múltiplos métodos, camadas ou serviços** (ex: página + store + plugin + chamada à API).
 - **O teste de integração deve ser criado antes ou no início da sprint**, junto à definição da funcionalidade ou user story.
