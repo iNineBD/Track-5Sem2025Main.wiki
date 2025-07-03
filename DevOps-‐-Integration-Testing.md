@@ -28,7 +28,6 @@ function isEven(n: number): boolean {
 ```ts
 // login.go (teste com Selenium)
 // Testa: renderização da tela de login + preenchimento de formulário + envio + redirecionamento
-}
 ```
 
 ## 2. O que é um Método?
