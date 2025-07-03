@@ -1,39 +1,25 @@
 # Testes de Integração
 
-## 1. Diferença entre Teste Unitário e Teste de Integração
+Este documento descreve as diretrizes para a implementação de testes de integração na aplicação.
 
-| Tipo de Teste        | O que testa                                              | Tipo de método       | Exemplo prático                          |
-|----------------------|----------------------------------------------------------|----------------------|------------------------------------------|
-| **Teste Unitário**   | Um método **isolado e simples**                          | Método **puro**      | `formatarData()`, `validarSenha()`, `soma()` |
-| **Teste de Integração** | Um ou mais métodos **complexos** que se conectam a outros componentes | Método **integrado** | `login()`, `buscarDadosAPI()`, `salvarPedido()` |
+## 1 Diretrizes Gerais
 
-### Teste Unitário
-- Testa **apenas uma unidade isolada** de código.
-- É rápido, previsível e fácil de manter.
+- O teste de integração deve validar a interação entre **múltiplos métodos, camadas ou serviços** (ex: página + store + plugin + chamada à API).
+- **O teste de integração deve ser criado antes ou no início da sprint**, junto à definição da funcionalidade ou user story.
+- Deve ser executado durante a sprint para identificar problemas na aplicação.
+- Deve ser implementado pelo QA.
 
-#### Exemplo:
-```ts
-function isEven(n: number): boolean {
-  return n % 2 === 0;
-}
-```
+## 2. Exemplo de caso de teste - Login
 
-### Teste de Integração
-- Valida a integração entre múltiplos métodos e componentes.
-- Pode envolver chamadas à API, banco de dados, navegador ou interações entre camadas.
-- Simula cenários mais reais do sistema.
+| Critério                     | Exemplo                                                                                               |
+|------------------------------|--------------------------------------------------------------------------------------------------------|
+| **Objetivo**              | Verificar se o método login está funcionando corretamente     |
+| **Entrada esperada**      | Usuário criado no banco com email e senha válidos |
+| **Resultado esperado**    | Login bem sucedido|
+| **Responsável pelo teste** | O responsável pelo teste será sempre um QA definido ao identificar a necessidade de um teste de integração |
 
-#### Exemplo:
-```ts
-// login.go (teste com Selenium)
-// Testa: renderização da tela de login + preenchimento de formulário + envio + redirecionamento
-```
 
-## 2. O que é um Método?
-- Um método é uma função que pertence a uma classe ou objeto e representa uma ação ou comportamento (ex: Login(), CreateUser()).
-- Em testes de integração, testar um método significa garantir que essa ação funcione corretamente em todo o fluxo integrado, envolvendo front-end, back-end e banco, por exemplo.
-
-## 3. Teste de Integração Deve Testar Métodos
+## 3. Teste de Integração Deve Testar um ou mais Métodos
 - O foco do teste de integração é validar métodos reais do sistema, verificando se eles funcionam corretamente em conjunto.
 - Isso inclui métodos que executam ações completas, como autenticar, buscar dados, criar registros, navegar entre páginas.
 
