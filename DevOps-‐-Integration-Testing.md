@@ -187,7 +187,7 @@ chromedriver --port=9515
 - Rode o teste:
 
 ```bash
-go run tests/integration/login.go
+go run tests/integration/*.go
 ```
 
 ## 9. Referências
