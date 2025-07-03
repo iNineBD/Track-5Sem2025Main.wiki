@@ -15,7 +15,7 @@ This documentation describes the structure of the Continuous Integration (CI) pr
 
   - ⚙️ <a href="#%EF%B8%8F-ci-structure---frontend">CI Structure - Frontend</a> 
   - 🔍 <a href="#-workflows---frontend">Workflows - Frontend</a>
-  - 📋 <a href="#-workflow-summary---frontend">Before developing, clone and configurations, frontend</a> 
+  - 📋 <a href="#-workflow-summary---frontend">Before developing, clone and configurations - Frontend</a> 
   - ✅ <a href="#-considerations---frontend">Considerations - Frontend</a>
 </details>
 
@@ -24,7 +24,7 @@ This documentation describes the structure of the Continuous Integration (CI) pr
 
   - ⚙️ <a href="#%EF%B8%8F-ci-structure---backend">CI Structure - Backend</a>
   - 🔍 <a href="#-workflows---backend">Workflows - Backend</a>
-  - 📋 <a href="#-workflow-summary---backend">Before developing, clone and configurations, backend</a>
+  - 📋 <a href="#-workflow-summary---backend">Before developing, clone and configurations - Backend</a>
   - ✅ <a href="#-considerations---backend">Considerations - Backend</a>
 </details>
 
@@ -33,7 +33,7 @@ This documentation describes the structure of the Continuous Integration (CI) pr
 
   - ⚙️ <a href="#%EF%B8%8F-ci-structure---etl">CI Structure - ETL</a> 
   - 🔍 <a href="#-workflows---etl">Workflows - ETL</a> 
-  - 📋 <a href="#-workflow-summary---etl">Before developing, clone and configurations, ETL</a> 
+  - 📋 <a href="#-workflow-summary---etl">Before developing, clone and configurations - ETL</a> 
   - ✅ <a href="#-considerations---etl">Considerations - ETL</a>
 </details>
 
@@ -50,21 +50,19 @@ This documentation describes the structure of the Continuous Integration (CI) pr
 <span id="ci-structure-frontend">
 
 ## ⚙️ CI Structure - Frontend
+The CI structure on the frontend consists only of the `main.yml workflows, which will perform a series of checks on the modified and committed code before uploading it to github and other automated moto tools.
 
-The CI framework on the frontend is divided into 3 actions, but each one corresponds to a function.
+It will start by validating the code with ESLint to assess the structure of identities, syntax and conventions that correspond to the language used, it will run unit tests with code coverage, this data will then be sent to SonarCloud, and it will run integration tests on the components. If it's just a push in a white label development, it will finish by sending the data to SonarCloud. If it's a PR, it will run the deployment job, performing a pull on the remote host where the project is concentrated and then deploying it.
 
-- `main.yml` — Executed on pull requests to the main branches (`main`, `sprint-*`).
-- `vueci.yml` — Executed on every push to the development branches (`**`).
-- `merge.yml` — Executed when there is a merge between the development branch and the main branch.
-
-Both workflows use:
+The workflows uses:
 
 - **Node.js 18.x**
 - **NPM for dependencies**
-- **Automated tests**
 - **ESLint + prettier**
-- **SonarCloud (for `main` and `merge`)**
-- **SonarQube Community (for `vueci`)**
+- **Automated unit-tests**
+- **Automated integration-tests**
+- **SonarCloud Coverage**
+- **Deploy Code Cloud**
 
 <br>
 
@@ -72,7 +70,7 @@ Both workflows use:
 
 ## 🔍 Workflows - Frontend
 
-Below are the two Continuous Integration (CI) workflows used in the frontend, explaining how they work and with a summary of the main differences between them:
+Below is the Continuous Integration (CI) workflows used in the frontend, explaining how it works:
 
 <details>
 <summary><h3> main.yml — Build, Test and Sonar Analysis </h3></summary>
@@ -81,15 +79,14 @@ Below are the two Continuous Integration (CI) workflows used in the frontend, ex
 name: Build, Test and Sonar Analysis
 
 on:
+  push:
+    branches: ["**"] # Executa em qualquer push
   pull_request:
-    branches:
-      - 'main'
-      - 'sprint-1'
-      - 'sprint-2'
-      - 'sprint-3'
+    branches: ["**"] # Executa em qualquer PR
 
 jobs:
-  build-and-test:
+  lint-and-build:
+    name: Lint and Build Application
     runs-on: ubuntu-latest
     strategy:
       matrix:
@@ -101,10 +98,49 @@ jobs:
         with:
           fetch-depth: 0 # important for SonarQube PR analysis
 
-      - name: Setup Node.js ${{ matrix.node-version }}
+      - name: Setup Node.js
         uses: actions/setup-node@v4
         with:
-          node-version: ${{ matrix.node-version }}
+          node-version: 18.x
+
+      - name: Cache npm dependencies
+        uses: actions/cache@v3
+        with:
+          path: ~/.npm
+          key: ${{ runner.os }}-node-${{ hashFiles('**/package-lock.json') }}
+          restore-keys: |
+            ${{ runner.os }}-node-
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Run ESLint
+        run: npm run lint
+
+      - name: Run Prettier check
+        run: npm run prettier:check
+
+      - name: Build application
+        run: npm run build
+
+  unit-tests-coverage:
+    name: Unit Tests with Coverage
+    runs-on: ubuntu-latest
+    needs: lint-and-build # Garante que os testes só rodem após linting e build
+    strategy:
+      matrix:
+        node-version: [18.x]
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0 # importante para análise de PR do SonarQube
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 18.x
 
       - name: Cache npm dependencies
         uses: actions/cache@v3
@@ -120,19 +156,50 @@ jobs:
       - name: Run tests with coverage
         run: npm run test:coverage
 
-      - name: Build application
-        run: npm run build
-
       - name: Upload coverage report
         uses: actions/upload-artifact@v4
         with:
           name: coverage
           path: coverage/lcov.info
 
+  integration-tests: # Novo job para testes de integração
+    name: Integration Tests
+    runs-on: ubuntu-latest
+    needs: unit-tests-coverage # Garante que os testes de integração rodem após os testes unitários
+    strategy:
+      matrix:
+        node-version: [18.x]
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0 # importante para análise de PR do SonarQube
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 18.x
+
+      - name: Cache npm dependencies
+        uses: actions/cache@v3
+        with:
+          path: ~/.npm
+          key: ${{ runner.os }}-node-${{ hashFiles('**/package-lock.json') }}
+          restore-keys: |
+            ${{ runner.os }}-node-
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Run integration tests
+        # Comando configurado no package.json: "test:integration": "vitest run --dir tests/integration"
+        run: npm run test:integration
+
   sonarqube-cloud:
     name: SonarCloud Analysis
     runs-on: ubuntu-latest
-    needs: build-and-test
+    needs: integration-tests
 
     steps:
       - uses: actions/checkout@v4
@@ -168,7 +235,7 @@ jobs:
   sonarqube-selfhosted:
     name: SonarQube Self-hosted Analysis
     runs-on: ubuntu-latest
-    needs: build-and-test
+    needs: integration-tests
 
     steps:
       - uses: actions/checkout@v4
@@ -196,30 +263,102 @@ jobs:
             -Dsonar.host.url=http://144.22.212.19:9001
             -Dsonar.login=${{ secrets.SONAR2_TOKEN }}
             -Dsonar.javascript.lcov.reportPaths=coverage/lcov.info
+
+  deploy:
+    name: Deploy
+    runs-on: ubuntu-latest
+    needs: [integration-tests] # Garante que o deploy só ocorra após a execução dos testes de integração
+    # PS e PR apenas para branches 'sprint-*' e 'main'.
+    if: |
+      github.event_name == 'push' && github.ref == 'refs/heads/main' ||
+      github.event_name == 'pull_request' && github.base_ref == 'main' ||
+      github.event_name == 'push' && startsWith(github.ref, 'refs/heads/sprint-') ||
+      github.event_name == 'pull_request' && startsWith(github.base_ref, 'sprint-')
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v4 # Necessário para que o runner tenha o contexto do repositório
+
+      - name: Configure SSH # Configura o agente SSH para usar sua chave privada
+        uses: webfactory/ssh-agent@v0.5.3
+        with:
+          ssh-private-key: ${{ secrets.SSH_PRIVATE_KEY }}
+
+      - name: Add Remote Server to Known Hosts # Adiciona a impressão digital do seu servidor SSH ao arquivo known_hosts, isso evita prompts de segurança na primeira conexão SSH
+        run: |
+          ssh-keyscan -H ${{ secrets.SERVER_HOST }} >> ~/.ssh/known_hosts
+
+      - name: Git Pull on Remote Server # Inicia a conexão SSH com a sua máquina virtual na nuvem.
+        run: |
+          ssh ${{ secrets.SERVER_USER }}@${{ secrets.SERVER_HOST }} << EOF
+            cd /app/Track-5Sem2025FRONT
+            git fetch origin
+            if git checkout "${{ github.ref_name }}"; then
+              echo "Checkout para a branch ${{ github.ref_name }} realizado com sucesso."
+            else
+              echo "A branch ${{ github.ref_name }} não existe localmente. Criando e fazendo checkout dela a partir de origin."
+              git checkout -b "${{ github.ref_name }}" "origin/${{ github.ref_name }}"
+            fi
+            echo "Executando git pull origin ${{ github.ref_name }}..."
+            git pull origin "${{ github.ref_name }}"
+            echo "Deploy concluído para a branch ${{ github.ref_name }} na VM."
+          EOF
 ```
 </details>
+
+| Job | Job Name | Event (`on`) | Needs | Executed Steps |
+|-----|-----|-----|-----|-----|
+| lint-and-build | Lint and Build Application | All Branches ** | - | Checkout Repository, Setup Node, Install project dependences, Run ESlint and Prettier, Build project |
+| unit-tests-coverage | Unit Tests with Coverage | All Branches ** | lint-and-build | Checkout Repository, Setup Node, Install project dependences, Run test:coverage for unit test, Upload on share folder the coverage report |
+| integration-tests | Integration Tests | All Branches ** | unit-tests-coverage | Checkout Repository, Setup Node, Install project dependences, Run test:integration |
+| sonarqube-cloud| SonarCloud Analysis | All Branches ** |  integration-tests | Checkout Repository, Download share folder with coverage, Run Sonar Scan and send informations to SonarCloud repository |
+|  deploy | Deploy | Only for PR on Sprint-* and Main | integration-tests | Check if is PR to Main or to Sprint-*, Checkout Repository, SSH Configure, Make git pull on cloud repository and tag the branch |
+
+'>>> FOTO DA ESTRUTURA DO ACTION <<<
 
 <br>
 
 <span id="-workflow-summary---frontend">
 
-### 📋 **Workflow Summary - Frontend**
+### 📋 **Before developing, clone and configurations - Frontend**
+Before you start developing code and commits, you need to set some parameters in the repository after the clone.
 
-| Archive | Event (`on`) | Monitored Branches | Executed Steps |
-|---------|--------------|--------------------|----------------|
-| `main.yml` | `pull_request` | `main`, `sprint-1`, `sprint-2`, `sprint-3` | Checkout, Setup Node, Install, Tests with coverage, Build, SonarCloud and SonarQube |
-| `vueci.yml` | `push` | `feature/**`, `fix/**`, `hotfix/**`, `release/**` | Checkout, Setup Node, Install, ESLint, Build, Tests with coverage, SonarQube |
-| `merge.yml` | `merge accepted` | `main` | Checkout, Setup Node, Install, Test with coverage, SonarCloud |
+Clone this repository using the following commands:
+```bash
+git clone https://github.com/your-repo/Track-5Sem2025Front.git
+
+cd Track-5Sem2025Front
+```
+
+Install the project dependencies with the command:
+```bash
+npm install
+```
+
+Activate the git commit standardization, file `.pre-commit-config.yaml`, follow with the commands:
+
+```bash
+mv .git/hooks/pre-commit.sample .git/hooks/pre-commit.sample.old
+
+pre-commit install --hook-type commit-msg --hook-type pre-commit
+```
+
+Therefore, every commit should have the format `TRK-XXX - feat|fix|release|hotfix: Message`. As described in the [Commit Pattern](https://github.com/iNineBD/Track-5Sem2025Main/wiki/Design-Patterns#-commit-pattern)
+
+
+Others commands necessaries you can show on [README Track-5Sem2025Front](https://github.com/iNineBD/Track-5Sem2025Front/blob/main/README.md)
 
 <br>
 
 <span id="-considerations---frontend">
 
 ## ✅ Considerations - Frontend
-- The three workflows complement each other:
-- `main.yml` ensures quality before merges.
-- `vueci.yml` allows for quick local validations on development branches.
-- `merge.yml` sends data to the main branch in sonarcloud, incrementing the verified code.
+As soon as a push is made, the developer should check the corresponding Action page in the repository, where the action will show the execution sequence in case of success or failures for correction.
+
+In the event of a failure, an e-mail from github will be sent to the developer:
+
+<br>
+
+<a href="#-summary">Go top</a>
 
 <br>
 
@@ -231,22 +370,22 @@ jobs:
 
 <br>
 
-<span id="-ci-structure---backend">
+<span id="ci-structure-backend">
 
 ## ⚙️ CI Structure - Backend
+The CI structure on the backend consists only of the `main.yml` workflow, which will perform a series of checks on the modified and committed code before uploading it to GitHub and other automated tools.
 
-The CI structure in the backend is also divided into three main files:
+It will start by validating the code with GolangCI-Lint to assess the structure of identities, syntax, and conventions that correspond to the language used. It will then run unit tests with code coverage, and this data will be sent to SonarCloud. After that, it will run integration tests on the components. If it's just a push in a white label development, it will finish by sending the data to SonarCloud. If it's a PR, it will run the deployment job, performing a pull on the remote host where the project is concentrated and then deploying it.
 
-- `main.yml` — Executed on pull requests to the main branches (`main`, `sprint-*`).
-- `goci.yml` — Executed on each push to the development branches (`**`).
-- `merge.yml` — Executed on Merge Accepted from `sprint-*`to `main`.
+The workflow uses:
 
-Both workflows use:
 - **Go 1.22.1**
-- **Tests with coverage**
+- **Go Modules for dependencies**
 - **GolangCI-Lint**
-- **Build the application**
-- **SonarCloud or SonarQube**
+- **Automated unit-tests**
+- **Automated integration-tests**
+- **SonarCloud Coverage**
+- **Deploy Code Cloud**
 
 <br>
 
@@ -254,26 +393,23 @@ Both workflows use:
 
 ## 🔍 Workflows - Backend
 
-Below are the three Continuous Integration (CI) workflows used in the backend, explaining how they work and with a summary of the main differences between them:
+Below is the Continuous Integration (CI) workflow used in the backend, explaining how it works:
 
-<span id="main-yml-back">
-
-### 🟢 `main.yml` — Build, Test and SonarCloud Analysis
+<details>
+<summary><h3> main.yml — Build, Test, Sonar Analysis and Deploy </h3></summary>
 
 ```yml
-name: Build, Test and SonarCloud Analysis
+name: Build, Test, SonarAnalysis and Deploy
 
 on:
+  push:
+    branches: ["**"] # Executa em qualquer push
   pull_request:
-    branches:
-      - main
-      - sprint-1
-      - sprint-2
-      - sprint-3
+    branches: ["**"] # Executa em qualquer PR
 
 jobs:
-  build-and-test:
-    name: Build and Test
+  lint-and-build:
+    name: GolangCI-Lint and Build
     runs-on: ubuntu-latest
 
     steps:
@@ -286,16 +422,55 @@ jobs:
         uses: actions/setup-go@v5
         with:
           go-version: '1.22.1'
+          cache: true # Habilita o cache de módulos Go
+          cache-dependency-path: src/go.sum
 
-      - name: Cache Go modules
-        uses: actions/cache@v4
+      - name: Download Go dependencies
+        working-directory: src
+        run: |
+          if [ ! -f go.sum ]; then
+            go mod tidy
+          fi
+          go mod download
+
+      - name: Install GolangCI-Lint
+        run: |
+          curl -sSfL [https://raw.githubusercontent.com/golangci/golangci-lint/master/install.sh](https://raw.githubusercontent.com/golangci/golangci-lint/master/install.sh) | sh -s -- -b $(go env GOPATH)/bin v1.64.8
+          echo "$(go env GOPATH)/bin" >> $GITHUB_PATH
+
+      - name: Format code with gofmt
+        working-directory: src
+        run: go fmt ./...
+
+      - name: Ensure Go Modules
+        working-directory: src
+        run: go mod tidy -v
+
+      - name: Run GolangCI-Lint
+        working-directory: src
+        run: golangci-lint run ./...
+
+      - name: Build application
+        working-directory: src
+        run: go build -v ./...
+
+  unit-tests:
+    name: Unit Tests and Coverage
+    runs-on: ubuntu-latest
+    needs: lint-and-build # Garante que os testes só rodem após linting e build
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
         with:
-          path: |
-            ~/go/pkg/mod
-            ~/.cache/go-build
-          key: ${{ runner.os }}-go-${{ hashFiles('**/go.sum') }}
-          restore-keys: |
-            ${{ runner.os }}-go-
+          fetch-depth: 0
+
+      - name: Set up Go
+        uses: actions/setup-go@v4
+        with:
+          go-version: '1.22.1'
+          cache: true # Habilita o cache de módulos Go
+          cache-dependency-path: src/go.sum
 
       - name: Download Go dependencies
         working-directory: src
@@ -336,12 +511,10 @@ jobs:
         run: |
           EXCLUDE_DIRS="dto models docs"
           PACKAGES=$(go list ./... | grep -Ev "$(echo $EXCLUDE_DIRS | sed 's/ /|/g')")
-
           go test $PACKAGES \
             -coverprofile=coverage.out \
             -covermode=atomic \
             -coverpkg=./... \
-            -tags=integration \
             -vet=off
 
       - name: Upload coverage report
@@ -350,14 +523,10 @@ jobs:
           name: coverage-report
           path: src/coverage.out
 
-      - name: Build application
-        working-directory: src
-        run: go build -v ./...
-
-  sonarcloud-analysis:
-    name: SonarCloud Analysis
+  integration-tests: # NOVO JOB PARA TESTES DE INTEGRAÇÃO
+    name: Integration Tests
     runs-on: ubuntu-latest
-    needs: build-and-test
+    needs: unit-tests # Depende dos testes unitários
 
     steps:
       - name: Checkout repository
@@ -369,177 +538,8 @@ jobs:
         uses: actions/setup-go@v5
         with:
           go-version: '1.22.1'
-
-      - name: Download coverage report
-        uses: actions/download-artifact@v4
-        with:
-          name: coverage-report
-          path: src
-
-      - name: SonarQube Scan
-        uses: SonarSource/sonarqube-scan-action@v5
-        env:
-          SONAR_TOKEN: ${{ secrets.SONAR_TOKEN }}
-        with:
-          args: >
-            -Dsonar.projectKey=iNineBD_Track-5Sem2025Server
-            -Dsonar.organization=ininetrack
-            -Dsonar.projectName=Track-5Sem2025Server
-            -Dsonar.projectVersion=1.0
-            -Dsonar.sources=src
-            -Dsonar.sourceEncoding=UTF-8
-            -Dsonar.exclusions=**/*_test.go,**/models/**,**/dto/**,**/docs/**
-            -Dsonar.coverage.exclusions=**/*_test.go,**/models/**,**/dto/**,**/docs/**
-            -Dsonar.go.coverage.reportPaths=src/coverage.out
-            -Dsonar.host.url=https://sonarcloud.io
-            -Dsonar.pullrequest.key=${{ github.event.pull_request.number }}
-            -Dsonar.pullrequest.branch=${{ github.head_ref }}
-            -Dsonar.pullrequest.base=${{ github.base_ref }}
-            -Dsonar.verbose=true
-
-  sonarqube-selfhosted:
-    name: SonarQube Self-hosted Analysis
-    runs-on: ubuntu-latest
-    needs: build-and-test
-    steps:
-      - name: Checkout repository
-        uses: actions/checkout@v4
-        with:
-          fetch-depth: 0
-
-      - name: Download coverage report
-        uses: actions/download-artifact@v4
-        with:
-          name: coverage-report
-          path: src
-
-      - name: Set up Java 17 for SonarScanner
-        uses: actions/setup-java@v4
-        with:
-          distribution: 'temurin'
-          java-version: 17
-
-      - name: Install dependencies (scanner needs)
-        run: npm install
-
-      - name: Run SonarQube Scanner (CLI)
-        env:
-          SONAR_TOKEN: ${{ secrets.SONAR2_TOKEN }}
-        run: |
-          wget https://binaries.sonarsource.com/Distribution/sonar-scanner-cli/sonar-scanner-cli-5.0.1.3006-linux.zip
-          unzip sonar-scanner-cli-5.0.1.3006-linux.zip
-          ./sonar-scanner-5.0.1.3006-linux/bin/sonar-scanner \
-            -Dsonar.projectKey=Track-5Sem2025Server \
-            -Dsonar.projectName=Track-5Sem2025Server \
-            -Dsonar.projectVersion=1.0 \
-            -Dsonar.sources=src \
-            -Dsonar.language=go \
-            -Dsonar.sourceEncoding=UTF-8 \
-            -Dsonar.go.coverage.reportPaths=src/coverage.out \
-            -Dsonar.exclusions=**/*_test.go,**/models/**,**/dto/**,**/docs/** \
-            -Dsonar.coverage.exclusions=**/*_test.go,**/models/**,**/dto/**,**/docs/** \
-            -Dsonar.host.url=http://144.22.212.19:9001 \
-            -Dsonar.login=$SONAR_TOKEN \
-            -Dsonar.verbose=true
-```
-
-Executed on **pull requests** from the task branches to the main `sprint-*` and `main` branches. Steps:
-
-1. **Checkout of the repository**
-2. **Setup of Go** with version `1.22.1`
-3. **Cache and download of dependencies**
-4. **Installation of dependencies** (`go mod tidy` and `go mod download`)
-5. **Creation of `.env` files with secrets**
-6. **Execution of tests with coverage and generation of `coverage.out`**
-7. **Upload of the coverage report**
-8. **Build of the application** (`go build -v ./...`)
-9. **Sending code coverage to SonarCloud and SonarQube**
-
-> 📌 **Trigger:** `pull_request` on the branches `main`, `sprint-1`, `sprint-2`, `sprint-3`
-
-<br>
-
-<span id="goci-yml-back">
-
-### 🧹 `goci.yml` — GolangCI-Lint and Quick Tests
-
-```yml
-name: GolangCI-Lint and Quick Tests
-
-on:
-  push:
-    branches:
-      - '**'  # roda em todos os pushs para qualquer branch.
-                
-jobs:
-  lint:
-    name: Run GolangCI-Lint
-    runs-on: ubuntu-latest
-
-    steps:
-      - name: Checkout repository
-        uses: actions/checkout@v4
-        with:
-          fetch-depth: 0
-
-      - name: Set up Go
-        uses: actions/setup-go@v4
-        with:
-          go-version: '1.22.1'
-          cache: false
-
-      - name: Cache Go Modules
-        uses: actions/cache@v4
-        with:
-          path: |
-            ~/go/pkg/mod
-            ~/.cache/go-build
-          key: ${{ runner.os }}-go-${{ hashFiles('**/go.sum') }}
-          restore-keys: |
-            ${{ runner.os }}-go-
-
-      - name: Install GolangCI-Lint
-        run: |
-          curl -sSfL https://raw.githubusercontent.com/golangci/golangci-lint/master/install.sh | sh -s -- -b $(go env GOPATH)/bin v1.64.8
-          echo "$(go env GOPATH)/bin" >> $GITHUB_PATH
-
-      - name: Format code with gofmt
-        working-directory: src
-        run: go fmt ./...
-
-      - name: Ensure Go Modules
-        working-directory: src
-        run: go mod tidy -v
-
-      - name: Run GolangCI-Lint
-        working-directory: src
-        run: golangci-lint run ./...
-
-  quick-test:
-    name: Build, Test and SonarQube Analysis
-    runs-on: ubuntu-latest
-    needs: lint
-
-    steps:
-      - name: Checkout repository
-        uses: actions/checkout@v4
-        with:
-          fetch-depth: 0
-
-      - name: Set up Go
-        uses: actions/setup-go@v4
-        with:
-          go-version: '1.22.1'
-
-      - name: Cache Go modules
-        uses: actions/cache@v4
-        with:
-          path: |
-            ~/go/pkg/mod
-            ~/.cache/go-build
-          key: ${{ runner.os }}-go-${{ hashFiles('**/go.sum') }}
-          restore-keys: |
-            ${{ runner.os }}-go-
+          cache: true # Habilita o cache de módulos Go
+          cache-dependency-path: src/go.sum
 
       - name: Download Go dependencies
         working-directory: src
@@ -549,7 +549,7 @@ jobs:
           fi
           go mod download
 
-      - name: Create .env file
+      - name: Create .env file (root) for integration tests
         working-directory: src
         run: |
           echo "DB_USER=${{ secrets.DB_USER }}" > ../.env
@@ -559,7 +559,7 @@ jobs:
           echo "DB_NAME=${{ secrets.DB_NAME }}" >> ../.env
           echo "DB_SCHEMA=${{ secrets.DB_SCHEMA }}" >> ../.env
 
-      - name: Create .env file in service
+      - name: Create .env file in service for integration tests
         working-directory: src/pkg/service
         run: |
           echo "DB_USER=${{ secrets.DB_USER }}" > .env
@@ -569,113 +569,15 @@ jobs:
           echo "DB_NAME=${{ secrets.DB_NAME }}" >> .env
           echo "DB_SCHEMA=${{ secrets.DB_SCHEMA }}" >> .env
 
-      - name: Build application
-        working-directory: src
-        run: go build -v ./...
-
-      - name: Run tests and generate coverage report
+      - name: Run integration tests
         working-directory: src
         run: |
-          go test ./... -coverprofile=coverage.out -covermode=atomic
-
-      - name: SonarQube Scan (Docker Remote)
-        uses: SonarSource/sonarqube-scan-action@v5
-        env:
-          SONAR_TOKEN: ${{ secrets.SONAR2_TOKEN }}
-        with:
-          args: >
-            -Dsonar.projectKey=Track-5Sem2025Server
-            -Dsonar.sources=src
-            -Dsonar.host.url=http://144.22.212.19:9001
-            -Dsonar.login=${{ secrets.SONAR2_TOKEN }}
-            -Dsonar.go.coverage.reportPaths=src/coverage.out
-            -Dsonar.verbose=true
-```
-
-Executed every **push** on development branches. Steps:
-
-1. **Repository checkout** with full history (`fetch-depth: 0`)
-2. **Go setup** with version `1.22.1` (no setup-go internal cache)
-3. **Go module cache**
-4. **GolangCI-Lint installation** with version `1.64.8`
-5. **Code formatting** with `go fmt ./...`
-6. **Execution of `golangci-lint run`**
-7. **Running gotest for code coverage `go test ./...`**
-8. **Sending data to SonarQube Community**
-
-> 📌 **Trigger:** `push` on branches `**`.
-
-<br>
-
-<span id="merge-yml-back">
-
-### 🟢 `merge.yml` — Build, Test and SonarCloud on Merge to Main (Go)
-
-```yml
-name: Build, Test and SonarCloud on Merge to Main (Go)
-
-on:
-  pull_request:
-    types: [closed]
-    branches:
-      - main
-
-jobs:
-  build-and-analyze:
-    if: github.event.pull_request.merged == true
-    runs-on: ubuntu-latest
-
-    steps:
-      - name: Checkout repository
-        uses: actions/checkout@v4
-        with:
-          fetch-depth: 0
-
-      - name: Set up Go
-        uses: actions/setup-go@v5
-        with:
-          go-version: '1.22.1'
-
-      - name: Cache Go modules
-        uses: actions/cache@v4
-        with:
-          path: |
-            ~/.cache/go-build
-            ~/go/pkg/mod
-          key: ${{ runner.os }}-go-${{ hashFiles('**/go.sum') }}
-          restore-keys: |
-            ${{ runner.os }}-go-
-
-      - name: Download Go dependencies
-        working-directory: src
-        run: |
-          if [ ! -f go.sum ]; then
-            go mod tidy
-          fi
-          go mod download
-
-      - name: Run tests with coverage and generate reports
-        working-directory: src
-        run: |
-          EXCLUDE_DIRS="dto models docs"
-          PACKAGES=$(go list ./... | grep -Ev "$(echo $EXCLUDE_DIRS | sed 's/ /|/g')")
-          go test $PACKAGES \
-            -coverprofile=coverage.out \
-            -covermode=atomic \
-            -coverpkg=./... \
-            -tags=integration \
-            -vet=off
-
-      - name: Upload coverage report
-        uses: actions/upload-artifact@v4
-        with:
-          name: coverage-report
-          path: src/coverage.out
+          go test -v -tags=integration ./...
 
   sonarcloud-analysis:
     name: SonarCloud Analysis
     runs-on: ubuntu-latest
-    needs: build-and-analyze
+    needs: integration-tests
 
     steps:
       - name: Checkout repository
@@ -687,6 +589,8 @@ jobs:
         uses: actions/setup-go@v5
         with:
           go-version: '1.22.1'
+          cache: true # Habilita o cache de módulos Go
+          cache-dependency-path: src/go.sum
 
       - name: Download coverage report
         uses: actions/download-artifact@v4
@@ -694,7 +598,7 @@ jobs:
           name: coverage-report
           path: src
 
-      - name: SonarCloud Scan
+      - name: SonarCloud Analysis
         uses: SonarSource/sonarqube-scan-action@v5
         env:
           SONAR_TOKEN: ${{ secrets.SONAR_TOKEN }}
@@ -709,19 +613,28 @@ jobs:
             -Dsonar.exclusions=**/*_test.go,**/models/**,**/dto/**,**/docs/**
             -Dsonar.coverage.exclusions=**/*_test.go,**/models/**,**/dto/**,**/docs/**
             -Dsonar.go.coverage.reportPaths=src/coverage.out
-            -Dsonar.host.url=https://sonarcloud.io
-            -Dsonar.branch.name=main
+            -Dsonar.host.url=[https://sonarcloud.io](https://sonarcloud.io)
+            -Dsonar.pullrequest.key=${{ github.event.pull_request.number }}
+            -Dsonar.pullrequest.branch=${{ github.head_ref }}
+            -Dsonar.pullrequest.base=${{ github.base_ref }}
             -Dsonar.verbose=true
 
   sonarqube-selfhosted:
     name: SonarQube Self-hosted Analysis
     runs-on: ubuntu-latest
-    needs: build-and-analyze
+    needs: integration-tests
     steps:
       - name: Checkout repository
         uses: actions/checkout@v4
         with:
           fetch-depth: 0
+
+      - name: Set up Go
+        uses: actions/setup-go@v5
+        with:
+          go-version: '1.22.1'
+          cache: true # Habilita o cache de módulos Go
+          cache-dependency-path: src/go.sum
 
       - name: Download coverage report
         uses: actions/download-artifact@v4
@@ -729,70 +642,119 @@ jobs:
           name: coverage-report
           path: src
 
-      - name: Set up Java 17 for SonarScanner
-        uses: actions/setup-java@v4
-        with:
-          distribution: 'temurin'
-          java-version: 17
-
-      - name: Cache SonarScanner CLI
-        id: cache-scanner
-        uses: actions/cache@v4
-        with:
-          path: sonar-scanner
-          key: sonar-scanner-5.0.1
-
-      - name: Download SonarScanner CLI (if cache miss)
-        if: steps.cache-scanner.outputs.cache-hit != 'true'
-        run: |
-          wget -q https://binaries.sonarsource.com/Distribution/sonar-scanner-cli/sonar-scanner-cli-5.0.1.3006-linux.zip
-          unzip -q sonar-scanner-cli-5.0.1.3006-linux.zip
-          mv sonar-scanner-5.0.1.3006-linux sonar-scanner
-
-      - name: Run SonarQube Scanner (CLI)
+      - name: SonarQube Analysis (Docker Remote)
+        uses: SonarSource/sonarqube-scan-action@v5
         env:
           SONAR_TOKEN: ${{ secrets.SONAR2_TOKEN }}
-        run: |
-          ./sonar-scanner/bin/sonar-scanner \
-            -Dsonar.projectKey=Track-5Sem2025Server \
-            -Dsonar.projectName=Track-5Sem2025Server \
-            -Dsonar.projectVersion=1.0 \
-            -Dsonar.projectBaseDir=. \
-            -Dsonar.sources=src \
-            -Dsonar.sourceEncoding=UTF-8 \
-            -Dsonar.go.coverage.reportPaths=src/coverage.out \
-            -Dsonar.exclusions=**/*_test.go,**/models/**,**/dto/**,**/docs/** \
-            -Dsonar.coverage.exclusions=**/*_test.go,**/models/**,**/dto/**,**/docs/** \
-            -Dsonar.host.url=http://144.22.212.19:9001 \
-            -Dsonar.login=$SONAR_TOKEN \
+        with:
+          args: >
+            -Dsonar.projectKey=Track-5Sem2025Server
+            -Dsonar.sources=src
+            -Dsonar.host.url=[http://144.22.212.19:9001](http://144.22.212.19:9001)
+            -Dsonar.token=${{ secrets.SONAR2_TOKEN }}
+            -Dsonar.go.coverage.reportPaths=src/coverage.out
             -Dsonar.verbose=true
+
+  deploy:
+    name: Deploy
+    runs-on: ubuntu-latest
+    needs: [sonarcloud-analysis, sonarqube-selfhosted] # Garante que o deploy só ocorra após a execução do SonarCloud e SonarQube
+    if: |
+      github.event_name == 'push' && github.ref == 'refs/heads/main' ||
+      github.event_name == 'pull_request' && github.base_ref == 'main' ||
+      github.event_name == 'push' && startsWith(github.ref, 'refs/heads/sprint-') ||
+      github.event_name == 'pull_request' && startsWith(github.base_ref, 'sprint-')
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v4 # Necessário para que o runner tenha o contexto do repositório
+
+      - name: Configure SSH # Configura o agente SSH para usar sua chave privada
+        uses: webfactory/ssh-agent@v0.5.3
+        with:
+          ssh-private-key: ${{ secrets.SSH_PRIVATE_KEY }}
+
+      - name: Add Remote Server to Known Hosts # Adiciona a impressão digital do seu servidor SSH ao arquivo known_hosts, isso evita prompts de segurança na primeira conexão SSH
+        run: |
+          ssh-keyscan -H ${{ secrets.SERVER_HOST }} >> ~/.ssh/known_hosts
+
+      - name: Git Pull on Remote Server # Inicia a conexão SSH com a sua máquina virtual na nuvem.
+        run: |
+          ssh ${{ secrets.SERVER_USER }}@${{ secrets.SERVER_HOST }} << EOF
+            cd /app/Track-5Sem2025SERVER
+            git fetch origin
+            if git checkout "${{ github.ref_name }}"; then
+              echo "Checkout para a branch ${{ github.ref_name }} realizado com sucesso."
+            else
+              echo "A branch ${{ github.ref_name }} não existe localmente. Criando e fazendo checkout dela a partir de origin."
+              git checkout -b "${{ github.ref_name }}" "origin/${{ github.ref_name }}"
+            fi
+            echo "Executando git pull origin ${{ github.ref_name }}..."
+            git pull origin "${{ github.ref_name }}"
+            echo "Deploy concluído para a branch ${{ github.ref_name }} na VM."
+          EOF
 ```
+</details>
 
-Executed when Merge is finished, to send data from the `sprint-*` branch to `main`.
+| Job | Job Name | Event (`on`) | Needs | Executed Steps |
+|-----|-----|-----|-----|-----|
+| lint-and-build | GolangCI-Lint and Build | All Branches ** | - | Checkout Repository, Set up Go, Download Go dependencies, Install GolangCI-Lint, Format code with gofmt, Ensure Go Modules, Run GolangCI-Lint, Build application |
+| unit-tests | Unit Tests and Coverage | All Branches ** | lint-and-build | Checkout Repository, Set up Go, Download Go dependencies, Create .env files, Run tests with coverage and generate reports, Upload coverage report |
+| integration-tests | Integration Tests | All Branches ** | unit-tests | Checkout Repository, Set up Go, Download Go dependencies, Create .env files for integration tests, Run integration tests |
+| sonarcloud-analysis | SonarCloud Analysis | All Branches ** | integration-tests | Checkout Repository, Set up Go, Download coverage report, Run SonarCloud scan and send information to SonarCloud repository |
+| sonarqube-selfhosted | SonarQube Self-hosted Analysis | All Branches ** | integration-tests | Checkout Repository, Set up Go, Download coverage report, Run SonarQube Scanner (Self-hosted) |
+| deploy | Deploy | Only for PR on Sprint-* and Main | sonarcloud-analysis, sonarqube-selfhosted | Check if is PR to Main or to Sprint-*, Checkout Repository, SSH Configure, Make git pull on cloud repository and tag the branch |
 
-1. **Checkout of the repository**
-2. **Setup of Go** with version `1.22.1`
-3. **Cache and download of dependencies**
-4. **Installation of dependencies** (`go mod tidy` and `go mod download`)
-5. **Creation of `.env` files with secrets**
-6. **Execution of tests with coverage and generation of `coverage.out`**
-7. **Upload of the coverage report**
-8. **Build of the application** (`go build -v ./...`)
-9. **Sending code coverage to SonarCloud and SonarQube**
-
-> 📌 **Trigger:** Merge completed and code pushed to `main`
+'>>> FOTO DA ESTRUTURA DO ACTION <<<
 
 <br>
 
 <span id="-workflow-summary---backend">
 
-### 📋 **Workflow Summary - Backend**
+### 📋 **Before developing, clone and configurations - Backend**
 
-| File | Event (`on`) | Monitored Branches | Executed Steps |
-|------|--------------|--------------------|----------------|
-| `main.yml` | `pull_request` | `main`, `sprint-1`, `sprint-2`, `sprint-3` | Checkout, Setup Go, Cache, .env, Tests with coverage, Build, SonarCloud and SonarQube |
-| `goci.yml` | `push` | `**` | Checkout, Setup Go, Cache, golangci-lint, gofmt, SonarQube |
-| `merge.yml`| `merge closed` | `sprint-*` | Checkout, Setup Go, Cache, .env, Tests with coverage, Build, SonarCloud |
+Before you start developing code and commits, you need to set some parameters in the repository after the clone.
+
+Clone this repository using the following commands:
+
+```bash
+git clone [https://github.com/ininetrack/Track-5Sem2025Server.git](https://github.com/ininetrack/Track-5Sem2025Server.git)
+
+cd Track-5Sem2025Server/src
+```
+
+Install the project dependencies with the command:
+
+```bash
+go mod tidy
+```
+
+Activate the git commit standardization, file `.pre-commit-config.yaml`, follow with the commands:
+
+```bash
+mv .git/hooks/pre-commit.sample .git/hooks/pre-commit.sample.old
+
+pre-commit install --hook-type commit-msg --hook-type pre-commit
+```
+
+Therefore, every commit should have the format `TRK-XXX - feat|fix|release|hotfix: Message`. As described in the [Commit Pattern](https://github.com/iNineBD/Track-5Sem2025Main/wiki/Design-Patterns#-commit-pattern).
+
+You also need to configure your `.env` file with the database and email information:
+
+```env
+DB_USER=user-database
+DB_PASSWORD=password-database
+DB_HOST=host-database
+DB_PORT=port-database
+DB_NAME=name-database
+DB_SCHEMA=schema-database
+EMAIL_HOST=email-host
+EMAIL_PORT=email-port
+EMAIL_HOST_USERNAME=email-host-user
+EMAIL_HOST_PASSWORD=email-host-password
+EMAIL_HOST_FROM=email-host-from
+```
+
+Others commands necessary you can show on [README Track-5Sem2025Server](https://github.com/iNineBD/Track-5Sem2025Server/blob/main/README.md)
 
 <br>
 
@@ -800,9 +762,15 @@ Executed when Merge is finished, to send data from the `sprint-*` branch to `mai
 
 ## ✅ Considerations - Backend
 
-- `main.yml` ensures tests with coverage and build for validation before merging.
-- `vueci.yml` performs lint and automated code formatting in development branches.
-- `merge.yml` only sending data to the main SonarQube branch, project closed in development branch.
+As soon as a push is made, the developer should check the corresponding Action page in the repository, where the action will show the execution sequence in case of success or failures for correction.
+
+In the event of a failure, an e-mail from GitHub will be sent to the developer:
+
+FOTOS
+
+<br>
+
+<a href="#-summary">Go top</a>
 
 <br>
 
@@ -814,24 +782,22 @@ Executed when Merge is finished, to send data from the `sprint-*` branch to `mai
 
 <br>
 
-<span id="-ci-structure---etl">
+<span id="ci-structure---etl">
 
 ## ⚙️ CI Structure - ETL
+The CI structure on the ETL consists only of the `main.yml` workflow, which will perform a series of checks on the modified and committed code before uploading it to GitHub and other automated tools.
 
-The CI framework on the ETL is divided into three actions, but each one corresponds to a function.
+It will start by validating the code with Flake8 to assess the structure of identities, syntax, and conventions that correspond to the language used. It will then run unit tests with code coverage, and this data will be sent to SonarCloud and SonarQube (self-hosted). If it's just a push in a white label development, it will finish by sending the data to SonarCloud and SonarQube. If it's a PR, it will run the deployment job, performing a pull on the remote host where the project is concentrated and then deploying it.
 
-- `main.yml` — Executed on pull requests to the main branches (`main`, `sprint-*`).
-- `pyci.yml` — Executed on every push to the development branches (`**`).
-- `merge.yml` — Executed when there is a merge between the development branch and the main branch.
+The workflow uses:
 
-Both workflows use:
-
-- **PIP for Python dependencies**
-- **Dependences List**
-- **Automated tests**
-- **Lint Flake8**
-- **SonarCloud (for `main` and `merge`)**
-- **SonarQube Community (for `pyci`)**
+- **Python 3.10**
+- **pip for dependencies**
+- **Flake8**
+- **Automated unit-tests**
+- **SonarCloud Coverage**
+- **SonarQube Coverage**
+- **Deploy Code Cloud**
 
 <br>
 
@@ -839,334 +805,262 @@ Both workflows use:
 
 ## 🔍 Workflows - ETL
 
-Below are the three Continuous Integration (CI) workflows used in the ETL, explaining how they work and with a summary of the main differences between them:
+Below is the Continuous Integration (CI) workflow used in the ETL, explaining how it works:
 
-<span id="main-yml-etl">
-
-### 🟢 `main.yml` — Python ETL CI with SonarCloud
+<details>
+<summary><h3> main.yml — Build, Test & Coverage to SonarCloud and SonarQube </h3></summary>
 
 ```yml
-# Nome do workflow que será exibido no GitHub Actions
-name: Python ETL CI with SonarCloud
+name: Python CI - Test & Coverage to SonarCloud and SonarQube
 
-# Define os gatilhos que iniciam o workflow:
 on:
   push:
-    branches: [main, sprint-1, sprint-2, sprint-3]  # Quando houver push nessas branches
+    branches: ["**"] # Executa em qualquer push
   pull_request:
-    branches: [main, sprint-1, sprint-2, sprint-3]  # Ou abertura/atualização de PR com destino a essas branches
+    branches: ["**"] # Executa em qualquer PR
 
 jobs:
-  build-and-test:
-    name: Build, Test & Sonar  # Nome do job no painel do GitHub Actions
-    runs-on: ubuntu-latest     # Runner hospedado no Ubuntu mais recente
+  build_and_lint:
+    name: Build, Install Dependencies & Flake8 Check
+    runs-on: ubuntu-latest
 
     steps:
-      # Etapa 1: Clonar o repositório completo (com histórico completo para que o SonarCloud funcione corretamente)
-      - name: Checkout repository
+      - name: Checkout code
         uses: actions/checkout@v4
-        with:
-          fetch-depth: 0  # Clona todo o histórico do Git, necessário para o Sonar analisar corretamente o histórico de código
 
-      # Etapa 2: Configurar o Python (a versão 3.10 é usada aqui)
-      - name: Setup Python
-        uses: actions/setup-python@v5
-        with:
-          python-version: "3.10"  # Define a versão do Python a ser usada
-          cache: "pip"            # Habilita o cache para pacotes instalados com pip, acelerando execuções futuras
-
-      # Etapa 3: Instalar as dependências do projeto com pip
-      - name: Install dependencies
-        run: |
-          python -m pip install --upgrade pip setuptools wheel cython  # Atualiza pip e ferramentas de build
-          pip install -r requirements.txt  
-
-      # Etapa 4: Exibir os pacotes instalados para verificação
-      - name: Verify dependencies installation
-        run: pip list
-
-      # Etapa 5: Configurar a variável de ambiente PYTHONPATH com o diretório atual do projeto
-      - name: Set PYTHONPATH
-        run: echo "PYTHONPATH=." >> $GITHUB_ENV
-
-      - name: Debug workspace structure
-        run: |
-          echo "PWD: $(pwd)"
-          find . -type f
-
-      # Etapa 6: Executar os testes com Pytest e gerar o relatório de cobertura em XML
-      - name: Run tests with coverage
-        run: pytest etl_taiga/tests --cov=etl_taiga --cov-report=xml:coverage.xml --cov-report=term 
-        #  pytest .\                     # Executa os testes localizados no diretório 'etl_taiga/tests'
-        #         --cov=etl_taiga \                     # Coleta cobertura do pacote 'etl_taiga'
-        #         --cov-report=xml:coverage.xml \       # Gera o relatório de cobertura em formato XML (para o SonarCloud)
-        #         --cov-report=term                     # Também exibe um resumo no terminal
-        #  working-directory: ${{ github.workspace }}/Track-5Sem2025ETL
-                 
-      # Etapa 7: Verificar se o arquivo de cobertura foi realmente gerado
-      - name: Check coverage.xml existence
-        run: |
-          if [ ! -f coverage.xml ]; then               # Se o arquivo não existir, falha a execução
-            echo "coverage.xml not found!"
-            exit 1
-          fi
-
-      # Etapa 8: Executar a análise estática do código no SonarCloud
-      - name: SonarCloud Scan
-        uses: SonarSource/sonarqube-scan-action@v2
-        env:
-          SONAR_TOKEN: ${{ secrets.SONAR_TOKEN }}      # Token de autenticação armazenado em GitHub Secrets
-        with:
-          args: >
-            -Dsonar.projectKey=iNineBD_Track-5Sem2025ETL
-            -Dsonar.organization=ininetrack
-            -Dsonar.projectName=Track-5Sem2025ETL
-            -Dsonar.projectVersion=1.0
-            -Dsonar.sources=etl_taiga
-            -Dsonar.sourceEncoding=UTF-8
-            -Dsonar.exclusions=etl_taiga/tests/**
-            -Dsonar.python.coverage.reportPaths=coverage.xml
-            -Dsonar.host.url=https://sonarcloud.io
-            -Dsonar.pullrequest.key=${{ github.event.pull_request.number }}
-            -Dsonar.pullrequest.branch=${{ github.head_ref }}
-            -Dsonar.pullrequest.base=${{ github.base_ref }}
-            -Dsonar.verbose=true
-
-```
-
-Executed on **pull requests** for main branches. Steps:
-
-1. **Checkout of the repository**
-2. **Setup of Python with version `3.10`
-3. **Cache and download of dependencies using `pip`**
-4. **Installation of dependencies using .txt list** (`pip install requirement.txt`)
-5. **Execution of tests with coverage and generation of `coverage.xml`**
-6. **Upload of the coverage report**
-
-> 📌 **Trigger:** `pull_request` on the branches `main`, `sprint-1`, `sprint-2`, `sprint-3`.
-
-<br>
-
-<span id="pyci-yml-etl">
-
-### 🧹 `pyci.yml` — Python Linting
-
-```yml
-# Nome do workflow como será exibido no GitHub Actions
-name: Python Linting
-
-# Gatilhos que iniciam o workflow
-on:
-  push:
-    branches:
-      - '**'        # Aciona o workflow em qualquer push para qualquer branch (main, dev, sprint-1, etc.)
-
-jobs:
-  lint:             # Nome do job
-    runs-on: ubuntu-latest  # Usa a imagem mais recente do Ubuntu como ambiente
-
-    steps:
-      # Etapa 1: Clona o repositório na máquina runner
-      - name: Check out repository
-        uses: actions/checkout@v4
-        with:
-          fetch-depth: 0
-
-      # Etapa 2: Configura o ambiente Python
       - name: Set up Python
         uses: actions/setup-python@v5
         with:
-          python-version: "3.10"  # Usa o Python 3.10
-          cache: "pip"            # Ativa cache do pip para acelerar execuções futuras
+          python-version: "3.10"
+          cache: "pip" # Ativa o cache de dependências
 
-      # Etapa 3: Instala dependências listadas no requirements.txt
       - name: Install dependencies
         run: |
-          python -m pip install --upgrade pip setuptools wheel cython  # Atualiza pip e ferramentas de build
-          pip install -r requirements.txt                              # Instala dependências do projeto
+          python -m venv .venv
+          . .venv/bin/activate
+          pip install --upgrade pip setuptools wheel
+          pip install -r requirements.txt
+          pip install flake8 pytest pytest-cov
 
-      # Etapa 4: Define o PYTHONPATH corretamente para permitir importações do projeto
-      - name: Set PYTHONPATH
-        run: echo "PYTHONPATH=." >> $GITHUB_ENV
-
-      # Etapa 5: Executa o Flake8 para análise de estilo e linting
-      - name: Run Flake8 linting
-        run: flake8 etl_taiga           # Aponta para a pasta principal do projeto para validar estilo e erros
-
-      - name: Debug workspace structure
+      - name: Run Flake8 checks
+        # O Flake8 por padrão busca o setup.cfg na raiz do projeto.
         run: |
-          echo "PWD: $(pwd)"
-          find . -type f
+          source .venv/bin/activate
+          flake8 etl_taiga/ --exclude=.venv --config=setup.cfg
 
-      # Etapa 6: Executar testes e gerar relatório de cobertura em XML
+  unit_tests:
+    name: Unit Tests with Coverage
+    runs-on: ubuntu-latest
+    needs: build_and_lint # Agora depende da job que também fez o lint
+
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.10"
+          cache: "pip"
+
+      - name: Install dependencies
+        run: |
+          python -m venv .venv
+          source .venv/bin/activate
+          pip install --upgrade pip setuptools wheel
+          pip install -r requirements.txt
+          pip install pytest pytest-cov  
+
       - name: Run tests with coverage
-        run: pytest etl_taiga/tests --cov=etl_taiga --cov-report=xml:coverage.xml --cov-report=term 
-         # pytest Track-5Sem2025ETL/etl_taiga/tests --cov=Track-5Sem2025ETL/etl_taiga --cov-report=xml:coverage.xml --cov-report=term
-         # pytest etl_taiga/tests --cov=etl_taiga --cov-report=xml:coverage.xml --cov-report=term
-         # Executa os testes localizados no diretório 'etl_taiga/tests'
-         # Coleta cobertura do pacote 'etl_taiga'
-         # Gera o relatório de cobertura em formato XML (para o SonarCloud)
-         # Também exibe um resumo no terminal
+        run: |
+          source .venv/bin/activate
+          pytest etl_taiga/tests --cov=etl_taiga --cov-report=xml:coverage.xml --cov-report=term
 
-      # Etapa 7: Garantir que o arquivo de cobertura foi gerado
-      - name: Check coverage.xml existence
+      - name: Ensure coverage.xml exists
         run: |
           if [ ! -f coverage.xml ]; then
             echo "coverage.xml not found!"
             exit 1
           fi
 
-      # Etapa 7: Análise com SonarQube (comunidade, instância self-hosted)
-      - name: SonarQube Scan (Self-Hosted)
+      - name: Upload coverage report
+        uses: actions/upload-artifact@v4
+        with:
+          name: coverage-report
+          path: coverage.xml
+
+  sonarcloud:
+    name: SonarCloud Analysis
+    runs-on: ubuntu-latest
+    needs: unit_tests # Depende de unit_tests para ter o coverage.xml
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v4
+
+      - name: Download coverage report
+        uses: actions/download-artifact@v4
+        with:
+          name: coverage-report
+          path: .
+
+      - name: SonarCloud Scan
         uses: SonarSource/sonarqube-scan-action@v2
+        env:
+          SONAR_TOKEN: ${{ secrets.SONAR_TOKEN }}
+        with:
+          args: >
+            -Dsonar.projectKey=iNineBD_Track-5Sem2025ETL
+            -Dsonar.organization=ininetrack
+            -Dsonar.projectName=Track-5Sem2025ETL
+            -Dsonar.sources=etl_taiga
+            -Dsonar.sourceEncoding=UTF-8
+            -Dsonar.python.coverage.reportPaths=coverage.xml
+            -Dsonar.exclusions=etl_taiga/tests/**
+            -Dsonar.host.url=[https://sonarcloud.io](https://sonarcloud.io)
+            -Dsonar.verbose=true
+
+  sonarqube:
+    name: SonarQube (Self-Hosted)
+    runs-on: ubuntu-latest
+    needs: unit_tests # Depende de unit_tests para ter o coverage.xml
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v4
+
+      - name: Download coverage report
+        uses: actions/download-artifact@v4
+        with:
+          name: coverage-report
+          path: .
+
+      - name: SonarQube Scan (Self-hosted)
+        uses: SonarSource/sonarqube-scan-action@v2
+        env:
+          SONAR_TOKEN: ${{ secrets.SONAR2_TOKEN }}
         with:
           args: >
             -Dsonar.projectKey=Track-5Sem2025ETL
             -Dsonar.projectName=Track-5Sem2025ETL
             -Dsonar.sources=etl_taiga
             -Dsonar.sourceEncoding=UTF-8
-            -Dsonar.exclusions=etl_taiga/tests/**
             -Dsonar.python.coverage.reportPaths=coverage.xml
-            -Dsonar.host.url=http://144.22.212.19:9001
+            -Dsonar.exclusions=etl_taiga/tests/**
+            -Dsonar.host.url=[http://144.22.212.19:9001](http://144.22.212.19:9001)
             -Dsonar.verbose=true
-        env:
-          SONAR_TOKEN: ${{ secrets.SONAR2_TOKEN }}  # Token do SonarQube armazenado nos GitHub Secrets
-          working-directory: ${{ github.workspace }}
 
-```
-
-Executed every **push** on development branches. Steps:
-
-1. **Repository checkout** with full history (`fetch-depth: 0`)
-2. **Setup Python for compatibility with `3.10`**
-3. **Install `PIP` to manager dependences**
-4. **Install dependences using `requirements.txt`**
-5. **Check code with `flake* etl_taiga`**
-6. **Execution `pytest` for coverage test and save in `coverage.xml`**
-7. **Send `coverage.xml` to SonarQube**
-
-> 📌 **Trigger:** `push` on branches `**`.
-
-<br>
-
-<span id="merge-yml-etl">
-
-### 🟢 `merge.yml` — SonarCloud Analysis
-
-```yml
-# Nome do workflow exibido na aba "Actions" do GitHub
-name: SonarCloud Analysis
-
-# Define os eventos que disparam esse workflow
-on:
-  push:
-    branches:
-      - main                        # Só dispara quando houver push para a branch 'main'
-    paths-ignore:
-      - '**.md'                     
-      # Ignora mudanças em arquivos Markdown (ex: README.md)
-      # Observação: o comentário abaixo diz que este workflow será executado somente
-      # quando for feito merge de sprint-1, sprint-2 ou sprint-3 para main
-      # Essa lógica é tratada abaixo com o filtro `if:` baseado na mensagem do commit
-jobs:
-  sonarcloud:
-    # Condição extra: só roda se o push for um merge commit vindo de uma das branches sprint-1, 2 ou 3
-    if: startsWith(github.event.head_commit.message, 'Merge pull request') && (
-          contains(github.event.head_commit.message, 'sprint-1') ||
-          contains(github.event.head_commit.message, 'sprint-2') ||
-          contains(github.event.head_commit.message, 'sprint-3')
-        )
-    runs-on: ubuntu-latest   # Ambiente de execução: Ubuntu fornecido pelo GitHub
+  deploy:
+    name: Deploy
+    runs-on: ubuntu-latest
+    needs: [sonarqube, sonarcloud]
+    # PS e PR apenas para branches 'sprint-*' e 'main'.
+    if: |
+      github.event_name == 'push' && github.ref == 'refs/heads/main' ||
+      github.event_name == 'pull_request' && github.base_ref == 'main' ||
+      github.event_name == 'push' && startsWith(github.ref, 'refs/heads/sprint-') ||
+      github.event_name == 'pull_request' && startsWith(github.base_ref, 'sprint-')
 
     steps:
-      # Etapa 1: Clonar o repositório na máquina runner
-      - name: Checkout source code
-        uses: actions/checkout@v4
+      - name: Checkout code
+        uses: actions/checkout@v4 # Necessário para que o runner tenha o contexto do repositório
+
+      - name: Configure SSH # Configura o agente SSH para usar sua chave privada
+        uses: webfactory/ssh-agent@v0.5.3
         with:
-          fetch-depth: 0
+          ssh-private-key: ${{ secrets.SSH_PRIVATE_KEY }}
 
-      # Etapa 2: Configura o ambiente Python
-      - name: Set up Python
-        uses: actions/setup-python@v5
-        with:
-          python-version: "3.10"  # Usa o Python 3.10
-          cache: "pip"            # Ativa cache do pip para acelerar execuções futuras
-
-      # Etapa 3: Instalar dependências do projeto + pytest e cobertura
-      - name: Install dependencies
+      - name: Add Remote Server to Known Hosts # Adiciona a impressão digital do seu servidor SSH ao arquivo known_hosts, isso evita prompts de segurança na primeira conexão SSH
         run: |
-          python -m pip install --upgrade pip setuptools wheel cython  # Atualiza pip e ferramentas de build
-          pip install -r requirements.txt   
+          ssh-keyscan -H ${{ secrets.SERVER_HOST }} >> ~/.ssh/known_hosts
 
-      # Etapa 4: Define o PYTHONPATH corretamente para permitir importações do projeto
-      - name: Set PYTHONPATH
-        run: echo "PYTHONPATH=." >> $GITHUB_ENV
-
-      - name: Debug workspace structure
+      - name: Git Pull on Remote Server # Inicia a conexão SSH com a sua máquina virtual na nuvem.
         run: |
-          echo "PWD: $(pwd)"
-          find . -type f
-
-      # Etapa 5: Executar testes e gerar o relatório de cobertura em XML (requerido pelo SonarCloud)
-      - name: Run tests with coverage
-        run: pytest etl_taiga/tests --cov=etl_taiga --cov-report=xml:coverage.xml --cov-report=term 
-          
-        # pytest .\                     # Executa os testes localizados no diretório 'etl_taiga/tests'
-        #         --cov=etl_taiga \                     # Coleta cobertura do pacote 'etl_taiga'
-        #         --cov-report=xml:coverage.xml \       # Gera o relatório de cobertura em formato XML (para o SonarCloud)
-        #         --cov-report=term                     # Também exibe um resumo no terminal
-        #  working-directory: ${{ github.workspace }}/Track-5Sem2025ETL
-
-      # Etapa 6: Garantir que o arquivo de cobertura foi gerado
-      - name: Check coverage.xml existence
-        run: |
-          if [ ! -f coverage.xml ]; then
-            echo "coverage.xml not found!"
-            exit 1
-          fi
-      
-      # Etapa 6: Executar a análise estática do código no SonarCloud
-      - name: SonarCloud Scan
-        uses: SonarSource/sonarqube-scan-action@v2
-        env:
-          SONAR_TOKEN: ${{ secrets.SONAR_TOKEN }}   # Token secreto de autenticação do SonarCloud
-        with:
-          args: >
-            -Dsonar.projectKey=iNineBD_Track-5Sem2025ETL
-            -Dsonar.organization=ininetrack
-            -Dsonar.projectName=Track-5Sem2025ETL
-            -Dsonar.projectVersion=1.0
-            -Dsonar.sources=etl_taiga
-            -Dsonar.sourceEncoding=UTF-8 
-            -Dsonar.exclusions=etl_taiga/tests/**
-            -Dsonar.python.coverage.reportPaths=coverage.xml
-            -Dsonar.host.url=https://sonarcloud.io
-            -Dsonar.branch.name=main
-            -Dsonar.verbose=true
+          TARGET_BRANCH="${{ github.ref_name }}"
+          ssh ${{ secrets.SERVER_USER }}@${{ secrets.SERVER_HOST }} << EOF
+            cd /app/Track-5Sem2025ETL
+            git fetch origin
+            if git checkout "${{ github.ref_name }}"; then
+              echo "Checkout para a branch ${{ github.ref_name }} realizado com sucesso."
+            else
+              echo "A branch ${{ github.ref_name }} não existe localmente. Criando e fazendo checkout dela a partir de origin."
+              git checkout -b "${{ github.ref_name }}" "origin/${{ github.ref_name }}"
+            fi
+            echo "Executando git pull origin ${{ github.ref_name }}..."
+            git pull origin "${{ github.ref_name }}"
+            echo "Deploy concluído para a branch ${{ github.ref_name }} na VM."
+          EOF
 ```
 
-Executed every **closed merge** from `sprint-*` to `main`. Steps:
+</details>
 
-1. **Repository checkout** with full history (`fetch-depth: 0`)
-2. **Setup Python for compatibility with `3.10`**
-3. **Install `PIP` to manager dependences**
-4. **Install dependences using `requirements.txt`**
-5. **Execution `pytest` for coverage test and save in `coverage.xml`**
-6. **Send `coverage.xml` to SonarQube**
+| Job | Job Name | Event (`on`) | Needs | Executed Steps |
+|-----|-----|-----|-----|-----|
+| build_and_lint | Build, Install Dependencies & Flake8 Check | All Branches ** | - | Checkout code, Set up Python, Install dependencies, Run Flake8 checks |
+| unit_tests | Unit Tests with Coverage | All Branches ** | build_and_lint | Checkout code, Set up Python, Install dependencies, Run tests with coverage, Ensure coverage.xml exists, Upload coverage report |
+| sonarcloud | SonarCloud Analysis | All Branches ** | unit_tests | Checkout code, Download coverage report, SonarCloud Scan |
+| sonarqube | SonarQube (Self-Hosted) | All Branches ** | unit_tests | Checkout code, Download coverage report, SonarQube Scan (Self-hosted) |
+| deploy | Deploy | Only for PR on Sprint-* and Main | sonarqube, sonarcloud | Checkout code, Configure SSH, Add Remote Server to Known Hosts, Git Pull on Remote Server |
 
-> 📌 **Trigger:** only when the merge were closed from branch `sprint-*` to `main`**.
+> > > FOTO DA ESTRUTURA DO ACTION \<\<\<
 
 <br>
 
 <span id="-workflow-summary---etl">
 
-### 📋 **Workflow Summary - ETL**
+### 📋 **Before developing, clone and configurations - ETL**
 
-| File | Event (`on`) | Monitored Branches | Executed Steps |
-|------|--------------|--------------------|----------------|
-| `main.yml` | `pull_request` | `main`, `sprint-1`, `sprint-2`, `sprint-3` | Checkout, PIP, Dependences, .env, Tests with coverage, Build, SonacaCloud and SonarQube |
-| `pyci.yml` | `push` | `**` | Checkout, PIP, Dependences, flake8, SonarQube |
-| `merge.yml` | `closed merge` | merge to `main` | Checkout, PIP, Dependeces, Tests with coverage and send to SonarCloud. |
+Before you start developing code and commits, you need to set some parameters in the repository after the clone.
+
+Clone this repository using the following commands:
+
+```bash
+git clone [https://github.com/your-repo/Track-5Sem2025ETL.git](https://github.com/your-repo/Track-5Sem2025ETL.git)
+
+cd Track-5Sem2025ETL
+```
+
+Install the project dependencies with the command:
+
+```bash
+pip install -r requirements.txt
+```
+
+Activate the git commit standardization, file `.pre-commit-config.yaml`, follow with the commands:
+
+```bash
+mv .git/hooks/pre-commit.sample .git/hooks/pre-commit.sample.old
+
+pre-commit install --hook-type commit-msg --hook-type pre-commi
+```
+
+Therefore, every commit should have the format `TRK-XXX - feat|fix|release|hotfix: Message`.
+
+You also need to configure your `.env` file with the database and API credentials:
+
+```bash
+DB_HOST=localhost
+DB_DATABASE=projeto_tarefas
+DB_SCHEMA=public
+DB_PORT=5432
+DB_USER=admin
+DB_PASSWORD=senha123
+
+TAIGA_HOST=[https://taiga.example.com](https://taiga.example.com)
+TAIGA_USER=taiga_admin
+TAIGA_PASSWORD=taiga_pass
+TAIGA_MEMBER=eduardo_f_paula
+
+JIRA_HOST=[https://jira.example.com](https://jira.example.com)
+JIRA_USER=eduardo.jira
+JIRA_TOKEN=jiraToken123abcXYZ456
+
+EMAIL_EDUARDO=eduardo.fariasp@example.com
+EMAIL_ANA=ana.silva@example.com
+EMAIL_LUCAS=lucas.rocha@example.com
+EMAIL_ANDRE=andre.martins@example.com
+EMAIL_ALI=ali.khan@example.com
+EMAIL_ALITA=alita.garcia@example.com
+EMAIL_WILLIAM=william.souza@example.com
+```
 
 <br>
 
@@ -1174,6 +1068,12 @@ Executed every **closed merge** from `sprint-*` to `main`. Steps:
 
 ## ✅ Considerations - ETL
 
-- `main.yml` ensures tests with coverage and build for validation before merging.
-- `vueci.yml` performs lint and automated code formatting in development branches.
-- `merge.yml` just run the code coverage test and send the results to main and sonarcloud.
+As soon as a push is made, the developer should check the corresponding Action page in the repository, where the action will show the execution sequence in case of success or failures for correction.
+
+In the event of a failure, an e-mail from GitHub will be sent to the developer.
+
+<br> 
+
+<a href="#-summary">Go top</a>
+
+<br>
