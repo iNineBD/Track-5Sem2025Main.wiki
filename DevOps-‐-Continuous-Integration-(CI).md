@@ -9,7 +9,7 @@ This documentation describes the structure of the Continuous Integration (CI) pr
 ## 🧩 Summary
 - 🎯 <a href="#-objective">Objective</a>
 - 🖥️ <a href="#frontend">FRONTEND</a> 
-  - ⚙️ <a href="#-ci-structure---frontend">CI Structure - Frontend</a> 
+  - ⚙️ <a href="#%EF%B8%8F-ci-structure---frontend">CI Structure - Frontend</a> 
   - 🔍 <a href="#-workflows---frontend">Workflows - Frontend</a> 
     - 🟢 <a href="#main-yml-front">main.yml</a> 
     - 🧹 <a href="#vueci-yml-front">vueci.yml</a>
