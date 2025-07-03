@@ -15,7 +15,7 @@ This documentation describes the structure of the Continuous Integration (CI) pr
 
   - ⚙️ <a href="#%EF%B8%8F-ci-structure---frontend">CI Structure - Frontend</a> 
   - 🔍 <a href="#-workflows---frontend">Workflows - Frontend</a>
-  - 📋 <a href="#-workflow-summary---frontend">Before developing, clone and configurations - Frontend</a> 
+  - 📋 <a href="#-before-developing-clone-and-configurations---frontend">Before developing, clone and configurations - Frontend</a> 
   - ✅ <a href="#-considerations---frontend">Considerations - Frontend</a>
 </details>
 
@@ -24,7 +24,7 @@ This documentation describes the structure of the Continuous Integration (CI) pr
 
   - ⚙️ <a href="#%EF%B8%8F-ci-structure---backend">CI Structure - Backend</a>
   - 🔍 <a href="#-workflows---backend">Workflows - Backend</a>
-  - 📋 <a href="#-workflow-summary---backend">Before developing, clone and configurations - Backend</a>
+  - 📋 <a href="#-before-developing-clone-and-configurations---backend">Before developing, clone and configurations - Backend</a>
   - ✅ <a href="#-considerations---backend">Considerations - Backend</a>
 </details>
 
@@ -33,7 +33,7 @@ This documentation describes the structure of the Continuous Integration (CI) pr
 
   - ⚙️ <a href="#%EF%B8%8F-ci-structure---etl">CI Structure - ETL</a> 
   - 🔍 <a href="#-workflows---etl">Workflows - ETL</a> 
-  - 📋 <a href="#-workflow-summary---etl">Before developing, clone and configurations - ETL</a> 
+  - 📋 <a href="#-before-developing-clone-and-configurations---etl">Before developing, clone and configurations - ETL</a> 
   - ✅ <a href="#-considerations---etl">Considerations - ETL</a>
 </details>
 
@@ -343,7 +343,6 @@ pre-commit install --hook-type commit-msg --hook-type pre-commit
 ```
 
 Therefore, every commit should have the format `TRK-XXX - feat|fix|release|hotfix: Message`. As described in the [Commit Pattern](https://github.com/iNineBD/Track-5Sem2025Main/wiki/Design-Patterns#-commit-pattern)
-
 
 Others commands necessaries you can show on [README Track-5Sem2025Front](https://github.com/iNineBD/Track-5Sem2025Front/blob/main/README.md)
 
@@ -1032,7 +1031,7 @@ mv .git/hooks/pre-commit.sample .git/hooks/pre-commit.sample.old
 pre-commit install --hook-type commit-msg --hook-type pre-commi
 ```
 
-Therefore, every commit should have the format `TRK-XXX - feat|fix|release|hotfix: Message`.
+Therefore, every commit should have the format `TRK-XXX - feat|fix|release|hotfix: Message`. As described in the [Commit Pattern](https://github.com/iNineBD/Track-5Sem2025Main/wiki/Design-Patterns#-commit-pattern)
 
 You also need to configure your `.env` file with the database and API credentials:
 
@@ -1061,6 +1060,8 @@ EMAIL_ALI=ali.khan@example.com
 EMAIL_ALITA=alita.garcia@example.com
 EMAIL_WILLIAM=william.souza@example.com
 ```
+
+Others commands necessaries you can show on [README Track-5Sem2025ETL](https://github.com/iNineBD/Track-5Sem2025ETL/blob/main/README.md)
 
 <br>
 
