@@ -7,31 +7,35 @@ This documentation describes the structure of the Continuous Integration (CI) pr
 <br>
 
 ## 🧩 Summary
-- 🎯 <a href="#-objective">Objective</a>
-- 🖥️ <a href="#frontend">FRONTEND</a> 
+
+🎯 <a href="#-objective">Objective</a>
+
+<details>
+<summary> 🖥️ <a href="#frontend">FRONTEND</a></summary>
+
   - ⚙️ <a href="#%EF%B8%8F-ci-structure---frontend">CI Structure - Frontend</a> 
-  - 🔍 <a href="#-workflows---frontend">Workflows - Frontend</a> 
-    - 🟢 <a href="#main-yml-front">main.yml</a> 
-    - 🧹 <a href="#vueci-yml-front">vueci.yml</a>
-    - 🟢 <a href="#merge-yml-front">merge.yml</a> 
-    - 📋 <a href="#-workflow-summary---frontend">Workflow Summary - Frontend</a> 
+  - 🔍 <a href="#-workflows---frontend">Workflows - Frontend</a>
+  - 📋 <a href="#-workflow-summary---frontend">Before developing, clone and configurations, frontend</a> 
   - ✅ <a href="#-considerations---frontend">Considerations - Frontend</a>
-- 🧰 <a href="#backend">BACKEND</a> 
-  - ⚙️ <a href="#-ci-structure---backend">CI Structure - Backend</a> 
+</details>
+
+<details>
+<summary> 🧰 <a href="#backend">BACKEND</a></summary>
+
+  - ⚙️ <a href="#%EF%B8%8F-ci-structure---backend">CI Structure - Backend</a>
   - 🔍 <a href="#-workflows---backend">Workflows - Backend</a>
-    - 🟢 <a href="#main-yml-back">main.yml</a>
-    - 🧹 <a href="#goci-yml-back">goci.yml</a>
-    - 🟢 <a href="#merge-yml-back">merge.yml</a>
-    - 📋 <a href="#-workflow-summary---backend">Workflows Summary - Backend</a>
+  - 📋 <a href="#-workflow-summary---backend">Before developing, clone and configurations, backend</a>
   - ✅ <a href="#-considerations---backend">Considerations - Backend</a>
-- 📊 <a href="#etl">ETL</a>
-  - ⚙️ <a href="#-ci-structure---etl">CI Structure - ETL</a> 
+</details>
+
+<details>
+<summary> 📊 <a href="#etl">ETL</a></summary>
+
+  - ⚙️ <a href="#%EF%B8%8F-ci-structure---etl">CI Structure - ETL</a> 
   - 🔍 <a href="#-workflows---etl">Workflows - ETL</a> 
-    - 🟢 <a href="#main-yml-etl">main.yml</a> 
-    - 🧹 <a href="#pyci-yml-etl">pyci.yml</a>
-    - 🟢 <a href="#merge-yml-etl">merge.yml</a> 
-    - 📋 <a href="#-workflow-summary---etl">Workflow Summary - ETL</a> 
+  - 📋 <a href="#-workflow-summary---etl">Before developing, clone and configurations, ETL</a> 
   - ✅ <a href="#-considerations---etl">Considerations - ETL</a>
+</details>
 
 <br>
 
@@ -62,7 +66,6 @@ Both workflows use:
 - **SonarCloud (for `main` and `merge`)**
 - **SonarQube Community (for `vueci`)**
 
-
 <br>
 
 <span id="-workflows---frontend">
@@ -71,9 +74,8 @@ Both workflows use:
 
 Below are the two Continuous Integration (CI) workflows used in the frontend, explaining how they work and with a summary of the main differences between them:
 
-<span id="main-yml-front">
-
-### 🟢 `main.yml` — Build, Test and Sonar Analysis
+<details>
+<summary><h3> main.yml — Build, Test and Sonar Analysis </h3></summary>
 
 ```yml
 name: Build, Test and Sonar Analysis
@@ -195,221 +197,7 @@ jobs:
             -Dsonar.login=${{ secrets.SONAR2_TOKEN }}
             -Dsonar.javascript.lcov.reportPaths=coverage/lcov.info
 ```
-
-Runs on **pull requests** for main branches. Steps:
-
-1. **Checkout the repository** with full history (`fetch-depth: 0`)
-2. **Setup Node.js** with version `18.x`
-3. **Install dependencies** (`npm install --no-package-lock`)
-4. **Run tests with coverage** (`npm run test:coverage`)
-5. **Build the application** (`npm run build`)
-6. **Sends code coverage to remote SonarCloud and SonarQube Community**
-
-> 📌 **Trigger:** `pull_request` on the branches `main`, `sprint-1`, `sprint-2`, `sprint-3`.
-
-<br>
-
-<span id="vueci-yml-front">
-
-### 🧹 `vueci.yml` — Lint+Prettier+Test+SonarQube
-
-```yml
-name: Lint+Prettier+Test+SonarQube
-
-on:
-  push:
-    branches:
-      - '**'
-
-jobs:
-  lint:
-    runs-on: ubuntu-latest
-
-    steps:
-      - name: Checkout repository
-        uses: actions/checkout@v4
-
-      - name: Setup Node.js
-        uses: actions/setup-node@v4
-        with:
-          node-version: 18.x
-
-      - name: Cache npm dependencies
-        uses: actions/cache@v3
-        with:
-          path: ~/.npm
-          key: ${{ runner.os }}-node-${{ hashFiles('**/package-lock.json') }}
-          restore-keys: |
-            ${{ runner.os }}-node-
-
-      - name: Install dependencies
-        run: npm ci
-
-      - name: Run ESLint
-        run: npm run lint
-
-      - name: Run Prettier check
-        run: npm run prettier:check
-
-      - name: Run tests with coverage
-        run: npm run test:coverage
-
-      - name: Build application
-        run: npm run build
-
-      - name: Upload coverage report
-        uses: actions/upload-artifact@v4
-        with:
-          name: coverage
-          path: coverage/lcov.info
-
-  sonarqube-selfhosted:
-    name: SonarQube Self-hosted Analysis
-    runs-on: ubuntu-latest
-    needs: lint
-
-    steps:
-      - uses: actions/checkout@v4
-        with:
-          fetch-depth: 0
-
-      - name: Download coverage report
-        uses: actions/download-artifact@v4
-        with:
-          name: coverage
-          path: coverage
-
-      - name: Set up Java 17 for SonarScanner
-        uses: actions/setup-java@v4
-        with:
-          distribution: 'temurin'
-          java-version: 17
-
-      - name: Run SonarQube Scanner
-        uses: sonarsource/sonarqube-scan-action@v2
-        with:
-          args: >
-            -Dsonar.projectKey=Track-5Sem2025Front
-            -Dsonar.sources=.
-            -Dsonar.host.url=http://144.22.212.19:9001
-            -Dsonar.login=${{ secrets.SONAR2_TOKEN }}
-            -Dsonar.javascript.lcov.reportPaths=coverage/lcov.info
-```
-
-Runs every **push** on development branches. Steps:
-
-1. **Repository checkout**
-2. **Node.js setup** with version `18.x`
-3. **Installation of dependencies** (`npm ci`)
-4. **Execution of ESLint with auto-fixation** (`npm run lint:fix`)
-5. **Build of the application** (`npm run build`)
-6. **Execution of tests and generation of coverage** (`npm run test:coverage`)
-7. **Sends code coverage to the remote SonarQube Community**
-
-> 📌 **Trigger:** `push` on branches `**`.
-
-<br>
-
-<span id="merge-yml-front">
-
-### 🟢 `merge.yml` — Build, Test and SonarCloud on Merge to Main
-
-```yml
-name: Build, Test and SonarCloud on Merge to Main
-
-on:
-  push:
-    branches:
-      - main
-
-jobs:
-  build-and-analyze:
-    if: |
-      startsWith(github.event.head_commit.message, 'Merge pull request') &&
-      (contains(github.event.head_commit.message, 'sprint-1') ||
-       contains(github.event.head_commit.message, 'sprint-2') ||
-       contains(github.event.head_commit.message, 'sprint-3'))
-    runs-on: ubuntu-latest
-
-    steps:
-      - name: Checkout repository
-        uses: actions/checkout@v4
-        with:
-          fetch-depth: 0 # importante para análise Sonar
-
-      - name: Setup Node.js
-        uses: actions/setup-node@v4
-        with:
-          node-version: 18.x
-
-      - name: Cache npm dependencies
-        uses: actions/cache@v3
-        with:
-          path: ~/.npm
-          key: ${{ runner.os }}-node-${{ hashFiles('**/package-lock.json') }}
-          restore-keys: |
-            ${{ runner.os }}-node-
-
-      - name: Install dependencies
-        run: npm ci
-
-      - name: Run tests with coverage
-        run: npm run test:coverage
-
-      - name: Build application
-        run: npm run build
-
-      - name: Upload coverage report
-        uses: actions/upload-artifact@v4
-        with:
-          name: coverage
-          path: coverage/lcov.info
-
-  sonarqube-cloud:
-    name: SonarCloud Analysis
-    runs-on: ubuntu-latest
-    needs: build-and-analyze
-
-    steps:
-      - uses: actions/checkout@v4
-        with:
-          fetch-depth: 0
-
-      - name: Download coverage report
-        uses: actions/download-artifact@v4
-        with:
-          name: coverage
-          path: coverage
-
-      - name: SonarCloud Scan
-        uses: SonarSource/sonarqube-scan-action@v2
-        env:
-          SONAR_TOKEN: ${{ secrets.SONAR_TOKEN }}
-        with:
-          args: >
-            -Dsonar.projectKey=iNineBD_Track-5Sem2025Front
-            -Dsonar.organization=ininetrack
-            -Dsonar.projectName=Track-5Sem2025Front
-            -Dsonar.projectVersion=1.0
-            -Dsonar.sources=.
-            -Dsonar.sourceEncoding=UTF-8
-            -Dsonar.exclusions=**/*.spec.ts,**/*.test.ts,**/node_modules/**
-            -Dsonar.javascript.lcov.reportPaths=coverage/lcov.info
-            -Dsonar.host.url=https://sonarcloud.io
-            -Dsonar.branch.name=main
-            -Dsonar.verbose=true
-```
-
-Runs each **merge acceptance** of an open PR from the `sprint-*` development branch to `main`. Steps:
-
-1. **Checkout the repository**
-2. **Setup Node.js** with version `18.x`
-3. **Install dependencies** (`npm ci`)
-4. **Run tests and generate coverage** (`npm run test:coverage`)
-5. **Build the application** (`npm run build`)
-6. **Send code coverage to the SonarCloud remote, for main**
-
-> 📌 **Trigger:** `merge` accepted from `sprint-*` branches to `main`.
+</details>
 
 <br>
 
